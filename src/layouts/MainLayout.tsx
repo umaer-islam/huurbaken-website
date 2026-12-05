@@ -14,7 +14,7 @@ import { NAV_ITEMS } from '@/utils/routes';
 export function MainLayout() {
   useSmoothScroll();
   const { t } = useTranslation();
-  const { currentLanguage, toRoute } = useLocalizedNavigation();
+  const { isTransitioning, toRoute } = useLocalizedNavigation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -49,10 +49,13 @@ export function MainLayout() {
           <Wordmark />
 
           <motion.nav
-            key={`nav-${currentLanguage}`}
-            initial={{ opacity: 0.35 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            animate={{
+              opacity: isTransitioning ? 0 : 1,
+            }}
+            transition={{
+              duration: isTransitioning ? 0.16 : 0.3,
+              ease: [0.16, 1, 0.3, 1],
+            }}
             aria-label={t('accessibility.primaryNavigation')}
             className="hidden items-center gap-8 lg:flex"
           >
@@ -75,9 +78,14 @@ export function MainLayout() {
 
           <div className="hidden items-center gap-4 lg:flex">
             <LanguageSwitcher />
-            <ButtonLink to={toRoute('contact')} variant="primary" size="md">
-              {t('nav.cta')}
-            </ButtonLink>
+            <motion.div
+              animate={{ opacity: isTransitioning ? 0 : 1 }}
+              transition={{ duration: isTransitioning ? 0.16 : 0.3, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <ButtonLink to={toRoute('contact')} variant="primary" size="md">
+                {t('nav.cta')}
+              </ButtonLink>
+            </motion.div>
           </div>
 
           <div className="flex items-center gap-3 lg:hidden">
@@ -137,10 +145,15 @@ export function MainLayout() {
 
       <main id="main-content" className="flex-1">
         <motion.div
-          key={currentLanguage}
-          initial={{ opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+          animate={{
+            opacity: isTransitioning ? 0 : 1,
+            y: isTransitioning ? 6 : 0,
+            filter: isTransitioning ? 'blur(2px)' : 'blur(0px)',
+          }}
+          transition={{
+            duration: isTransitioning ? 0.18 : 0.38,
+            ease: isTransitioning ? [0.4, 0, 1, 1] : [0.16, 1, 0.3, 1],
+          }}
         >
           <Outlet />
         </motion.div>

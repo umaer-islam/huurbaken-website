@@ -11,7 +11,7 @@ const LANGUAGES: readonly { code: SupportedLanguage; label: string }[] = [
 
 export function LanguageSwitcher() {
   const { t } = useTranslation();
-  const { currentLanguage, switchLanguage } = useLocalizedNavigation();
+  const { displayLanguage, switchLanguage } = useLocalizedNavigation();
   const groupId = useId();
 
   return (
@@ -21,7 +21,7 @@ export function LanguageSwitcher() {
       aria-label={t('nav.languageLabel')}
     >
       {LANGUAGES.map(({ code, label }) => {
-        const isActive = currentLanguage === code;
+        const isActive = displayLanguage === code;
         return (
           <button
             key={code}
@@ -37,7 +37,7 @@ export function LanguageSwitcher() {
             {isActive && (
               <motion.span
                 layoutId={`lang-pill-${groupId}`}
-                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                 className="absolute inset-0 rounded-[6px] bg-[var(--color-deep-forest)] shadow-xs"
                 aria-hidden="true"
               />
