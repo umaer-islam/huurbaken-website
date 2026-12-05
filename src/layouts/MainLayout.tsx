@@ -5,6 +5,7 @@ import { PageTransition } from '@/components/animate-ui/components/page-transiti
 import { FooterLogoSvg } from '@/components/BrandLogos';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { Navbar } from '@/components/Navbar';
+import { GradualBlur } from '@/components/ui/GradualBlur';
 import MeadowRiseFooter, { type MeadowPaletteOverrides } from '@/components/ui/meadow-rise-footer';
 import { useLocalizedNavigation } from '@/hooks/useLocalizedNavigation';
 import { useSmoothScroll } from '@/hooks/useSmoothScroll';
@@ -111,7 +112,17 @@ export function MainLayout() {
         heroHeight="clamp(380px, 52svh, 540px)"
       />
 
-      {/* GradualBlur paused — component remains in src/components/ui/GradualBlur.tsx */}
+      {/* React Bits GradualBlur along the bottom viewport edge */}
+      <GradualBlur
+        target="page"
+        position="bottom"
+        height="6.5rem"
+        strength={2.6}
+        steps={7}
+        curve="bezier"
+        opacity={1}
+        zIndex={20}
+      />
     </div>
   );
 }
