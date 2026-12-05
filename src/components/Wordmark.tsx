@@ -18,7 +18,7 @@ export function Wordmark({ tone = 'dark' }: WordmarkProps) {
         aria-label={t('brand.name')}
         className="inline-flex items-center transition-opacity hover:opacity-85"
       >
-        <FooterLogoSvg className="h-11 w-auto sm:h-12" />
+        <FooterLogoSvg className="h-9 w-auto sm:h-10" />
       </Link>
     );
   }
@@ -29,7 +29,7 @@ export function Wordmark({ tone = 'dark' }: WordmarkProps) {
       aria-label={t('brand.name')}
       className="inline-flex items-center transition-opacity hover:opacity-85"
     >
-      <NavLogoSvg className="h-8 w-auto sm:h-9" />
+      <NavLogoSvg className="h-10 w-auto sm:h-11" />
     </Link>
   );
 }
