@@ -35,16 +35,16 @@ export function HowItWorksPage() {
         if (cards.length > 0) {
           gsap.fromTo(
             cards,
-            { opacity: 0, y: 18 },
+            { opacity: 0.85, y: 14 },
             {
               opacity: 1,
               y: 0,
-              duration: 0.55,
-              stagger: 0.1,
+              duration: 0.5,
+              stagger: 0.08,
               ease: 'power2.out',
               scrollTrigger: {
                 trigger: stagesGridRef.current,
-                start: 'top 78%',
+                start: 'top 80%',
                 once: true,
               },
             },
