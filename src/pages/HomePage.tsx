@@ -346,7 +346,7 @@ export function HomePage() {
             >
               {/* Interactive React Bits CircularText Architectural Seal */}
               <div
-                className="absolute -top-14 -right-3 z-20 hidden rounded-full border border-[var(--color-muted-gold)]/45 bg-[var(--color-deep-forest)] p-2 shadow-[0_18px_40px_rgba(23,59,50,0.28)] md:block lg:-top-16 lg:-right-10"
+                className="absolute -top-9 right-2 z-20 origin-top-right scale-[0.72] rounded-full border border-[var(--color-muted-gold)]/45 bg-[var(--color-deep-forest)] p-2 shadow-[0_18px_40px_rgba(23,59,50,0.28)] sm:-top-11 sm:right-3 sm:scale-[0.84] md:-top-14 md:-right-3 md:scale-100 lg:-top-16 lg:-right-10"
                 title={t('pages.home.eyebrow')}
               >
                 <CircularText
