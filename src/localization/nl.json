@@ -1,0 +1,356 @@
+{
+  "brand": {
+    "name": "HUURBAKEN",
+    "descriptor": "Directe Aankoop van Verhuurd Vastgoed"
+  },
+  "nav": {
+    "howItWorks": "Hoe het werkt",
+    "about": "Over ons",
+    "faq": "Veelgestelde vragen",
+    "contact": "Contact",
+    "privacy": "Privacybeleid",
+    "cta": "Vraag een Woningbeoordeling aan",
+    "languageLabel": "Taal",
+    "openMenu": "Navigatiemenu openen",
+    "closeMenu": "Navigatiemenu sluiten"
+  },
+  "accessibility": {
+    "skipToContent": "Ga naar hoofdinhoud",
+    "primaryNavigation": "Hoofdnavigatie",
+    "footerNavigation": "Footernavigatie"
+  },
+  "meta": {
+    "home": {
+      "title": "HUURBAKEN — Directe Aankoop van Verhuurd Woonvastgoed in Duitsland",
+      "description": "Verkoop uw verhuurde appartement, meergezinswoning of woonportefeuille in Duitsland rechtstreeks aan Huurbaken met heldere communicatie."
+    },
+    "howItWorks": {
+      "title": "Hoe het werkt — HUURBAKEN",
+      "description": "Een overzicht in vier stappen van hoe woningeigenaren een directe verkoop van verhuurd woonvastgoed met Huurbaken kunnen bespreken."
+    },
+    "about": {
+      "title": "Over ons — HUURBAKEN",
+      "description": "Lees meer over de focus van Huurbaken op de directe aankoop van verhuurd woonvastgoed in Duitsland en onze werkwijze."
+    },
+    "faq": {
+      "title": "Veelgestelde vragen — HUURBAKEN",
+      "description": "Antwoorden op veelgestelde vragen over het verkopen van verhuurde woningen, bestaande huurovereenkomsten en directe aankoop in Duitsland."
+    },
+    "contact": {
+      "title": "Vraag een Woningbeoordeling aan — HUURBAKEN",
+      "description": "Stuur de gegevens van uw verhuurde woning in om vrijblijvend een direct gesprek met Huurbaken te starten."
+    },
+    "privacy": {
+      "title": "Privacybeleid — HUURBAKEN",
+      "description": "Informatie over hoe aanvraaggegevens die via deze website worden ingediend via Formspree worden verwerkt."
+    },
+    "notFound": {
+      "title": "Pagina niet gevonden — HUURBAKEN",
+      "description": "De opgevraagde pagina kon niet worden gevonden."
+    }
+  },
+  "pages": {
+    "home": {
+      "eyebrow": "Duitsland · Directe Aankoop",
+      "title": "Uw woning. Uw beslissing. Een directe weg vooruit.",
+      "subtitle": "Bent u eigenaar van een verhuurd appartement of woongebouw in Duitsland? Ontdek een heldere manier om de verkoop van uw woning rechtstreeks met Huurbaken te bespreken.",
+      "primaryCta": "Vraag een Woningbeoordeling aan",
+      "secondaryCta": "Hoe het werkt",
+      "heroImageAlt": "Klassieke Duitse Gründerzeit-woongevel in zacht ochtendlicht",
+      "positioningEyebrow": "Onze Aanpak",
+      "positioningTitle": "Directe aankoop gebaseerd op helderheid.",
+      "positioningSubtitle": "Het verkopen van een verhuurde woning brengt andere vragen met zich mee dan een leegstaande woning. Wij kiezen vanaf het eerste contact voor duidelijke communicatie.",
+      "principles": {
+        "direct": {
+          "title": "Directe Communicatie",
+          "description": "U spreekt rechtstreeks met het aankoopteam dat uw woning beoordeelt, zonder tussenpersonen of onnodige schakels."
+        },
+        "clarity": {
+          "title": "Helderheid in elke Stap",
+          "description": "Elke fase van het gesprek wordt transparant toegelicht, van de eerste woninggegevens tot de formele beoordeling."
+        },
+        "understanding": {
+          "title": "Focus op Verhuurd Woonvastgoed",
+          "description": "Volledig gericht op verhuurde appartementen, meergezinswoningen en woonportefeuilles in Duitsland."
+        }
+      },
+      "categoriesEyebrow": "Objecttype",
+      "categoriesTitle": "Woningen die wij bekijken",
+      "categoriesSubtitle": "Wij beoordelen verhuurd woonvastgoed in Duitse steden en regio's, van een enkel verhuurd appartement tot volledige woongebouwen.",
+      "categories": {
+        "apartment": {
+          "title": "Verhuurde Appartementen",
+          "description": "Individuele appartementsrechten (Eigentumswohnungen) met een lopende huurovereenkomst."
+        },
+        "multiFamily": {
+          "title": "Meergezinswoningen",
+          "description": "Woongebouwen (Mehrfamilienhäuser) met meerdere verhuurde wooneenheden."
+        },
+        "portfolio": {
+          "title": "Woonportefeuilles",
+          "description": "Meerdere verhuurde wooneenheden of panden in particulier of familiebezit."
+        },
+        "inherited": {
+          "title": "Geërfd Verhuurd Vastgoed",
+          "description": "Verhuurde woonobjecten waarbij erfgenamen de voorkeur geven aan een direct en overzichtelijk verkoopgesprek."
+        }
+      },
+      "benefitsEyebrow": "Waarom een Directe Verkoop",
+      "benefitsTitle": "Aandacht voor de praktijk van verhuurd vastgoed",
+      "benefitsImageAlt": "Verzorgde Duitse meergezinswoning aan een rustige, met bomen omzoomde straat",
+      "benefits": {
+        "tenancies": {
+          "title": "Respect voor bestaande huurcontracten",
+          "description": "Volgens het Duitse huurrecht blijven bestaande huurovereenkomsten bij verkoop van kracht. Wij beoordelen woningen vanuit de actuele huursituatie."
+        },
+        "singleCounterparty": {
+          "title": "Eén directe gesprekspartner",
+          "description": "U hoeft geen bezichtigingen, vragen en onderhandelingen met meerdere potentiële kopers tegelijk te coördineren."
+        },
+        "reducedEffort": {
+          "title": "Minder administratieve rompslomp",
+          "description": "Bespreek de woning rechtstreeks zonder openbare advertenties of langdurige verkooptrajecten op te zetten."
+        },
+        "clearNegotiation": {
+          "title": "Gestructureerde beoordeling",
+          "description": "Krijg duidelijk inzicht in of de woning aansluit bij onze aankoopcriteria voordat u formele stappen zet."
+        }
+      },
+      "processEyebrow": "Proces",
+      "processTitle": "Vier overzichtelijke stappen",
+      "processSubtitle": "Een heldere route van uw eerste aanvraag tot het verkennen van een mogelijke directe verkoop.",
+      "processLink": "Bekijk het volledige proces",
+      "steps": {
+        "step1": {
+          "number": "01",
+          "title": "Deel uw woninggegevens",
+          "description": "Stuur via het aanvraagformulier de basisgegevens over de locatie, het type woning en de huidige verhuursituatie."
+        },
+        "step2": {
+          "number": "02",
+          "title": "Huurbaken beoordeelt uw aanvraag",
+          "description": "Wij toetsen de ontvangen gegevens aan onze aankoopcriteria en bereiden gerichte vervolgvragen voor."
+        },
+        "step3": {
+          "number": "03",
+          "title": "Bespreek de woning en vervolgstappen",
+          "description": "In een direct gesprek nemen we de huurgegevens, de staat van het gebouw en uw wensen voor een verkoop door."
+        },
+        "step4": {
+          "number": "04",
+          "title": "Verken een directe verkoop",
+          "description": "Als beide partijen verder willen, bespreken we de benodigde documentatie en de gebruikelijke notariële overdracht in Duitsland."
+        }
+      },
+      "ctaEyebrow": "Direct Contact",
+      "ctaTitle": "Overweegt u een verhuurde woning in Duitsland te verkopen?",
+      "ctaDescription": "Deel de belangrijkste gegevens van uw appartement of woongebouw voor een vertrouwelijk en vrijblijvend gesprek.",
+      "ctaButton": "Vraag een Woningbeoordeling aan",
+      "faqEyebrow": "Vragen",
+      "faqTitle": "Veelgestelde vragen van eigenaren",
+      "faqLink": "Bekijk alle vragen",
+      "faqPreview": [
+        {
+          "question": "Wat gebeurt er met bestaande huurders als ik aan Huurbaken verkoop?",
+          "answer": "Volgens het Duitse huurrecht blijven lopende huurovereenkomsten bij verkoop volledig van kracht en gaan deze over op de nieuwe eigenaar. Een verkoop beëindigt de huurovereenkomst niet."
+        },
+        {
+          "question": "Ben ik ergens aan gebonden als ik een aanvraag indien?",
+          "answer": "Nee. Het insturen van het formulier voor een woningbeoordeling is volledig vrijblijvend en dient enkel om een eerste gesprek te starten."
+        },
+        {
+          "question": "Welke soorten woningen bekijkt Huurbaken?",
+          "answer": "Wij richten ons op verhuurd woonvastgoed in Duitsland, waaronder verhuurde appartementen, meergezinswoningen en woonportefeuilles."
+        }
+      ]
+    },
+    "howItWorks": {
+      "eyebrow": "Proces",
+      "title": "Hoe het werkt",
+      "description": "Een helder overzicht in vier fasen van hoe woningeigenaren een directe verkoop van verhuurd woonvastgoed met Huurbaken kunnen verkennen.",
+      "imageAlt": "Lichte Duitse Altbau-woning van binnen met hoge plafonds en eikenhouten visgraatvloer",
+      "stagesTitle": "Van eerste aanvraag tot formele beoordeling",
+      "stagesSubtitle": "Elke stap is ingericht op direct contact, zodat beide partijen eerst kunnen beoordelen of er een goede match is.",
+      "stages": [
+        {
+          "number": "01",
+          "title": "Deel uw woninggegevens",
+          "description": "Gebruik ons aanvraagformulier om uw contactgegevens, het volledige adres, het type woning en eventuele context zoals het aantal eenheden door te geven."
+        },
+        {
+          "number": "02",
+          "title": "Eerste beoordeling door Huurbaken",
+          "description": "Ons aankoopteam bekijkt het ingediende woningprofiel om te bepalen of de locatie en opzet passen binnen onze focus."
+        },
+        {
+          "number": "03",
+          "title": "Direct gesprek en documentatie",
+          "description": "Sluit de woning aan, dan plannen we een direct gesprek om de huuroverzichten, het onderhoud en uw wensen door te nemen."
+        },
+        {
+          "number": "04",
+          "title": "Verkennen van een formele overeenkomst",
+          "description": "Wanneer de voorwaarden voor beide partijen passend zijn, verloopt de verdere afhandeling via de gebruikelijke Duitse notariële overdracht (Notar)."
+        }
+      ],
+      "preparationTitle": "Handige gegevens om bij de hand te hebben",
+      "preparationDescription": "U heeft geen volledig dossier nodig om een gesprek te starten. In een later stadium zijn onderstaande gegevens meestal nuttig:",
+      "preparationItems": [
+        "Volledig adres en geschatte woonoppervlakte",
+        "Huidige huurinkomsten en aantal verhuurde eenheden",
+        "Overzicht van de bestaande huurovereenkomsten",
+        "Recente onderhouds- of gebouwupdates (indien van toepassing)"
+      ],
+      "ctaTitle": "Klaar om een gesprek te starten?",
+      "ctaDescription": "Deel uw woninggegevens voor een eerste, vrijblijvende beoordeling.",
+      "ctaButton": "Vraag een Woningbeoordeling aan"
+    },
+    "about": {
+      "eyebrow": "Over Huurbaken",
+      "title": "Een gerichte aanpak voor verhuurd woonvastgoed.",
+      "description": "Huurbaken is een Duits vastgoedbedrijf dat zich richt op de directe aankoop van verhuurde woonobjecten van particuliere verhuurders, families en portefeuillehouders.",
+      "imageAlt": "Klassieke Duitse Gründerzeit-woongevel",
+      "narrativeTitle": "Waarom wij ons uitsluitend richten op verhuurde woningen",
+      "narrativeParagraphs": [
+        "Het verkopen van een verhuurd appartement of woongebouw in Duitsland vraagt om een ander gesprek dan de verkoop van een leegstaande woning. Eigenaren wegen lopende huurrelaties, onderhoud en de praktische belasting van een reguliere verkoop zorgvuldig af.",
+        "Huurbaken is opgezet met één helder doel: eigenaren van verhuurd woonvastgoed een directe gesprekspartner bieden, zonder tussenkomst van woningportalen, makelaarslagen of onnodige complexiteit.",
+        "Wij respecteren het juridische en maatschappelijke kader van het Duitse huurrecht. Bestaande huurovereenkomsten blijven ongewijzigd van kracht en elke aanvraag wordt discreet behandeld."
+      ],
+      "pillarsTitle": "Onze uitgangspunten",
+      "pillars": [
+        {
+          "title": "Discretie",
+          "description": "Aanvragen worden vertrouwelijk beoordeeld zonder openbare plaatsing of publieke woningadvertenties."
+        },
+        {
+          "title": "Helderheid",
+          "description": "Wij communiceren duidelijk welke informatie nodig is en of een object past binnen onze aankoopfocus."
+        },
+        {
+          "title": "Continuïteit",
+          "description": "Bestaande huurovereenkomsten blijven conform de Duitse wetgeving intact."
+        }
+      ],
+      "noteTitle": "Projectvermelding",
+      "noteDescription": "Huurbaken is een fictief Duits vastgoedmerk dat is ontwikkeld voor deze technische praktijkopdracht. Handelsregistergegevens, een fysiek vestigingsadres en een wettelijk Impressum zijn bewust niet gefabriceerd."
+    },
+    "faq": {
+      "eyebrow": "Veelgestelde vragen",
+      "title": "Duidelijke antwoorden voor woningeigenaren",
+      "description": "Praktische informatie over directe aankoop van verhuurd woonvastgoed, bestaande huurcontracten en de afhandeling van aanvragen.",
+      "items": [
+        {
+          "question": "Welke soorten woningen neemt Huurbaken in overweging?",
+          "answer": "Wij bekijken verhuurd woonvastgoed in Duitsland, waaronder individuele verhuurde appartementen (Eigentumswohnungen), meergezinswoningen (Mehrfamilienhäuser), geërfde verhuurde woningen en woonportefeuilles."
+        },
+        {
+          "question": "Wat gebeurt er met mijn huurders en bestaande huurovereenkomsten?",
+          "answer": "Volgens het Duitse recht (Kauf bricht nicht Miete) blijven bestaande huurovereenkomsten bij verkoop volledig geldig. Huurders behouden hun rechten en de koper neemt de bestaande verhuurdersverplichtingen over."
+        },
+        {
+          "question": "Verplicht het insturen van het aanvraagformulier mij tot iets?",
+          "answer": "Nee. Het insturen van uw woninggegevens is geheel vrijblijvend en dient uitsluitend om een eerste direct gesprek te starten."
+        },
+        {
+          "question": "Is Huurbaken een woningsite of traditioneel makelaarskantoor?",
+          "answer": "Nee. Huurbaken is geen advertentieportaal of makelaarsmarktplaats. Wij richten ons op directe aankoopgesprekken met woningeigenaren."
+        },
+        {
+          "question": "Welke gegevens moet ik meesturen bij mijn eerste aanvraag?",
+          "answer": "Uw naam, e-mailadres, het type woning en het volledige adres van de woning zijn verplicht. Optioneel kunt u uw telefoonnummer, het aantal wooneenheden en aanvullende toelichting vermelden."
+        },
+        {
+          "question": "Hoe wordt er omgegaan met mijn aanvraaggegevens?",
+          "answer": "Uw gegevens worden uitsluitend gebruikt om uw woningaanvraag te beoordelen en te beantwoorden. Bekijk ons Privacybeleid voor meer informatie over de verwerking via Formspree."
+        }
+      ],
+      "ctaTitle": "Heeft u een specifieke vraag over uw woning?",
+      "ctaDescription": "Vermeld uw vraag in het aanvraagformulier, dan nemen wij deze direct met u door.",
+      "ctaButton": "Neem contact op"
+    },
+    "contact": {
+      "eyebrow": "Contact",
+      "title": "Vraag een Woningbeoordeling aan",
+      "description": "Deel de gegevens van uw verhuurde woning in Duitsland om vrijblijvend en vertrouwelijk in gesprek te gaan.",
+      "sideTitle": "Wat u kunt verwachten",
+      "sideItems": [
+        "Directe beoordeling door het aankoopteam",
+        "Geen openbare woningadvertentie nodig",
+        "Vrijblijvend eerste gesprek",
+        "Respect voor bestaande huurovereenkomsten"
+      ],
+      "privacyNote": "Door dit formulier te verzenden geeft u uitsluitend toestemming aan Huurbaken om uw aanvraag te verwerken en te beantwoorden. Er wordt geen marketingtoestemming gekoppeld."
+    },
+    "privacy": {
+      "eyebrow": "Juridisch & Privacy",
+      "title": "Privacybeleid",
+      "description": "Hoe aanvraaggegevens die via de website van Huurbaken worden verzonden, worden verwerkt.",
+      "sections": [
+        {
+          "title": "1. Doel van gegevensverzameling",
+          "body": "Wanneer u het formulier voor een woningbeoordeling of contact op deze website invult, verzamelen wij de door u verstrekte gegevens (zoals uw naam, e-mailadres, optioneel telefoonnummer, woningtype, volledig adres van de woning, optioneel aantal eenheden en aanvullende informatie) uitsluitend om uw aanvraag te beoordelen en hierop te reageren."
+        },
+        {
+          "title": "2. Verwerking via Formspree",
+          "body": "Ingezonden formulieren worden rechtstreeks verzonden naar Formspree (formspree.io) voor e-mailnotificaties van aanvragen. Formspree verwerkt de ingevulde velden om uw aanvraag door te sturen. Deze statische frontend-applicatie maakt geen gebruik van een eigen achterliggende database."
+        },
+        {
+          "title": "3. Toestemming & dataminimalisatie",
+          "body": "Verzending vereist uw uitdrukkelijke toestemming via een standaard niet-aangevinkt selectievakje. Wij koppelen geen ongerelateerde marketingtoestemming aan aanvragen en loggen geen persoonsgegevens in de browserconsole."
+        },
+        {
+          "title": "4. Organisatie- en nalevingsvermelding",
+          "body": "Huurbaken is een fictief Duits vastgoedmerk dat is gebouwd voor een technische praktijkopdracht. Er worden geen verzonnen KvK-/handelsregistergegevens, btw-nummers of vestigingsadressen weergegeven. Vóór eventuele commerciële inzet moeten dit beleid en een wettelijk Impressum worden getoetst aan de AVG (DSGVO)."
+        }
+      ]
+    },
+    "notFound": {
+      "eyebrow": "404",
+      "title": "Pagina niet gevonden",
+      "description": "De pagina die u zoekt is mogelijk verplaatst of bestaat niet.",
+      "backHome": "Terug naar Home"
+    }
+  },
+  "form": {
+    "fullNameLabel": "Volledige naam",
+    "fullNamePlaceholder": "Uw volledige naam",
+    "emailLabel": "E-mailadres",
+    "emailPlaceholder": "naam@voorbeeld.nl",
+    "phoneLabel": "Telefoonnummer (Optioneel)",
+    "phonePlaceholder": "+49 ...",
+    "propertyTypeLabel": "Type woning",
+    "propertyTypes": {
+      "apartment": "Verhuurd appartement",
+      "multi-family": "Meergezinswoning",
+      "portfolio": "Woonportefeuille",
+      "other": "Overig woonvastgoed"
+    },
+    "propertyAddressLabel": "Volledig adres van de woning",
+    "propertyAddressPlaceholder": "Straat, huisnummer, postcode en stad",
+    "unitCountLabel": "Aantal eenheden (Optioneel)",
+    "unitCountPlaceholder": "bijv. 1 of 8",
+    "additionalInfoLabel": "Aanvullende informatie (Optioneel)",
+    "additionalInfoPlaceholder": "Deel eventuele relevante context over de huursituatie, staat van het pand of vragen.",
+    "consentLabel": "Ik ga ermee akkoord dat Huurbaken de gegevens in dit formulier uitsluitend verwerkt om op mijn woningaanvraag te reageren.",
+    "submit": "Aanvraag versturen",
+    "submitting": "Aanvraag versturen...",
+    "successTitle": "Aanvraag ontvangen",
+    "successMessage": "Bedankt. Uw woningaanvraag is succesvol verzonden.",
+    "sendAnother": "Nog een aanvraag versturen",
+    "errorTitle": "Verzenden mislukt",
+    "errorGeneric": "Uw aanvraag kon momenteel niet worden verzonden. Probeer het later opnieuw.",
+    "errorNotConfigured": "Het eindpunt voor formulierverzending is niet geconfigureerd (VITE_FORMSPREE_ENDPOINT).",
+    "validation": {
+      "fullNameRequired": "Vul uw volledige naam in.",
+      "emailInvalid": "Vul een geldig e-mailadres in.",
+      "propertyAddressRequired": "Vul het volledige adres van de woning in.",
+      "consentRequired": "Bevestig uw toestemming voordat u verzendt."
+    }
+  },
+  "footer": {
+    "tagline": "Directe aankoop van verhuurd woonvastgoed in Duitsland.",
+    "navigationHeading": "Navigatie",
+    "legalHeading": "Juridisch & Taal",
+    "copyright": "HUURBAKEN — Fictief Duits vastgoedmerk voor directe aankoop (technische opdracht)."
+  }
+}

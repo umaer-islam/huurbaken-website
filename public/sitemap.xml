@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://huurbaken.de/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://huurbaken.de/" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://huurbaken.de/nl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://huurbaken.de/" />
+  </url>
+  <url>
+    <loc>https://huurbaken.de/nl</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://huurbaken.de/" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://huurbaken.de/nl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://huurbaken.de/" />
+  </url>
+  <url>
+    <loc>https://huurbaken.de/how-it-works</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://huurbaken.de/how-it-works" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://huurbaken.de/nl/hoe-het-werkt" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://huurbaken.de/how-it-works" />
+  </url>
+  <url>
+    <loc>https://huurbaken.de/nl/hoe-het-werkt</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://huurbaken.de/how-it-works" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://huurbaken.de/nl/hoe-het-werkt" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://huurbaken.de/how-it-works" />
+  </url>
+  <url>
+    <loc>https://huurbaken.de/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://huurbaken.de/about" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://huurbaken.de/nl/over-ons" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://huurbaken.de/about" />
+  </url>
+  <url>
+    <loc>https://huurbaken.de/nl/over-ons</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://huurbaken.de/about" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://huurbaken.de/nl/over-ons" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://huurbaken.de/about" />
+  </url>
+  <url>
+    <loc>https://huurbaken.de/faq</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://huurbaken.de/faq" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://huurbaken.de/nl/veelgestelde-vragen" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://huurbaken.de/faq" />
+  </url>
+  <url>
+    <loc>https://huurbaken.de/nl/veelgestelde-vragen</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://huurbaken.de/faq" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://huurbaken.de/nl/veelgestelde-vragen" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://huurbaken.de/faq" />
+  </url>
+  <url>
+    <loc>https://huurbaken.de/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://huurbaken.de/contact" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://huurbaken.de/nl/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://huurbaken.de/contact" />
+  </url>
+  <url>
+    <loc>https://huurbaken.de/nl/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://huurbaken.de/contact" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://huurbaken.de/nl/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://huurbaken.de/contact" />
+  </url>
+  <url>
+    <loc>https://huurbaken.de/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://huurbaken.de/privacy" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://huurbaken.de/nl/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://huurbaken.de/privacy" />
+  </url>
+  <url>
+    <loc>https://huurbaken.de/nl/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://huurbaken.de/privacy" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://huurbaken.de/nl/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://huurbaken.de/privacy" />
+  </url>
+</urlset>

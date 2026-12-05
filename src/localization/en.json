@@ -1,0 +1,356 @@
+{
+  "brand": {
+    "name": "HUURBAKEN",
+    "descriptor": "Direct Residential Property Acquisition"
+  },
+  "nav": {
+    "howItWorks": "How It Works",
+    "about": "About",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "privacy": "Privacy Policy",
+    "cta": "Request a Property Assessment",
+    "languageLabel": "Language",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu"
+  },
+  "accessibility": {
+    "skipToContent": "Skip to main content",
+    "primaryNavigation": "Primary navigation",
+    "footerNavigation": "Footer navigation"
+  },
+  "meta": {
+    "home": {
+      "title": "HUURBAKEN — Direct Acquisition of Rented Residential Property in Germany",
+      "description": "Sell your rented apartment, multi-family building, or residential portfolio in Germany directly to Huurbaken with clarity and direct communication."
+    },
+    "howItWorks": {
+      "title": "How It Works — HUURBAKEN",
+      "description": "A four-stage overview of how property owners can discuss selling a rented residential property directly with Huurbaken."
+    },
+    "about": {
+      "title": "About — HUURBAKEN",
+      "description": "Learn about Huurbaken's focus on direct residential property acquisition in Germany and our principles for working with landlords."
+    },
+    "faq": {
+      "title": "Frequently Asked Questions — HUURBAKEN",
+      "description": "Answers to common questions about selling rented apartments, existing tenancy agreements, and direct acquisition in Germany."
+    },
+    "contact": {
+      "title": "Request a Property Assessment — HUURBAKEN",
+      "description": "Submit your rented residential property details to start a direct, confidential acquisition conversation with Huurbaken."
+    },
+    "privacy": {
+      "title": "Privacy Policy — HUURBAKEN",
+      "description": "Information on how inquiry data submitted through this website is processed via Formspree."
+    },
+    "notFound": {
+      "title": "Page Not Found — HUURBAKEN",
+      "description": "The requested page could not be located."
+    }
+  },
+  "pages": {
+    "home": {
+      "eyebrow": "Germany · Direct Residential Acquisition",
+      "title": "Your property. Your decision. A direct way forward.",
+      "subtitle": "Own a rented apartment or residential building in Germany? Explore a straightforward way to discuss selling your property directly with Huurbaken.",
+      "primaryCta": "Request a Property Assessment",
+      "secondaryCta": "How It Works",
+      "heroImageAlt": "Classic German Gründerzeit residential apartment building facade in soft morning daylight",
+      "positioningEyebrow": "Our Approach",
+      "positioningTitle": "Direct acquisition built on clarity.",
+      "positioningSubtitle": "Selling a tenanted property involves considerations that differ from a vacant home. We focus on clear communication and a structured conversation from the start.",
+      "principles": {
+        "direct": {
+          "title": "Direct Communication",
+          "description": "Speak directly with the acquisition team reviewing your property, without intermediary layers or unnecessary handoffs."
+        },
+        "clarity": {
+          "title": "Clarity Throughout",
+          "description": "Every stage of the conversation is explained plainly—from initial property details to formal due diligence."
+        },
+        "understanding": {
+          "title": "Rented Residential Focus",
+          "description": "Dedicated exclusively to tenanted apartments, multi-family buildings, and residential portfolios across Germany."
+        }
+      },
+      "categoriesEyebrow": "Property Scope",
+      "categoriesTitle": "Properties we consider",
+      "categoriesSubtitle": "We review rented residential properties across German urban and regional markets, from single tenanted units to entire buildings.",
+      "categories": {
+        "apartment": {
+          "title": "Rented Apartments",
+          "description": "Individual condominium units (Eigentumswohnungen) with existing residential tenancies."
+        },
+        "multiFamily": {
+          "title": "Multi-Family Buildings",
+          "description": "Residential apartment buildings (Mehrfamilienhäuser) with multiple tenanted units."
+        },
+        "portfolio": {
+          "title": "Residential Portfolios",
+          "description": "Multiple rented residential units or buildings held under private or family ownership."
+        },
+        "inherited": {
+          "title": "Inherited Rental Properties",
+          "description": "Tenanted residential properties where heirs prefer a direct, structured sale conversation."
+        }
+      },
+      "benefitsEyebrow": "Why Consider a Direct Sale",
+      "benefitsTitle": "Addressing the realities of selling a tenanted property",
+      "benefitsImageAlt": "Well-maintained German multi-family residential building along a quiet tree-lined street",
+      "benefits": {
+        "tenancies": {
+          "title": "Respecting existing tenancies",
+          "description": "Under German law, existing residential lease agreements remain in effect upon sale. We evaluate properties with their current tenancy structure in mind."
+        },
+        "singleCounterparty": {
+          "title": "One direct counterparty",
+          "description": "Avoid coordinating viewings, inquiries, and negotiations across multiple prospective buyers."
+        },
+        "reducedEffort": {
+          "title": "Less administrative friction",
+          "description": "Discuss the property directly without preparing public listings or managing open-market marketing cycles."
+        },
+        "clearNegotiation": {
+          "title": "Structured evaluation",
+          "description": "Receive a clear indication of whether the property fits our acquisition criteria before committing to formal steps."
+        }
+      },
+      "processEyebrow": "Process",
+      "processTitle": "Four clear stages",
+      "processSubtitle": "A straightforward path from your initial inquiry to exploring a potential direct transaction.",
+      "processLink": "Read the full process",
+      "steps": {
+        "step1": {
+          "number": "01",
+          "title": "Share your property details",
+          "description": "Submit basic information about the location, property type, and current tenancy via our inquiry form."
+        },
+        "step2": {
+          "number": "02",
+          "title": "Huurbaken reviews your inquiry",
+          "description": "We assess the submitted details against our residential acquisition criteria and prepare relevant follow-up questions."
+        },
+        "step3": {
+          "number": "03",
+          "title": "Discuss the property and next steps",
+          "description": "In a direct conversation, we review tenancy specifics, building condition, and your objectives for a sale."
+        },
+        "step4": {
+          "number": "04",
+          "title": "Explore a potential direct sale",
+          "description": "If both sides wish to proceed, we outline the formal documentation and standard German notarial transfer steps."
+        }
+      },
+      "ctaEyebrow": "Direct Inquiry",
+      "ctaTitle": "Considering selling a rented property in Germany?",
+      "ctaDescription": "Share the key details of your apartment or residential building to start a confidential, non-binding conversation.",
+      "ctaButton": "Request a Property Assessment",
+      "faqEyebrow": "Questions",
+      "faqTitle": "Common questions from property owners",
+      "faqLink": "View all questions",
+      "faqPreview": [
+        {
+          "question": "What happens to existing tenants if I sell to Huurbaken?",
+          "answer": "Under German tenancy law, existing residential lease agreements remain valid and transfer to the new owner upon completion. A sale does not terminate a tenant's lease."
+        },
+        {
+          "question": "Does submitting an inquiry commit me to selling?",
+          "answer": "No. Submitting the property assessment form simply initiates an exploratory, non-binding conversation."
+        },
+        {
+          "question": "Which types of properties does Huurbaken review?",
+          "answer": "We focus on rented residential properties in Germany, including individual rented apartments, multi-family buildings, and residential portfolios."
+        }
+      ]
+    },
+    "howItWorks": {
+      "eyebrow": "Process",
+      "title": "How It Works",
+      "description": "A transparent, four-stage overview of how property owners can explore a direct sale of rented residential real estate with Huurbaken.",
+      "imageAlt": "Bright German Altbau residential apartment interior with high ceilings and oak parquet floor",
+      "stagesTitle": "From initial inquiry to formal review",
+      "stagesSubtitle": "Each stage is designed to keep communication direct and allow both parties to evaluate fit before taking formal steps.",
+      "stages": [
+        {
+          "number": "01",
+          "title": "Share your property details",
+          "description": "Use our inquiry form to provide your contact information, the property address, property category, and any relevant context such as unit count or tenancy status."
+        },
+        {
+          "number": "02",
+          "title": "Initial review by Huurbaken",
+          "description": "Our acquisition team reviews the submitted property profile to determine whether the location and residential structure align with our focus."
+        },
+        {
+          "number": "03",
+          "title": "Direct conversation & documentation",
+          "description": "If the property aligns, we arrange a direct discussion to review rental schedules, building upkeep, and any owner priorities."
+        },
+        {
+          "number": "04",
+          "title": "Exploring a formal agreement",
+          "description": "Where terms are mutually agreeable, the transaction proceeds through standard German real estate transfer formalities before a notary (Notar)."
+        }
+      ],
+      "preparationTitle": "Helpful information to have on hand",
+      "preparationDescription": "You do not need complete documentation to start a conversation. During later stages, the following items are typically helpful:",
+      "preparationItems": [
+        "Property address and approximate living area",
+        "Current rental income and number of tenanted units",
+        "Overview of existing lease agreements",
+        "Recent maintenance or building-level updates (if applicable)"
+      ],
+      "ctaTitle": "Ready to start a conversation?",
+      "ctaDescription": "Share your property details for an initial review without obligation.",
+      "ctaButton": "Request a Property Assessment"
+    },
+    "about": {
+      "eyebrow": "About Huurbaken",
+      "title": "A focused approach to rented residential property.",
+      "description": "Huurbaken is a German direct residential property acquisition company dedicated to working with landlords, families, and portfolio owners.",
+      "imageAlt": "Classic German Gründerzeit residential building exterior",
+      "narrativeTitle": "Why we focus exclusively on rented housing",
+      "narrativeParagraphs": [
+        "Selling a tenanted apartment or residential building in Germany requires a different conversation than selling an unoccupied home. Owners often balance ongoing tenant relationships, building upkeep, and the practical effort of open-market sales.",
+        "Huurbaken was conceived around a single, clear purpose: giving owners of rented residential properties a direct counterparty to speak with—without listing portals, brokerage layers, or unnecessary complexity.",
+        "We respect the legal and social framework of German residential tenancies. Existing leases continue as agreed, and every inquiry is handled with discretion and clarity."
+      ],
+      "pillarsTitle": "How we work",
+      "pillars": [
+        {
+          "title": "Discretion",
+          "description": "Property inquiries are reviewed confidentially without public marketing or public property listings."
+        },
+        {
+          "title": "Clarity",
+          "description": "We communicate clearly about what information we need and whether a property fits our acquisition focus."
+        },
+        {
+          "title": "Continuity",
+          "description": "Existing residential tenancy agreements remain intact in accordance with German law."
+        }
+      ],
+      "noteTitle": "Project Notice",
+      "noteDescription": "Huurbaken is a fictional German property acquisition brand created for this technical product implementation. Verified legal registration, office address, and statutory Impressum details are intentionally omitted rather than fabricated."
+    },
+    "faq": {
+      "eyebrow": "Frequently Asked Questions",
+      "title": "Clear answers for property owners",
+      "description": "Practical information about direct residential property acquisition, existing tenancies, and how inquiries are handled.",
+      "items": [
+        {
+          "question": "What types of properties does Huurbaken consider?",
+          "answer": "We consider rented residential properties in Germany, including individual rented apartments (Eigentumswohnungen), multi-family buildings (Mehrfamilienhäuser), inherited rental properties, and residential portfolios."
+        },
+        {
+          "question": "What happens to my tenants and existing lease agreements?",
+          "answer": "Under German law (Kauf bricht nicht Miete), existing residential lease agreements remain fully valid when a property is sold. Tenants keep their contractual rights, and the buyer steps into the existing landlord obligations."
+        },
+        {
+          "question": "Does submitting the inquiry form create any obligation?",
+          "answer": "No. Submitting your property details is completely non-binding and serves only to start an initial direct conversation."
+        },
+        {
+          "question": "Is Huurbaken a real estate portal or traditional brokerage?",
+          "answer": "No. Huurbaken is not a listing portal or agency marketplace. We focus on direct acquisition conversations with property owners."
+        },
+        {
+          "question": "What information should I include in my initial inquiry?",
+          "answer": "Your name, email address, property type, and full property address are required. If available, you can also share your phone number, the number of residential units, and any helpful context."
+        },
+        {
+          "question": "How is my inquiry data handled?",
+          "answer": "Your submitted details are used solely to review and respond to your property inquiry. Please see our Privacy Policy for details on Formspree-based submission handling."
+        }
+      ],
+      "ctaTitle": "Have a specific question about your property?",
+      "ctaDescription": "Include your question in our inquiry form and we will address it directly.",
+      "ctaButton": "Contact Huurbaken"
+    },
+    "contact": {
+      "eyebrow": "Contact",
+      "title": "Request a Property Assessment",
+      "description": "Share the details of your rented residential property in Germany to begin a direct, confidential conversation.",
+      "sideTitle": "What to expect",
+      "sideItems": [
+        "Direct review by the acquisition team",
+        "No public property listing required",
+        "Non-binding initial conversation",
+        "Respect for existing tenancy agreements"
+      ],
+      "privacyNote": "By submitting this form, you consent only to Huurbaken processing your inquiry to respond to your request. No marketing subscriptions are bundled."
+    },
+    "privacy": {
+      "eyebrow": "Legal & Privacy",
+      "title": "Privacy Policy",
+      "description": "How inquiry information submitted through the Huurbaken website is processed.",
+      "sections": [
+        {
+          "title": "1. Purpose of Data Collection",
+          "body": "When you submit the property assessment or contact form on this website, we collect the information you provide (such as your name, email address, optional phone number, property type, property address, optional unit count, and additional notes) solely to review your property inquiry and communicate with you regarding your request."
+        },
+        {
+          "title": "2. Form Submission Processing (Formspree)",
+          "body": "Inquiry form submissions are transmitted directly to Formspree (formspree.io) for email-based lead notification delivery. Formspree processes the submitted form fields in order to forward your inquiry. This static frontend application does not operate a separate custom database."
+        },
+        {
+          "title": "3. Consent & Data Minimization",
+          "body": "Submission requires your explicit consent via an unchecked-by-default checkbox. We do not bundle unrelated marketing consent into property inquiries, and we do not log submitted personal details to browser console outputs."
+        },
+        {
+          "title": "4. Entity & Compliance Notice",
+          "body": "Huurbaken is a fictional German property acquisition brand created for a technical recruitment challenge. No fabricated company registration, tax ID, or physical office address is presented. Before any live commercial operation, this policy and statutory Impressum details must be completed and reviewed for GDPR (DSGVO) compliance."
+        }
+      ]
+    },
+    "notFound": {
+      "eyebrow": "404",
+      "title": "Page not found",
+      "description": "The page you are looking for may have been moved or does not exist.",
+      "backHome": "Return to Home"
+    }
+  },
+  "form": {
+    "fullNameLabel": "Full Name",
+    "fullNamePlaceholder": "Your full name",
+    "emailLabel": "Email Address",
+    "emailPlaceholder": "name@example.com",
+    "phoneLabel": "Phone Number (Optional)",
+    "phonePlaceholder": "+49 ...",
+    "propertyTypeLabel": "Property Type",
+    "propertyTypes": {
+      "apartment": "Rented Apartment",
+      "multi-family": "Multi-Family Residential Building",
+      "portfolio": "Residential Property Portfolio",
+      "other": "Other Residential Property"
+    },
+    "propertyAddressLabel": "Full Property Address",
+    "propertyAddressPlaceholder": "Street, house number, postal code, and city",
+    "unitCountLabel": "Number of Units (Optional)",
+    "unitCountPlaceholder": "e.g. 1 or 8",
+    "additionalInfoLabel": "Additional Information (Optional)",
+    "additionalInfoPlaceholder": "Share any relevant context about the tenancy, building condition, or questions.",
+    "consentLabel": "I agree that Huurbaken may process the details in this form solely to respond to my property inquiry.",
+    "submit": "Submit Inquiry",
+    "submitting": "Sending Inquiry...",
+    "successTitle": "Inquiry Received",
+    "successMessage": "Thank you. Your property inquiry has been submitted successfully.",
+    "sendAnother": "Submit another inquiry",
+    "errorTitle": "Submission Failed",
+    "errorGeneric": "We could not submit your inquiry at this moment. Please try again later.",
+    "errorNotConfigured": "Form submission endpoint is not configured (VITE_FORMSPREE_ENDPOINT).",
+    "validation": {
+      "fullNameRequired": "Please enter your full name.",
+      "emailInvalid": "Please enter a valid email address.",
+      "propertyAddressRequired": "Please enter the full property address.",
+      "consentRequired": "Please confirm your consent before submitting."
+    }
+  },
+  "footer": {
+    "tagline": "Direct acquisition of rented residential properties in Germany.",
+    "navigationHeading": "Navigation",
+    "legalHeading": "Legal & Language",
+    "copyright": "HUURBAKEN — Fictional German direct property acquisition brand (technical challenge)."
+  }
+}
