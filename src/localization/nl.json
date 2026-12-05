@@ -213,31 +213,79 @@
     },
     "about": {
       "eyebrow": "Over Huurbaken",
-      "title": "Een gerichte aanpak voor verhuurd woonvastgoed.",
-      "description": "Huurbaken is een Duits vastgoedbedrijf dat zich richt op de directe aankoop van verhuurde woonobjecten van particuliere verhuurders, families en portefeuillehouders.",
+      "title": "Ontworpen voor de praktijk van verhuurd woonvastgoed verkopen.",
+      "description": "Huurbaken is een Duits vastgoedmerk voor directe aankoop dat verhuurders, families en portefeuillehouders een rustige, transparante route biedt voor de verkoop van verhuurde woningen.",
       "imageAlt": "Klassieke Duitse Gründerzeit-woongevel",
-      "narrativeTitle": "Waarom wij ons uitsluitend richten op verhuurde woningen",
-      "narrativeParagraphs": [
-        "Het verkopen van een verhuurd appartement of woongebouw in Duitsland vraagt om een ander gesprek dan de verkoop van een leegstaande woning. Eigenaren wegen lopende huurrelaties, onderhoud en de praktische belasting van een reguliere verkoop zorgvuldig af.",
-        "Huurbaken is opgezet met één helder doel: eigenaren van verhuurd woonvastgoed een directe gesprekspartner bieden, zonder tussenkomst van woningportalen, makelaarslagen of onnodige complexiteit.",
-        "Wij respecteren het juridische en maatschappelijke kader van het Duitse huurrecht. Bestaande huurovereenkomsten blijven ongewijzigd van kracht en elke aanvraag wordt discreet behandeld."
+      "secondaryImageAlt": "Verzorgde Duitse meergezinswoning aan een groene woonstraat",
+      "problemEyebrow": "Praktische Uitdagingen",
+      "problemTitle": "Waarom verhuurd vastgoed om een andere aanpak vraagt",
+      "problemSubtitle": "Het verkopen van een verhuurd appartement of woongebouw brengt juridische en praktische vragen met zich mee waarop een reguliere verkoop zelden goed aansluit.",
+      "challengeLabel": "Veelvoorkomende Uitdaging",
+      "approachLabel": "Hoe Huurbaken Dit Oplost",
+      "problems": [
+        {
+          "number": "01",
+          "title": "Bestaande Huurcontracten & Continuïteit",
+          "challenge": "Veel reguliere kopers aarzelen bij verhuurde objecten of onderschatten de Duitse huurbescherming.",
+          "solution": "Wij richten ons uitsluitend op verhuurd woonvastgoed en beoordelen objecten met behoud van bestaande huurovereenkomsten volgens Duits recht (Kauf bricht nicht Miete)."
+        },
+        {
+          "number": "02",
+          "title": "Discretie Zonder Openbare Advertenties",
+          "challenge": "Een verhuurd pand op openbare woningsites plaatsen kan onrust geven bij huurders en leiden tot onnodige bezichtigingen.",
+          "solution": "Elke aanvraag wordt vertrouwelijk beoordeeld door één directe gesprekspartner—zonder openbare advertenties of groepsbezichtigingen."
+        },
+        {
+          "number": "03",
+          "title": "Overzicht bij Geërfd of Particulier Bezit",
+          "challenge": "Erfgenamen en particuliere verhuurders zoeken vaak een overzichtelijk en voorspelbaar gesprek in plaats van langdurige marktonzekerheid.",
+          "solution": "Wij werken via vier heldere stappen, van eerste beoordeling tot de gebruikelijke Duitse notariële overdracht (Notar), op uw tempo."
+        },
+        {
+          "number": "04",
+          "title": "Direct Contact Zonder Tussenlagen",
+          "challenge": "Schakelen via meerdere tussenpersonen en verschillende gegadigden kost tijd en zorgt voor onduidelijkheid.",
+          "solution": "Vanaf het eerste contact spreekt u rechtstreeks met het aankoopteam dat uw woning beoordeelt."
+        }
       ],
-      "pillarsTitle": "Onze uitgangspunten",
+      "audienceEyebrow": "Voor Wie Wij Werken",
+      "audienceTitle": "Ondersteuning bij uiteenlopende eigendomssituaties",
+      "audienceSubtitle": "Of u nu één verhuurd appartement bezit of een volledige meergezinswoning in Duitsland beheert, onze werkwijze sluit aan bij uw situatie.",
+      "audiences": [
+        {
+          "title": "Particuliere Verhuurders",
+          "description": "Eigenaren die hun bezit willen vereenvoudigen of het doorlopende verhuurbeheer willen overdragen."
+        },
+        {
+          "title": "Eigenaren van Meergezinswoningen",
+          "description": "Eigenaren van verhuurde woongebouwen (Mehrfamilienhäuser) die een discrete beoordeling met één koper verkiezen."
+        },
+        {
+          "title": "Erfgenamen van Verhuurd Vastgoed",
+          "description": "Families die een geërfde verhuurde woning overzichtelijk en met minimale administratieve belasting willen bespreken."
+        },
+        {
+          "title": "Woonportefeuillehouders",
+          "description": "Beleggers die meerdere verhuurde wooneenheden of panden in Duitsland willen herstructureren."
+        }
+      ],
+      "pillarsEyebrow": "Uitgangspunten",
+      "pillarsTitle": "Waar iedere eigenaar op kan rekenen",
       "pillars": [
         {
           "title": "Discretie",
-          "description": "Aanvragen worden vertrouwelijk beoordeeld zonder openbare plaatsing of publieke woningadvertenties."
+          "description": "Elke aanvraag wordt vertrouwelijk behandeld. Uw woning wordt nooit openbaar geadverteerd of op portalen geplaatst."
         },
         {
           "title": "Helderheid",
-          "description": "Wij communiceren duidelijk welke informatie nodig is en of een object past binnen onze aankoopfocus."
+          "description": "Duidelijke terugkoppeling over welke gegevens nodig zijn en of een object past binnen onze aankoopcriteria."
         },
         {
           "title": "Continuïteit",
-          "description": "Bestaande huurovereenkomsten blijven conform de Duitse wetgeving intact."
+          "description": "Bestaande huurovereenkomsten en huurdersrechten blijven volledig gerespecteerd conform de Duitse wetgeving."
         }
       ],
-      "noteTitle": "Projectvermelding",
+      "noteTitle": "Transparantie & Projectvermelding",
       "noteDescription": "Huurbaken is een fictief Duits vastgoedmerk dat is ontwikkeld voor deze technische praktijkopdracht. Handelsregistergegevens, een fysiek vestigingsadres en een wettelijk Impressum zijn bewust niet gefabriceerd."
     },
     "faq": {

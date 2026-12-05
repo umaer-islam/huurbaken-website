@@ -213,31 +213,79 @@
     },
     "about": {
       "eyebrow": "About Huurbaken",
-      "title": "A focused approach to rented residential property.",
-      "description": "Huurbaken is a German direct residential property acquisition company dedicated to working with landlords, families, and portfolio owners.",
+      "title": "Built to solve the practical realities of selling rented property.",
+      "description": "Huurbaken is a German direct residential property acquisition brand focused on giving landlords, families, and portfolio owners a calm, transparent path to sell tenanted housing.",
       "imageAlt": "Classic German Gründerzeit residential building exterior",
-      "narrativeTitle": "Why we focus exclusively on rented housing",
-      "narrativeParagraphs": [
-        "Selling a tenanted apartment or residential building in Germany requires a different conversation than selling an unoccupied home. Owners often balance ongoing tenant relationships, building upkeep, and the practical effort of open-market sales.",
-        "Huurbaken was conceived around a single, clear purpose: giving owners of rented residential properties a direct counterparty to speak with—without listing portals, brokerage layers, or unnecessary complexity.",
-        "We respect the legal and social framework of German residential tenancies. Existing leases continue as agreed, and every inquiry is handled with discretion and clarity."
+      "secondaryImageAlt": "Well-maintained German multi-family residential building on a tree-lined street",
+      "problemEyebrow": "Real-World Challenges",
+      "problemTitle": "Why selling a tenanted property requires a different approach",
+      "problemSubtitle": "Selling an occupied apartment or residential building involves practical and legal realities that standard open-market sales rarely handle well.",
+      "challengeLabel": "Common Owner Challenge",
+      "approachLabel": "How Huurbaken Solves It",
+      "problems": [
+        {
+          "number": "01",
+          "title": "Existing Tenancies & Legal Continuity",
+          "challenge": "Many prospective buyers hesitate around occupied units or misunderstand German tenancy protection.",
+          "solution": "We focus exclusively on rented residential property and evaluate buildings with existing lease agreements remaining fully intact under German law (Kauf bricht nicht Miete)."
+        },
+        {
+          "number": "02",
+          "title": "Confidentiality Without Public Listings",
+          "challenge": "Publishing a tenanted property on open portals can unsettle tenants and bring repeated, unqualified viewings.",
+          "solution": "Every property is reviewed confidentially with one direct counterparty—no public property ads or open-house disruptions."
+        },
+        {
+          "number": "03",
+          "title": "Clarity for Inherited & Private Ownership",
+          "challenge": "Heirs and private landlords often want a structured, predictable conversation rather than drawn-out market uncertainty.",
+          "solution": "We follow four transparent stages from initial property review to standard German notarial transfer (Notar), paced around your decision."
+        },
+        {
+          "number": "04",
+          "title": "Direct Communication Without Layers",
+          "challenge": "Coordinating through multiple intermediaries and competing prospective buyers consumes time and blurs expectations.",
+          "solution": "You speak directly with the acquisition team reviewing your property from the very first inquiry."
+        }
       ],
-      "pillarsTitle": "How we work",
+      "audienceEyebrow": "Who We Work With",
+      "audienceTitle": "Supporting owners across residential situations",
+      "audienceSubtitle": "Whether you hold a single rented condominium or manage an entire multi-family building in Germany, our process adapts to the realities of your ownership.",
+      "audiences": [
+        {
+          "title": "Private Landlords",
+          "description": "Owners looking to simplify their holdings or step back from ongoing rental management."
+        },
+        {
+          "title": "Multi-Family Building Owners",
+          "description": "Owners of tenanted residential buildings (Mehrfamilienhäuser) seeking a discreet single-counterparty review."
+        },
+        {
+          "title": "Heirs of Rental Properties",
+          "description": "Families navigating an inherited tenanted property who value structure, clarity, and minimal administrative friction."
+        },
+        {
+          "title": "Residential Portfolio Owners",
+          "description": "Investors rebalancing multiple tenanted residential units or buildings across German markets."
+        }
+      ],
+      "pillarsEyebrow": "Standards",
+      "pillarsTitle": "Our commitments to every property owner",
       "pillars": [
         {
           "title": "Discretion",
-          "description": "Property inquiries are reviewed confidentially without public marketing or public property listings."
+          "description": "Every inquiry is handled privately. Your property is never listed publicly or shared on open marketplaces."
         },
         {
           "title": "Clarity",
-          "description": "We communicate clearly about what information we need and whether a property fits our acquisition focus."
+          "description": "Plain, direct feedback on what information is needed and whether a property aligns with our acquisition criteria."
         },
         {
           "title": "Continuity",
-          "description": "Existing residential tenancy agreements remain intact in accordance with German law."
+          "description": "Existing residential leases and tenant rights remain fully respected in accordance with German tenancy law."
         }
       ],
-      "noteTitle": "Project Notice",
+      "noteTitle": "Transparency & Project Notice",
       "noteDescription": "Huurbaken is a fictional German property acquisition brand created for this technical product implementation. Verified legal registration, office address, and statutory Impressum details are intentionally omitted rather than fabricated."
     },
     "faq": {
