@@ -11,6 +11,7 @@ import {
   CustomSelect,
   type SelectOption,
 } from '@/components/FormControls';
+import RubberSegment from '@/components/ui/RubberSegment';
 import type {
   FormSubmissionStatus,
   PropertyCategory,
@@ -284,30 +285,30 @@ export function PropertyInquiryForm({
       {/* Mode Switcher */}
       {allowModeSwitch && (
         <div className="mb-8">
-          <div
-            role="tablist"
-            aria-label={t('form.sectionContact')}
-            className="inline-grid w-full grid-cols-2 rounded-full border border-[var(--color-border-subtle)] bg-[var(--color-warm-ivory)]/75 p-1 sm:w-auto"
-          >
-            {(['quick', 'full'] as const).map((tab) => {
-              const active = mode === tab;
-              return (
-                <button
-                  key={tab}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setMode(tab)}
-                  className={`rounded-full px-4 py-2 text-xs font-medium transition-all duration-200 sm:px-5 sm:text-sm cursor-pointer ${
-                    active
-                      ? 'bg-[var(--color-deep-forest)] text-[var(--color-warm-ivory)] shadow-xs'
-                      : 'text-[var(--color-charcoal-muted)] hover:text-[var(--color-deep-forest)]'
-                  }`}
-                >
-                  {tab === 'quick' ? t('form.modeQuick') : t('form.modeFull')}
-                </button>
-              );
-            })}
+          <div className="max-w-full overflow-x-auto pb-0.5">
+            <RubberSegment
+              items={[
+                { value: 'quick', label: t('form.modeQuick') },
+                { value: 'full', label: t('form.modeFull') },
+              ]}
+              value={mode}
+              onChange={(nextValue) => setMode(nextValue as InquiryFormMode)}
+              trackColor="#EFECE3"
+              thumbColor="#173B32"
+              textColor="#252B27"
+              activeTextColor="#F4F0E7"
+              size="md"
+              radius={999}
+              inset={4}
+              equalSlots={false}
+              stretch={100}
+              squash={3}
+              speed={1}
+              glide={75}
+              draggable
+              aria-label={t('form.sectionContact')}
+              className="border border-[var(--color-border-subtle)]"
+            />
           </div>
           <p className="mt-3 text-xs leading-relaxed text-[var(--color-charcoal-muted)] sm:text-sm">
             {isQuick ? t('form.modeHintQuick') : t('form.modeHintFull')}

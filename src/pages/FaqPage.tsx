@@ -6,6 +6,7 @@ import { FAQAccordion, type FAQItem } from '@/components/FAQAccordion';
 import { PageMeta } from '@/components/PageMeta';
 import { Heading, Text } from '@/components/Typography';
 import { EditorialLink } from '@/components/motion/EditorialLink';
+import RubberSegment from '@/components/ui/RubberSegment';
 import { useLocalizedNavigation } from '@/hooks/useLocalizedNavigation';
 import { CTASection } from '@/sections/CTASection';
 import { PageHeaderSection } from '@/sections/PageHeaderSection';
@@ -105,30 +106,30 @@ export function FaqPage() {
                   )}
                 </div>
 
-                <div
-                  role="tablist"
-                  aria-label={t('pages.faq.eyebrow')}
-                  className="flex flex-wrap gap-2"
-                >
-                  {CATEGORY_KEYS.map((cat) => {
-                    const active = activeCategory === cat;
-                    return (
-                      <button
-                        key={cat}
-                        type="button"
-                        role="tab"
-                        aria-selected={active}
-                        onClick={() => setActiveCategory(cat)}
-                        className={`rounded-full border px-4 py-1.5 text-xs font-medium transition-all duration-200 sm:text-sm cursor-pointer ${
-                          active
-                            ? 'border-[var(--color-deep-forest)] bg-[var(--color-deep-forest)] text-[var(--color-warm-ivory)] shadow-xs'
-                            : 'border-[var(--color-border-subtle)] bg-[var(--color-white)] text-[var(--color-charcoal-muted)] hover:border-[var(--color-deep-forest)] hover:text-[var(--color-deep-forest)]'
-                        }`}
-                      >
-                        {t(`pages.faq.categories.${cat}`)}
-                      </button>
-                    );
-                  })}
+                <div className="max-w-full overflow-x-auto pb-1">
+                  <RubberSegment
+                    items={CATEGORY_KEYS.map((cat) => ({
+                      value: cat,
+                      label: t(`pages.faq.categories.${cat}`),
+                    }))}
+                    value={activeCategory}
+                    onChange={(nextValue) => setActiveCategory(nextValue as FAQCategoryKey)}
+                    trackColor="#FFFFFF"
+                    thumbColor="#173B32"
+                    textColor="#252B27"
+                    activeTextColor="#F4F0E7"
+                    size="md"
+                    radius={999}
+                    inset={4}
+                    equalSlots={false}
+                    stretch={100}
+                    squash={3}
+                    speed={1}
+                    glide={75}
+                    draggable
+                    aria-label={t('pages.faq.eyebrow')}
+                    className="border border-[var(--color-border-subtle)] shadow-[0_2px_10px_rgba(23,59,50,0.04)]"
+                  />
                 </div>
               </div>
 
