@@ -13,7 +13,7 @@ Built around one primary business objective: **making it calm, credible, and eff
 
 ### Logo & Favicon Assets
 
-All original Huurbaken SVG logo variants and the favicon are included in [`brand/`](./brand):
+All original Huurbaken SVG logo variants and the favicon are included in [`brand/`](./brand) and also available in the shared **Design & Brand Assets Drive Folder**: https://drive.google.com/drive/folders/1DPdRdVJEmEIF6Jo5Vlts41tcaUCteybS?usp=sharing
 
 | Asset | File | Usage |
 | --- | --- | --- |
