@@ -489,10 +489,19 @@
       ]
     },
     "notFound": {
-      "eyebrow": "404",
-      "title": "Pagina niet gevonden",
-      "description": "De pagina die u zoekt is mogelijk verplaatst of bestaat niet.",
-      "backHome": "Terug naar Home"
+      "eyebrow": "404 · Adres Niet Gevonden",
+      "title": "Dit adres staat niet op onze kaart.",
+      "description": "De opgevraagde pagina is mogelijk verplaatst, hernoemd of bestaat niet. Ga terug naar Home of kies hieronder direct een van onze belangrijkste onderdelen.",
+      "requestedPathLabel": "Opgevraagd pad",
+      "backHome": "Terug naar Home",
+      "contactCta": "Vraag een Woningbeoordeling aan",
+      "helpfulHeading": "Direct Verder",
+      "links": {
+        "howItWorks": "Bekijk onze vier heldere stappen richting directe aankoop.",
+        "about": "Hoe wij praktische knelpunten voor verhuurders oplossen.",
+        "faq": "Duidelijke antwoorden over huurcontracten, Notar en privacy.",
+        "contact": "Laat uw gegevens achter voor een vertrouwelijke beoordeling."
+      }
     }
   },
   "form": {

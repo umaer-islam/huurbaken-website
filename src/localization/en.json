@@ -489,10 +489,19 @@
       ]
     },
     "notFound": {
-      "eyebrow": "404",
-      "title": "Page not found",
-      "description": "The page you are looking for may have been moved or does not exist.",
-      "backHome": "Return to Home"
+      "eyebrow": "404 · Address Not Found",
+      "title": "This address isn't on our map.",
+      "description": "The page you requested may have moved, been renamed, or does not exist. You can return to the homepage or jump directly to one of our main sections below.",
+      "requestedPathLabel": "Requested path",
+      "backHome": "Return to Home",
+      "contactCta": "Request a Property Assessment",
+      "helpfulHeading": "Helpful Destinations",
+      "links": {
+        "howItWorks": "Understand our four-stage direct acquisition process.",
+        "about": "How we solve real challenges for landlords of rented homes.",
+        "faq": "Clear answers on leases, tenants, Notar transfer, and privacy.",
+        "contact": "Leave your details for a confidential property assessment."
+      }
     }
   },
   "form": {
