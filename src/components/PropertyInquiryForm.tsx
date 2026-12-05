@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -17,8 +17,21 @@ import type {
   PropertyInquiryValues,
 } from '@/types/form';
 
+export type InquiryFormMode = 'quick' | 'full';
+
 interface PropertyInquiryFormProps {
   className?: string;
+  defaultMode?: InquiryFormMode;
+  allowModeSwitch?: boolean;
+  initialLocation?: string;
+  idPrefix?: string;
+}
+
+interface SubmittedSummary {
+  fullName: string;
+  propertyTypeLabel: string;
+  propertyAddress: string;
+  mode: InquiryFormMode;
 }
 
 function getInputClass(hasError?: boolean) {
@@ -29,10 +42,18 @@ function getInputClass(hasError?: boolean) {
   }`;
 }
 
-export function PropertyInquiryForm({ className = '' }: PropertyInquiryFormProps) {
+export function PropertyInquiryForm({
+  className = '',
+  defaultMode = 'full',
+  allowModeSwitch = true,
+  initialLocation,
+  idPrefix = 'inquiry',
+}: PropertyInquiryFormProps) {
   const { t } = useTranslation();
+  const [mode, setMode] = useState<InquiryFormMode>(defaultMode);
   const [status, setStatus] = useState<FormSubmissionStatus>('idle');
   const [serverError, setServerError] = useState<string | null>(null);
+  const [submittedSummary, setSubmittedSummary] = useState<SubmittedSummary | null>(null);
 
   const propertyTypeOptions: readonly SelectOption<PropertyCategory>[] = useMemo(
     () => [
@@ -54,7 +75,7 @@ export function PropertyInquiryForm({ className = '' }: PropertyInquiryFormProps
         propertyAddress: z
           .string()
           .trim()
-          .min(4, t('form.validation.propertyAddressRequired')),
+          .min(2, t('form.validation.propertyAddressRequired')),
         unitCount: z.string().trim().optional(),
         additionalInfo: z.string().trim().optional(),
         consent: z.boolean().refine((val) => val === true, {
@@ -70,6 +91,7 @@ export function PropertyInquiryForm({ className = '' }: PropertyInquiryFormProps
     register,
     handleSubmit,
     reset,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm<PropertyInquiryValues>({
     resolver: zodResolver(schema),
@@ -78,7 +100,7 @@ export function PropertyInquiryForm({ className = '' }: PropertyInquiryFormProps
       email: '',
       phone: '',
       propertyType: 'apartment',
-      propertyAddress: '',
+      propertyAddress: initialLocation ?? '',
       unitCount: '',
       additionalInfo: '',
       consent: false,
@@ -86,10 +108,26 @@ export function PropertyInquiryForm({ className = '' }: PropertyInquiryFormProps
     },
   });
 
+  useEffect(() => {
+    if (initialLocation && initialLocation.trim().length > 0) {
+      setValue('propertyAddress', initialLocation, { shouldValidate: false, shouldDirty: true });
+    }
+  }, [initialLocation, setValue]);
+
   const onSubmit = async (values: PropertyInquiryValues) => {
     if (isSubmitting || status === 'submitting') return;
 
+    const matchedType =
+      propertyTypeOptions.find((opt) => opt.value === values.propertyType)?.label ??
+      values.propertyType;
+
     if (values._gotcha && values._gotcha.trim().length > 0) {
+      setSubmittedSummary({
+        fullName: values.fullName,
+        propertyTypeLabel: matchedType,
+        propertyAddress: values.propertyAddress,
+        mode,
+      });
       setStatus('success');
       reset();
       return;
@@ -113,13 +151,14 @@ export function PropertyInquiryForm({ className = '' }: PropertyInquiryFormProps
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
+          inquiryMode: mode,
           fullName: values.fullName,
           email: values.email,
           phone: values.phone || undefined,
           propertyType: values.propertyType,
           propertyAddress: values.propertyAddress,
-          unitCount: values.unitCount || undefined,
-          additionalInfo: values.additionalInfo || undefined,
+          unitCount: mode === 'full' ? values.unitCount || undefined : undefined,
+          additionalInfo: mode === 'full' ? values.additionalInfo || undefined : undefined,
           consent: values.consent ? 'confirmed' : 'declined',
           _gotcha: values._gotcha || '',
         }),
@@ -132,6 +171,12 @@ export function PropertyInquiryForm({ className = '' }: PropertyInquiryFormProps
         throw new Error(data?.errors?.[0]?.message || t('form.errorGeneric'));
       }
 
+      setSubmittedSummary({
+        fullName: values.fullName,
+        propertyTypeLabel: matchedType,
+        propertyAddress: values.propertyAddress,
+        mode,
+      });
       setStatus('success');
       reset();
     } catch (error) {
@@ -158,17 +203,53 @@ export function PropertyInquiryForm({ className = '' }: PropertyInquiryFormProps
             className="mt-0.5 h-6 w-6 shrink-0 text-[var(--color-success)]"
             aria-hidden="true"
           />
-          <div>
+          <div className="min-w-0 flex-1">
             <h3 className="font-[family-name:var(--font-serif)] text-2xl text-[var(--color-deep-forest)]">
               {t('form.successTitle')}
             </h3>
-            <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-[var(--color-text-secondary)]">
+            <p className="mt-2.5 text-sm leading-relaxed text-[var(--color-text-secondary)] sm:text-base">
               {t('form.successMessage')}
             </p>
+
+            {submittedSummary && (
+              <div className="mt-5 rounded-[var(--radius-sm)] border border-[var(--color-border-subtle)] bg-[var(--color-warm-ivory)]/60 p-4 text-xs sm:text-sm">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--color-muted-gold-dark)]">
+                  {t('form.summaryLabel')}
+                </p>
+                <dl className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-3">
+                  <div>
+                    <dt className="text-[var(--color-charcoal-muted)]">{t('form.fullNameLabel')}</dt>
+                    <dd className="font-medium text-[var(--color-deep-forest)]">
+                      {submittedSummary.fullName}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-[var(--color-charcoal-muted)]">{t('form.propertyTypeLabel')}</dt>
+                    <dd className="font-medium text-[var(--color-deep-forest)]">
+                      {submittedSummary.propertyTypeLabel}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-[var(--color-charcoal-muted)]">
+                      {submittedSummary.mode === 'quick'
+                        ? t('form.locationQuickLabel')
+                        : t('form.propertyAddressLabel')}
+                    </dt>
+                    <dd className="font-medium text-[var(--color-deep-forest)]">
+                      {submittedSummary.propertyAddress}
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+            )}
+
             <button
               type="button"
-              onClick={() => setStatus('idle')}
-              className="mt-5 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--color-deep-forest)] underline decoration-[var(--color-muted-gold)] underline-offset-8 hover:opacity-80 cursor-pointer"
+              onClick={() => {
+                setSubmittedSummary(null);
+                setStatus('idle');
+              }}
+              className="mt-6 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--color-deep-forest)] underline decoration-[var(--color-muted-gold)] underline-offset-8 hover:opacity-80 cursor-pointer"
             >
               {t('form.sendAnother')}
             </button>
@@ -179,24 +260,60 @@ export function PropertyInquiryForm({ className = '' }: PropertyInquiryFormProps
   }
 
   const busy = isSubmitting || status === 'submitting';
+  const isQuick = mode === 'quick';
+  const fid = (name: string) => `${idPrefix}-${name}`;
 
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className={`rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] bg-[var(--color-white)] p-6 shadow-[0_8px_28px_rgba(23,59,50,0.04)] sm:p-10 ${className}`.trim()}
+      className={`rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] bg-[var(--color-white)] p-6 shadow-[0_12px_36px_rgba(23,59,50,0.05)] sm:p-10 ${className}`.trim()}
     >
       {/* Honeypot spam protection */}
       <div aria-hidden="true" className="hidden">
-        <label htmlFor="_gotcha">Leave this field empty</label>
+        <label htmlFor={fid('_gotcha')}>Leave this field empty</label>
         <input
-          id="_gotcha"
+          id={fid('_gotcha')}
           type="text"
           tabIndex={-1}
           autoComplete="off"
           {...register('_gotcha')}
         />
       </div>
+
+      {/* Mode Switcher */}
+      {allowModeSwitch && (
+        <div className="mb-8">
+          <div
+            role="tablist"
+            aria-label={t('form.sectionContact')}
+            className="inline-grid w-full grid-cols-2 rounded-full border border-[var(--color-border-subtle)] bg-[var(--color-warm-ivory)]/75 p-1 sm:w-auto"
+          >
+            {(['quick', 'full'] as const).map((tab) => {
+              const active = mode === tab;
+              return (
+                <button
+                  key={tab}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setMode(tab)}
+                  className={`rounded-full px-4 py-2 text-xs font-medium transition-all duration-200 sm:px-5 sm:text-sm cursor-pointer ${
+                    active
+                      ? 'bg-[var(--color-deep-forest)] text-[var(--color-warm-ivory)] shadow-xs'
+                      : 'text-[var(--color-charcoal-muted)] hover:text-[var(--color-deep-forest)]'
+                  }`}
+                >
+                  {tab === 'quick' ? t('form.modeQuick') : t('form.modeFull')}
+                </button>
+              );
+            })}
+          </div>
+          <p className="mt-3 text-xs leading-relaxed text-[var(--color-charcoal-muted)] sm:text-sm">
+            {isQuick ? t('form.modeHintQuick') : t('form.modeHintFull')}
+          </p>
+        </div>
+      )}
 
       {status === 'error' && serverError && (
         <motion.div
@@ -223,23 +340,27 @@ export function PropertyInquiryForm({ className = '' }: PropertyInquiryFormProps
         <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div>
             <label
-              htmlFor="fullName"
+              htmlFor={fid('fullName')}
               className="block text-sm font-medium text-[var(--color-text-primary)]"
             >
               {t('form.fullNameLabel')} <span aria-hidden="true">*</span>
             </label>
             <input
-              id="fullName"
+              id={fid('fullName')}
               type="text"
               autoComplete="name"
               placeholder={t('form.fullNamePlaceholder')}
               aria-invalid={Boolean(errors.fullName)}
-              aria-describedby={errors.fullName ? 'fullName-error' : undefined}
+              aria-describedby={errors.fullName ? fid('fullName-error') : undefined}
               className={getInputClass(Boolean(errors.fullName))}
               {...register('fullName')}
             />
             {errors.fullName && (
-              <p id="fullName-error" role="alert" className="mt-1.5 text-xs text-[var(--color-error)]">
+              <p
+                id={fid('fullName-error')}
+                role="alert"
+                className="mt-1.5 text-xs text-[var(--color-error)]"
+              >
                 {errors.fullName.message}
               </p>
             )}
@@ -247,23 +368,27 @@ export function PropertyInquiryForm({ className = '' }: PropertyInquiryFormProps
 
           <div>
             <label
-              htmlFor="email"
+              htmlFor={fid('email')}
               className="block text-sm font-medium text-[var(--color-text-primary)]"
             >
               {t('form.emailLabel')} <span aria-hidden="true">*</span>
             </label>
             <input
-              id="email"
+              id={fid('email')}
               type="email"
               autoComplete="email"
               placeholder={t('form.emailPlaceholder')}
               aria-invalid={Boolean(errors.email)}
-              aria-describedby={errors.email ? 'email-error' : undefined}
+              aria-describedby={errors.email ? fid('email-error') : undefined}
               className={getInputClass(Boolean(errors.email))}
               {...register('email')}
             />
             {errors.email && (
-              <p id="email-error" role="alert" className="mt-1.5 text-xs text-[var(--color-error)]">
+              <p
+                id={fid('email-error')}
+                role="alert"
+                className="mt-1.5 text-xs text-[var(--color-error)]"
+              >
                 {errors.email.message}
               </p>
             )}
@@ -271,13 +396,13 @@ export function PropertyInquiryForm({ className = '' }: PropertyInquiryFormProps
 
           <div className="sm:col-span-2">
             <label
-              htmlFor="phone"
+              htmlFor={fid('phone')}
               className="block text-sm font-medium text-[var(--color-text-primary)]"
             >
               {t('form.phoneLabel')}
             </label>
             <input
-              id="phone"
+              id={fid('phone')}
               type="tel"
               autoComplete="tel"
               placeholder={t('form.phonePlaceholder')}
@@ -289,16 +414,16 @@ export function PropertyInquiryForm({ className = '' }: PropertyInquiryFormProps
       </div>
 
       {/* Group 2: Property Details */}
-      <div className="mt-10">
+      <div className="mt-9">
         <h3 className="border-b border-[var(--color-border-subtle)] pb-3 font-[family-name:var(--font-sans)] text-xs font-semibold uppercase tracking-[0.16em] text-[var(--color-muted-gold-dark)]">
           {t('form.sectionProperty')}
         </h3>
 
         <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-3">
-          <div className="sm:col-span-2">
+          <div className={isQuick ? 'sm:col-span-3' : 'sm:col-span-2'}>
             <label
-              id="propertyType-label"
-              htmlFor="propertyType"
+              id={fid('propertyType-label')}
+              htmlFor={fid('propertyType')}
               className="block text-sm font-medium text-[var(--color-text-primary)]"
             >
               {t('form.propertyTypeLabel')} <span aria-hidden="true">*</span>
@@ -308,8 +433,8 @@ export function PropertyInquiryForm({ className = '' }: PropertyInquiryFormProps
               name="propertyType"
               render={({ field }) => (
                 <CustomSelect
-                  id="propertyType"
-                  ariaLabelledBy="propertyType-label"
+                  id={fid('propertyType')}
+                  ariaLabelledBy={fid('propertyType-label')}
                   value={field.value}
                   options={propertyTypeOptions}
                   onChange={field.onChange}
@@ -319,42 +444,49 @@ export function PropertyInquiryForm({ className = '' }: PropertyInquiryFormProps
             />
           </div>
 
-          <div>
-            <label
-              htmlFor="unitCount"
-              className="block text-sm font-medium text-[var(--color-text-primary)]"
-            >
-              {t('form.unitCountLabel')}
-            </label>
-            <input
-              id="unitCount"
-              type="text"
-              inputMode="numeric"
-              placeholder={t('form.unitCountPlaceholder')}
-              className={getInputClass(false)}
-              {...register('unitCount')}
-            />
-          </div>
+          {!isQuick && (
+            <div>
+              <label
+                htmlFor={fid('unitCount')}
+                className="block text-sm font-medium text-[var(--color-text-primary)]"
+              >
+                {t('form.unitCountLabel')}
+              </label>
+              <input
+                id={fid('unitCount')}
+                type="text"
+                inputMode="numeric"
+                placeholder={t('form.unitCountPlaceholder')}
+                className={getInputClass(false)}
+                {...register('unitCount')}
+              />
+            </div>
+          )}
 
           <div className="sm:col-span-3">
             <label
-              htmlFor="propertyAddress"
+              htmlFor={fid('propertyAddress')}
               className="block text-sm font-medium text-[var(--color-text-primary)]"
             >
-              {t('form.propertyAddressLabel')} <span aria-hidden="true">*</span>
+              {isQuick ? t('form.locationQuickLabel') : t('form.propertyAddressLabel')}{' '}
+              <span aria-hidden="true">*</span>
             </label>
             <input
-              id="propertyAddress"
+              id={fid('propertyAddress')}
               type="text"
-              placeholder={t('form.propertyAddressPlaceholder')}
+              placeholder={
+                isQuick
+                  ? t('form.locationQuickPlaceholder')
+                  : t('form.propertyAddressPlaceholder')
+              }
               aria-invalid={Boolean(errors.propertyAddress)}
-              aria-describedby={errors.propertyAddress ? 'propertyAddress-error' : undefined}
+              aria-describedby={errors.propertyAddress ? fid('propertyAddress-error') : undefined}
               className={getInputClass(Boolean(errors.propertyAddress))}
               {...register('propertyAddress')}
             />
             {errors.propertyAddress && (
               <p
-                id="propertyAddress-error"
+                id={fid('propertyAddress-error')}
                 role="alert"
                 className="mt-1.5 text-xs text-[var(--color-error)]"
               >
@@ -363,21 +495,23 @@ export function PropertyInquiryForm({ className = '' }: PropertyInquiryFormProps
             )}
           </div>
 
-          <div className="sm:col-span-3">
-            <label
-              htmlFor="additionalInfo"
-              className="block text-sm font-medium text-[var(--color-text-primary)]"
-            >
-              {t('form.additionalInfoLabel')}
-            </label>
-            <textarea
-              id="additionalInfo"
-              rows={4}
-              placeholder={t('form.additionalInfoPlaceholder')}
-              className={`${getInputClass(false)} resize-y`}
-              {...register('additionalInfo')}
-            />
-          </div>
+          {!isQuick && (
+            <div className="sm:col-span-3">
+              <label
+                htmlFor={fid('additionalInfo')}
+                className="block text-sm font-medium text-[var(--color-text-primary)]"
+              >
+                {t('form.additionalInfoLabel')}
+              </label>
+              <textarea
+                id={fid('additionalInfo')}
+                rows={4}
+                placeholder={t('form.additionalInfoPlaceholder')}
+                className={`${getInputClass(false)} resize-y`}
+                {...register('additionalInfo')}
+              />
+            </div>
+          )}
         </div>
       </div>
 
@@ -388,18 +522,22 @@ export function PropertyInquiryForm({ className = '' }: PropertyInquiryFormProps
           name="consent"
           render={({ field }) => (
             <CustomCheckbox
-              id="consent"
+              id={fid('consent')}
               checked={field.value}
               onChange={field.onChange}
               hasError={Boolean(errors.consent)}
-              describedBy={errors.consent ? 'consent-error' : undefined}
+              describedBy={errors.consent ? fid('consent-error') : undefined}
             >
               {t('form.consentLabel')} <span aria-hidden="true">*</span>
             </CustomCheckbox>
           )}
         />
         {errors.consent && (
-          <p id="consent-error" role="alert" className="mt-2 text-xs text-[var(--color-error)]">
+          <p
+            id={fid('consent-error')}
+            role="alert"
+            className="mt-2 text-xs text-[var(--color-error)]"
+          >
             {errors.consent.message}
           </p>
         )}
@@ -407,7 +545,13 @@ export function PropertyInquiryForm({ className = '' }: PropertyInquiryFormProps
         <div className="mt-7">
           <Button type="submit" variant="primary" size="lg" disabled={busy}>
             {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-            <span>{busy ? t('form.submitting') : t('form.submit')}</span>
+            <span>
+              {busy
+                ? t('form.submitting')
+                : isQuick
+                  ? t('form.submitQuick')
+                  : t('form.submit')}
+            </span>
           </Button>
         </div>
       </div>

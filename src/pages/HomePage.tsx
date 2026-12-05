@@ -1,9 +1,9 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'motion/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowRight, Check } from 'lucide-react';
+import { ArrowRight, Check, CheckCircle2, MapPin, MinusCircle } from 'lucide-react';
 import heroBuilding768Avif from '@/assets/images/hero-building-768.avif';
 import heroBuilding1280Avif from '@/assets/images/hero-building-1280.avif';
 import heroBuilding768Webp from '@/assets/images/hero-building-768.webp';
@@ -16,22 +16,36 @@ import { ButtonLink } from '@/components/Button';
 import { Container } from '@/components/Container';
 import { FAQAccordion, type FAQItem } from '@/components/FAQAccordion';
 import { PageMeta } from '@/components/PageMeta';
+import { PropertyInquiryForm } from '@/components/PropertyInquiryForm';
 import { ResponsivePicture } from '@/components/ResponsivePicture';
 import { Eyebrow, Heading, Text } from '@/components/Typography';
 import { EditorialLink } from '@/components/motion/EditorialLink';
 import { EditorialReveal } from '@/components/motion/EditorialReveal';
 import { useLocalizedNavigation } from '@/hooks/useLocalizedNavigation';
-import { CTASection } from '@/sections/CTASection';
+
+interface ComparisonRow {
+  topic: string;
+  direct: string;
+  traditional: string;
+}
+
+interface CriteriaSpec {
+  label: string;
+  value: string;
+  detail: string;
+}
 
 gsap.registerPlugin(ScrollTrigger);
 
 export function HomePage() {
   const { t } = useTranslation();
   const { toRoute } = useLocalizedNavigation();
+  const [selectedRegion, setSelectedRegion] = useState<string>('');
 
   const benefitsImageRef = useRef<HTMLImageElement>(null);
   const processSectionRef = useRef<HTMLElement>(null);
   const processLineRef = useRef<HTMLDivElement>(null);
+  const quickFormSectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const mm = gsap.matchMedia();
@@ -183,6 +197,21 @@ export function HomePage() {
 
   const faqPreview = t('pages.home.faqPreview', { returnObjects: true }) as FAQItem[];
   const trustSignals = t('pages.home.trustSignals', { returnObjects: true }) as string[];
+  const comparisonRows = t('pages.home.comparison.rows', {
+    returnObjects: true,
+  }) as ComparisonRow[];
+  const criteriaSpecs = t('pages.home.criteria.specs', {
+    returnObjects: true,
+  }) as CriteriaSpec[];
+  const regions = t('pages.home.criteria.regions', { returnObjects: true }) as string[];
+  const quickFormHighlights = t('pages.home.quickForm.highlights', {
+    returnObjects: true,
+  }) as string[];
+
+  const handleSelectRegion = (region: string) => {
+    setSelectedRegion(region);
+    quickFormSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   return (
     <>
@@ -455,10 +484,87 @@ export function HomePage() {
         </Container>
       </section>
 
-      {/* 5. Four-Step Acquisition Process (GSAP ScrollTrigger Timeline) */}
+      {/* 5. Direct vs. Traditional Open-Market Comparison */}
+      <section className="border-b border-[var(--color-border-subtle)] bg-[var(--color-warm-ivory)] py-16 sm:py-24 lg:py-28">
+        <Container>
+          <EditorialReveal className="max-w-3xl">
+            <Eyebrow>{t('pages.home.comparison.eyebrow')}</Eyebrow>
+            <Heading as="h2" size="section" className="mt-4">
+              {t('pages.home.comparison.title')}
+            </Heading>
+            <Text variant="lead" className="mt-4">
+              {t('pages.home.comparison.subtitle')}
+            </Text>
+          </EditorialReveal>
+
+          <EditorialReveal delay={0.08} className="mt-12">
+            <div className="overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border-strong)]/25 bg-[var(--color-white)] shadow-[0_14px_40px_rgba(23,59,50,0.06)]">
+              {/* Desktop Table Header */}
+              <div className="hidden grid-cols-12 border-b border-[var(--color-border-subtle)] bg-[var(--color-warm-ivory-muted)]/60 text-xs font-semibold uppercase tracking-[0.14em] md:grid">
+                <div className="col-span-3 px-6 py-4 text-[var(--color-charcoal-muted)]">
+                  {t('pages.home.comparison.colTopic')}
+                </div>
+                <div className="col-span-5 border-x border-[var(--color-border-subtle)] bg-[var(--color-deep-forest)] px-6 py-4 text-[var(--color-warm-ivory)]">
+                  {t('pages.home.comparison.colDirect')}
+                </div>
+                <div className="col-span-4 px-6 py-4 text-[var(--color-charcoal-muted)]">
+                  {t('pages.home.comparison.colTraditional')}
+                </div>
+              </div>
+
+              <div className="divide-y divide-[var(--color-border-subtle)]">
+                {comparisonRows.map((row) => (
+                  <div
+                    key={row.topic}
+                    className="grid grid-cols-1 md:grid-cols-12"
+                  >
+                    <div className="px-6 pt-5 pb-2 md:col-span-3 md:flex md:items-center md:py-5">
+                      <span className="font-[family-name:var(--font-serif)] text-lg text-[var(--color-deep-forest)]">
+                        {row.topic}
+                      </span>
+                    </div>
+
+                    <div className="mx-4 mb-3 rounded-[var(--radius-sm)] border border-[var(--color-deep-forest)]/15 bg-[var(--color-deep-forest)]/[0.045] p-4 md:col-span-5 md:mx-0 md:mb-0 md:rounded-none md:border-y-0 md:border-x md:border-[var(--color-border-subtle)] md:px-6 md:py-5">
+                      <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--color-deep-forest)] md:hidden">
+                        {t('pages.home.comparison.colDirect')}
+                      </p>
+                      <div className="flex items-start gap-2.5">
+                        <CheckCircle2
+                          className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-deep-forest)]"
+                          aria-hidden="true"
+                        />
+                        <p className="text-sm leading-relaxed font-medium text-[var(--color-text-primary)]">
+                          {row.direct}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="px-6 pt-1 pb-5 md:col-span-4 md:py-5">
+                      <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--color-charcoal-muted)] md:hidden">
+                        {t('pages.home.comparison.colTraditional')}
+                      </p>
+                      <div className="flex items-start gap-2.5">
+                        <MinusCircle
+                          className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-charcoal-muted)]/60"
+                          aria-hidden="true"
+                        />
+                        <p className="text-sm leading-relaxed text-[var(--color-text-secondary)]">
+                          {row.traditional}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </EditorialReveal>
+        </Container>
+      </section>
+
+      {/* 6. Four-Step Acquisition Process (GSAP ScrollTrigger Timeline) */}
       <section
         ref={processSectionRef}
-        className="border-b border-[var(--color-border-subtle)] py-16 sm:py-24 lg:py-28"
+        className="border-b border-[var(--color-border-subtle)] bg-[var(--color-white)] py-16 sm:py-24 lg:py-28"
       >
         <Container>
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -506,17 +612,149 @@ export function HomePage() {
         </Container>
       </section>
 
-      {/* 6. Property Owner CTA */}
-      <CTASection
-        eyebrow={t('pages.home.ctaEyebrow')}
-        title={t('pages.home.ctaTitle')}
-        description={t('pages.home.ctaDescription')}
-        buttonLabel={t('pages.home.ctaButton')}
-        buttonTo={toRoute('contact')}
-        tone="forest"
-      />
+      {/* 7. German Acquisition Profile & Interactive Regional Focus */}
+      <section className="border-b border-[var(--color-border-subtle)] bg-[var(--color-warm-ivory)] py-16 sm:py-24 lg:py-28">
+        <Container>
+          <EditorialReveal className="max-w-3xl">
+            <Eyebrow>{t('pages.home.criteria.eyebrow')}</Eyebrow>
+            <Heading as="h2" size="section" className="mt-4">
+              {t('pages.home.criteria.title')}
+            </Heading>
+            <Text variant="lead" className="mt-4">
+              {t('pages.home.criteria.subtitle')}
+            </Text>
+          </EditorialReveal>
 
-      {/* 7. FAQ Preview */}
+          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {criteriaSpecs.map((spec, idx) => (
+              <EditorialReveal
+                key={spec.label}
+                delay={idx * 0.05}
+                className="flex flex-col rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] bg-[var(--color-white)] p-6 shadow-[0_6px_22px_rgba(23,59,50,0.04)]"
+              >
+                <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-muted-gold-dark)]">
+                  {spec.label}
+                </span>
+                <h3 className="mt-2.5 font-[family-name:var(--font-serif)] text-xl leading-snug text-[var(--color-deep-forest)]">
+                  {spec.value}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-[var(--color-text-secondary)]">
+                  {spec.detail}
+                </p>
+              </EditorialReveal>
+            ))}
+          </div>
+
+          <EditorialReveal
+            delay={0.12}
+            className="mt-10 rounded-[var(--radius-md)] border border-[var(--color-border-strong)]/25 bg-[var(--color-white)] p-6 sm:p-8"
+          >
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-center gap-2.5">
+                <MapPin
+                  className="h-4 w-4 text-[var(--color-muted-gold-dark)]"
+                  aria-hidden="true"
+                />
+                <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--color-deep-forest)]">
+                  {t('pages.home.criteria.regionsTitle')}
+                </h3>
+              </div>
+              <p className="text-xs text-[var(--color-charcoal-muted)]">
+                {t('pages.home.criteria.regionsHint')}
+              </p>
+            </div>
+
+            <div className="mt-5 flex flex-wrap gap-2.5">
+              {regions.map((region) => {
+                const isSelected = selectedRegion === region;
+                return (
+                  <button
+                    key={region}
+                    type="button"
+                    onClick={() => handleSelectRegion(region)}
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-medium transition-all duration-200 sm:text-sm cursor-pointer ${
+                      isSelected
+                        ? 'border-[var(--color-deep-forest)] bg-[var(--color-deep-forest)] text-[var(--color-warm-ivory)] shadow-xs'
+                        : 'border-[var(--color-border-subtle)] bg-[var(--color-warm-ivory)]/60 text-[var(--color-deep-forest)] hover:border-[var(--color-deep-forest)] hover:bg-[var(--color-white)]'
+                    }`}
+                  >
+                    <span>{region}</span>
+                    <ArrowRight className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
+                  </button>
+                );
+              })}
+            </div>
+          </EditorialReveal>
+        </Container>
+      </section>
+
+      {/* 8. Direct Homepage Lead Capture / Quick Assessment Form */}
+      <section
+        id="quick-assessment"
+        ref={quickFormSectionRef}
+        className="scroll-mt-24 border-b border-[var(--color-border-subtle)] bg-[var(--color-deep-forest)] py-16 sm:py-24 lg:py-28"
+      >
+        <Container>
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
+            <EditorialReveal className="lg:col-span-5">
+              <Eyebrow className="text-[var(--color-muted-gold)]">
+                {t('pages.home.quickForm.eyebrow')}
+              </Eyebrow>
+              <Heading
+                as="h2"
+                size="section"
+                className="mt-4 text-[var(--color-warm-ivory)]"
+              >
+                {t('pages.home.quickForm.title')}
+              </Heading>
+              <p className="mt-4 text-base leading-relaxed text-[var(--color-warm-ivory)]/80">
+                {t('pages.home.quickForm.subtitle')}
+              </p>
+
+              <ul className="mt-8 space-y-3.5">
+                {quickFormHighlights.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-3 text-sm text-[var(--color-warm-ivory)]/90 sm:text-base"
+                  >
+                    <Check
+                      className="mt-1 h-4 w-4 shrink-0 text-[var(--color-muted-gold)]"
+                      aria-hidden="true"
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-10 border-t border-[var(--color-warm-ivory)]/15 pt-6">
+                <p className="text-xs text-[var(--color-warm-ivory)]/70">
+                  {t('pages.home.quickForm.fullFormPrompt')}
+                </p>
+                <div className="mt-2.5">
+                  <EditorialLink
+                    to={toRoute('contact')}
+                    className="text-[var(--color-warm-ivory)] hover:text-[var(--color-muted-gold)]"
+                  >
+                    <span>{t('pages.home.quickForm.fullFormLink')}</span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </EditorialLink>
+                </div>
+              </div>
+            </EditorialReveal>
+
+            <div className="lg:col-span-7">
+              <PropertyInquiryForm
+                idPrefix="home-quick"
+                defaultMode="quick"
+                allowModeSwitch
+                initialLocation={selectedRegion}
+              />
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* 9. FAQ Preview */}
       <section className="py-16 sm:py-24 lg:py-28">
         <Container>
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">

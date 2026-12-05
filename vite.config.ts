@@ -27,6 +27,9 @@ export default defineConfig({
             if (id.includes('i18next')) {
               return 'vendor-i18n';
             }
+            if (id.includes('react-hook-form') || id.includes('@hookform') || id.includes('zod')) {
+              return 'vendor-forms';
+            }
           }
           return undefined;
         },
