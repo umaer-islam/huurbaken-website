@@ -1,14 +1,17 @@
 import { useState } from 'react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { AnimatePresence, motion } from 'motion/react';
 import { Menu, X } from 'lucide-react';
 import { Container } from '@/components/Container';
 import { Wordmark } from '@/components/Wordmark';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { useLocalizedNavigation } from '@/hooks/useLocalizedNavigation';
+import { useSmoothScroll } from '@/hooks/useSmoothScroll';
 import { NAV_ITEMS } from '@/utils/routes';
 
 export function MainLayout() {
+  useSmoothScroll();
   const { t } = useTranslation();
   const { toRoute } = useLocalizedNavigation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -73,35 +76,43 @@ export function MainLayout() {
           </div>
         </Container>
 
-        {mobileMenuOpen && (
-          <div className="border-t border-[var(--color-border-subtle)] bg-[var(--color-warm-ivory)] lg:hidden">
-            <Container className="flex flex-col gap-3 py-5">
-              {NAV_ITEMS.map((item) => (
-                <NavLink
-                  key={item.key}
-                  to={toRoute(item.key)}
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              className="overflow-hidden border-t border-[var(--color-border-subtle)] bg-[var(--color-warm-ivory)] lg:hidden"
+            >
+              <Container className="flex flex-col gap-3 py-5">
+                {NAV_ITEMS.map((item) => (
+                  <NavLink
+                    key={item.key}
+                    to={toRoute(item.key)}
+                    onClick={closeMenu}
+                    className={({ isActive }) =>
+                      `py-2 text-base font-medium ${
+                        isActive
+                          ? 'text-[var(--color-deep-forest)]'
+                          : 'text-[var(--color-charcoal-muted)]'
+                      }`
+                    }
+                  >
+                    {t(item.labelKey)}
+                  </NavLink>
+                ))}
+                <Link
+                  to={toRoute('contact')}
                   onClick={closeMenu}
-                  className={({ isActive }) =>
-                    `py-2 text-base font-medium ${
-                      isActive
-                        ? 'text-[var(--color-deep-forest)]'
-                        : 'text-[var(--color-charcoal-muted)]'
-                    }`
-                  }
+                  className="mt-2 inline-flex items-center justify-center rounded-[var(--radius-sm)] bg-[var(--color-deep-forest)] px-4 py-3 text-sm font-medium text-[var(--color-warm-ivory)]"
                 >
-                  {t(item.labelKey)}
-                </NavLink>
-              ))}
-              <Link
-                to={toRoute('contact')}
-                onClick={closeMenu}
-                className="mt-2 inline-flex items-center justify-center rounded-[var(--radius-sm)] bg-[var(--color-deep-forest)] px-4 py-3 text-sm font-medium text-[var(--color-warm-ivory)]"
-              >
-                {t('nav.cta')}
-              </Link>
-            </Container>
-          </div>
-        )}
+                  {t('nav.cta')}
+                </Link>
+              </Container>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </header>
 
       <main id="main-content" className="flex-1">

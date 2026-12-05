@@ -18,6 +18,9 @@ export default defineConfig({
             if (id.includes('motion') || id.includes('framer-motion')) {
               return 'vendor-motion';
             }
+            if (id.includes('gsap') || id.includes('lenis')) {
+              return 'vendor-scroll';
+            }
             if (id.includes('react-router')) {
               return 'vendor-router';
             }

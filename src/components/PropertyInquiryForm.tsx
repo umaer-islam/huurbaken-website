@@ -3,6 +3,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useTranslation } from 'react-i18next';
+import { motion } from 'motion/react';
 import { AlertCircle, CheckCircle2, Loader2 } from 'lucide-react';
 import type { FormSubmissionStatus, PropertyInquiryValues } from '@/types/form';
 
@@ -117,7 +118,10 @@ export function PropertyInquiryForm({ className = '' }: PropertyInquiryFormProps
 
   if (status === 'success') {
     return (
-      <div
+      <motion.div
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
         role="status"
         className={`rounded-[var(--radius-sm)] border border-[var(--color-border-strong)] bg-[var(--color-white)] p-6 sm:p-8 ${className}`.trim()}
       >
@@ -142,7 +146,7 @@ export function PropertyInquiryForm({ className = '' }: PropertyInquiryFormProps
             </button>
           </div>
         </div>
-      </div>
+      </motion.div>
     );
   }
 
@@ -167,7 +171,10 @@ export function PropertyInquiryForm({ className = '' }: PropertyInquiryFormProps
       </div>
 
       {status === 'error' && serverError && (
-        <div
+        <motion.div
+          initial={{ opacity: 0, y: -6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.25 }}
           role="alert"
           className="mb-6 flex items-start gap-3 rounded-[var(--radius-sm)] border border-[var(--color-error)]/30 bg-[var(--color-error)]/5 p-4 text-sm text-[var(--color-error)]"
         >
@@ -176,7 +183,7 @@ export function PropertyInquiryForm({ className = '' }: PropertyInquiryFormProps
             <p className="font-medium">{t('form.errorTitle')}</p>
             <p className="mt-0.5">{serverError}</p>
           </div>
-        </div>
+        </motion.div>
       )}
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">

@@ -1,12 +1,18 @@
+import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Check } from 'lucide-react';
 import residentialInteriorImg from '@/assets/images/residential-interior.jpg';
 import { Container } from '@/components/Container';
 import { PageMeta } from '@/components/PageMeta';
 import { Heading, Text } from '@/components/Typography';
+import { EditorialReveal } from '@/components/motion/EditorialReveal';
 import { useLocalizedNavigation } from '@/hooks/useLocalizedNavigation';
 import { CTASection } from '@/sections/CTASection';
 import { PageHeaderSection } from '@/sections/PageHeaderSection';
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface StageItem {
   number: string;
@@ -17,6 +23,40 @@ interface StageItem {
 export function HowItWorksPage() {
   const { t } = useTranslation();
   const { toRoute } = useLocalizedNavigation();
+  const stagesGridRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const mm = gsap.matchMedia();
+
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      if (stagesGridRef.current) {
+        const cards =
+          stagesGridRef.current.querySelectorAll<HTMLElement>('[data-stage-card]');
+        if (cards.length > 0) {
+          gsap.fromTo(
+            cards,
+            { opacity: 0, y: 18 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.55,
+              stagger: 0.1,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: stagesGridRef.current,
+                start: 'top 78%',
+                once: true,
+              },
+            },
+          );
+        }
+      }
+    });
+
+    return () => {
+      mm.revert();
+    };
+  }, []);
 
   const stages = t('pages.howItWorks.stages', { returnObjects: true }) as StageItem[];
   const preparationItems = t('pages.howItWorks.preparationItems', {
@@ -38,19 +78,20 @@ export function HowItWorksPage() {
 
       <section className="border-b border-[var(--color-border-subtle)] bg-[var(--color-white)] py-16 sm:py-24">
         <Container>
-          <div className="max-w-2xl">
+          <EditorialReveal className="max-w-2xl">
             <Heading as="h2" size="section">
               {t('pages.howItWorks.stagesTitle')}
             </Heading>
             <Text variant="lead" className="mt-4">
               {t('pages.howItWorks.stagesSubtitle')}
             </Text>
-          </div>
+          </EditorialReveal>
 
-          <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2">
+          <div ref={stagesGridRef} className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2">
             {stages.map((stage) => (
               <div
                 key={stage.number}
+                data-stage-card
                 className="rounded-[var(--radius-sm)] border border-[var(--color-border-subtle)] bg-[var(--color-warm-ivory)]/45 p-7"
               >
                 <span className="font-[family-name:var(--font-serif)] text-2xl text-[var(--color-muted-gold-dark)]">
@@ -71,7 +112,7 @@ export function HowItWorksPage() {
       <section className="py-16 sm:py-24">
         <Container>
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-6">
+            <EditorialReveal className="lg:col-span-6">
               <div className="overflow-hidden rounded-[var(--radius-sm)] border border-[var(--color-border-subtle)] bg-[var(--color-warm-ivory-muted)] aspect-[4/3]">
                 <img
                   src={residentialInteriorImg}
@@ -80,9 +121,9 @@ export function HowItWorksPage() {
                   className="h-full w-full object-cover"
                 />
               </div>
-            </div>
+            </EditorialReveal>
 
-            <div className="lg:col-span-6">
+            <EditorialReveal delay={0.08} className="lg:col-span-6">
               <Heading as="h2" size="section">
                 {t('pages.howItWorks.preparationTitle')}
               </Heading>
@@ -100,7 +141,7 @@ export function HowItWorksPage() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </EditorialReveal>
           </div>
         </Container>
       </section>
