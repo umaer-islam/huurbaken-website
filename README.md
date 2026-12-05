@@ -1,10 +1,46 @@
 # HUURBAKEN — Direct Residential Property Acquisition
 
 **Live Production URL:** https://huurbaken-website.vercel.app/
+**Git Repository:** https://github.com/umaer-islam/huurbaken-website
 
 Bilingual (**English & Dutch**) web application for **HUURBAKEN**, a fictional German company that acquires rented homes, multi-family buildings, and residential portfolios directly from their owners.
 
 Built around one primary business objective: **making it calm, credible, and effortless for property owners to leave their details so Huurbaken can contact them.**
+
+---
+
+## Brand Identity
+
+### Logo & Favicon Assets
+
+All original Huurbaken SVG logo variants and the favicon are included in [`brand/`](./brand):
+
+| Asset | File | Usage |
+| --- | --- | --- |
+| Primary Horizontal Wordmark (Light UI) | [`brand/huurbaken-logo-nav.svg`](./brand/huurbaken-logo-nav.svg) | Navigation bar & light surfaces |
+| Stacked Wordmark (Dark UI) | [`brand/huurbaken-logo-footer.svg`](./brand/huurbaken-logo-footer.svg) | Deep Forest footer & dark surfaces |
+| Architectural House & Horizon Mark | [`brand/huurbaken-icon.svg`](./brand/huurbaken-icon.svg) | Hero badge, `SiteIntro` curtain, & `<CircularText />` seal |
+| Favicon | [`brand/favicon.png`](./brand/favicon.png) (`public/favicon.png`) | Browser tab & bookmark icon |
+
+### Color Palette
+
+Selected to evoke architectural permanence, private banking discretion, and calm clarity for European residential property owners:
+
+| Token | Hex | Role |
+| --- | --- | --- |
+| **Deep Forest** | `#173B32` | Primary brand color, headings, CTAs, dark sections, and footer ground |
+| **Warm Ivory** | `#F4F0E7` | Primary editorial canvas background |
+| **Warm Ivory Muted** | `#EAE4D7` | Subtle surface separation, form wells, and image placeholders |
+| **Muted Gold** | `#C7A77A` | Architectural accent, eyebrow hairlines, step numbers, and active highlights |
+| **Muted Gold Dark** | `#9B7B4E` | High-contrast gold for small uppercase labels on light surfaces |
+| **Pure White** | `#FFFFFF` | Elevated cards, form surfaces, and floating navigation bar |
+| **Charcoal** | `#252B27` | Primary body text |
+| **Charcoal Muted** | `#525B55` | Secondary descriptions, captions, and inactive controls |
+
+### Typography
+
+- **Display / Headings:** **`DM Serif Display`** (Google Fonts) — classic European editorial authority and warmth for headlines and section anchors.
+- **Body / UI:** **`Inter`** (Google Fonts) — crisp geometric legibility for forms, comparison tables, navigation, and bilingual EN/NL copy.
 
 ---
 
