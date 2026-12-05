@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import brandLogoImg from '@/assets/images/brand-logo.jpg';
+import brandLogoImg from '@/assets/images/brand-logo.png';
 import brandFaviconImg from '@/assets/images/brand-favicon.png';
 import { useLocalizedNavigation } from '@/hooks/useLocalizedNavigation';
 
@@ -38,7 +38,7 @@ export function Wordmark({ tone = 'dark' }: WordmarkProps) {
       <img
         src={brandLogoImg}
         alt={t('brand.name')}
-        className="h-9 w-auto object-contain mix-blend-multiply sm:h-11"
+        className="h-9 w-auto object-contain sm:h-11"
       />
     </Link>
   );
