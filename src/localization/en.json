@@ -57,6 +57,11 @@
       "primaryCta": "Request a Property Assessment",
       "secondaryCta": "How It Works",
       "positioningStatement": "Sell your rented property. Directly. With clarity.",
+      "trustSignals": [
+        "Direct buyer communication",
+        "Existing tenancies respected",
+        "No public listing required"
+      ],
       "heroImageAlt": "Classic German Gründerzeit residential apartment building facade in soft morning daylight",
       "positioningEyebrow": "Our Approach",
       "positioningTitle": "Direct acquisition built on clarity.",

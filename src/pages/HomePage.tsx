@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { motion } from 'motion/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
 import heroBuilding768Avif from '@/assets/images/hero-building-768.avif';
 import heroBuilding1280Avif from '@/assets/images/hero-building-1280.avif';
 import heroBuilding768Webp from '@/assets/images/hero-building-768.webp';
@@ -20,7 +20,6 @@ import { ResponsivePicture } from '@/components/ResponsivePicture';
 import { Eyebrow, Heading, Text } from '@/components/Typography';
 import { EditorialLink } from '@/components/motion/EditorialLink';
 import { EditorialReveal } from '@/components/motion/EditorialReveal';
-import { EditorialTextReveal } from '@/components/motion/EditorialTextReveal';
 import { useLocalizedNavigation } from '@/hooks/useLocalizedNavigation';
 import { CTASection } from '@/sections/CTASection';
 
@@ -183,75 +182,130 @@ export function HomePage() {
   ];
 
   const faqPreview = t('pages.home.faqPreview', { returnObjects: true }) as FAQItem[];
+  const trustSignals = t('pages.home.trustSignals', { returnObjects: true }) as string[];
 
   return (
     <>
       <PageMeta title={t('meta.home.title')} description={t('meta.home.description')} />
 
-      {/* 1. Asymmetric Editorial Hero */}
-      <section className="border-b border-[var(--color-border-subtle)] py-14 sm:py-20 lg:py-28">
+      {/* 1. Centered Minimal Editorial Hero */}
+      <section className="relative overflow-x-clip border-b border-[var(--color-border-subtle)] pt-14 pb-16 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28">
         <Container>
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
-            <div className="lg:col-span-7">
-              <motion.div
-                initial={{ opacity: 0.85, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <Eyebrow>{t('pages.home.eyebrow')}</Eyebrow>
-              </motion.div>
-
-              <Heading as="h1" size="display" className="mt-5 max-w-2xl">
-                <EditorialTextReveal text={t('pages.home.title')} />
-              </Heading>
-
-              <motion.div
-                initial={{ opacity: 0.85, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <Text variant="lead" className="mt-6 max-w-xl">
-                  {t('pages.home.subtitle')}
-                </Text>
-
-                <div className="mt-9 flex flex-wrap items-center gap-4">
-                  <ButtonLink to={toRoute('contact')} variant="primary" size="lg">
-                    <span>{t('pages.home.primaryCta')}</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </ButtonLink>
-                  <ButtonLink to={toRoute('howItWorks')} variant="secondary" size="lg">
-                    {t('pages.home.secondaryCta')}
-                  </ButtonLink>
-                </div>
-
-                <div className="mt-12 border-t border-[var(--color-border-subtle)] pt-5">
-                  <p className="font-[family-name:var(--font-serif)] text-base sm:text-lg text-[var(--color-deep-forest)]">
-                    {t('pages.home.positioningStatement')}
-                  </p>
-                </div>
-              </motion.div>
-            </div>
-
+          <div className="mx-auto flex max-w-5xl flex-col items-center text-center">
+            {/* Pill Eyebrow */}
             <motion.div
-              initial={{ opacity: 0.9, scale: 0.99 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-5"
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              className="inline-flex items-center gap-2.5 rounded-full border border-[var(--color-border-strong)]/40 bg-[var(--color-white)]/85 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--color-deep-forest)] shadow-[0_2px_10px_rgba(23,59,50,0.04)]"
             >
-              <div className="relative">
-                <div
-                  aria-hidden="true"
-                  className="absolute -bottom-3.5 -right-3.5 hidden h-full w-full rounded-[var(--radius-lg)] border border-[var(--color-muted-gold)]/60 sm:block"
-                />
-                <div className="relative overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border-subtle)] bg-[var(--color-warm-ivory-muted)] aspect-[4/3] shadow-[0_14px_36px_rgba(23,59,50,0.08)]">
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 rounded-full bg-[var(--color-muted-gold)]"
+              />
+              <span>{t('pages.home.eyebrow')}</span>
+            </motion.div>
+
+            {/* Display Headline */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-7 max-w-4xl"
+            >
+              <Heading
+                as="h1"
+                size="display"
+                className="text-[clamp(2.4rem,1.7rem+3vw,4.25rem)] leading-[1.06] tracking-[-0.025em] text-[var(--color-deep-forest)]"
+              >
+                {t('pages.home.title')}
+              </Heading>
+            </motion.div>
+
+            {/* Supporting Copy */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-6 max-w-2xl"
+            >
+              <Text variant="lead">{t('pages.home.subtitle')}</Text>
+            </motion.div>
+
+            {/* Primary & Secondary CTAs */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-9 flex flex-wrap items-center justify-center gap-3.5"
+            >
+              <ButtonLink to={toRoute('contact')} variant="primary" size="lg">
+                <span>{t('pages.home.primaryCta')}</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </ButtonLink>
+              <ButtonLink
+                to={toRoute('howItWorks')}
+                variant="secondary"
+                size="lg"
+                className="bg-[var(--color-white)]/80"
+              >
+                {t('pages.home.secondaryCta')}
+              </ButtonLink>
+            </motion.div>
+
+            {/* Problem-Solving Trust Signals */}
+            <motion.ul
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-xs sm:text-sm text-[var(--color-text-secondary)]"
+            >
+              {trustSignals.map((signal) => (
+                <li key={signal} className="inline-flex items-center gap-2">
+                  <Check
+                    className="h-3.5 w-3.5 shrink-0 text-[var(--color-muted-gold-dark)]"
+                    aria-hidden="true"
+                  />
+                  <span>{signal}</span>
+                </li>
+              ))}
+            </motion.ul>
+
+            {/* Centered Architectural Showcase Frame with Restrained Ambient Glow */}
+            <motion.div
+              initial={{ opacity: 0, y: 32 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, delay: 0.38, ease: [0.16, 1, 0.3, 1] }}
+              className="relative mt-12 w-full sm:mt-16"
+            >
+              {/* Soft Muted Gold Editorial Ambient Glow */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-10 left-1/2 -z-10 h-56 w-[82%] -translate-x-1/2 rounded-full opacity-70 sm:h-72"
+                style={{
+                  background:
+                    'radial-gradient(ellipse at center, rgba(199, 167, 122, 0.28) 0%, rgba(23, 59, 50, 0.08) 45%, transparent 72%)',
+                }}
+              />
+
+              <div className="rounded-[22px] border border-[var(--color-border-strong)]/25 bg-[var(--color-white)]/75 p-2 shadow-[0_24px_60px_rgba(23,59,50,0.10)] sm:p-3">
+                <div className="overflow-hidden rounded-[15px] border border-[var(--color-border-subtle)] bg-[var(--color-warm-ivory-muted)] aspect-[16/10] sm:aspect-[16/9]">
                   <ResponsivePicture
                     avifSrcSet={`${heroBuilding768Avif} 768w, ${heroBuilding1280Avif} 1280w`}
                     webpSrcSet={`${heroBuilding768Webp} 768w, ${heroBuilding1280Webp} 1280w`}
                     fallbackSrc={heroBuilding1280Webp}
-                    sizes="(min-width: 1024px) 42vw, 100vw"
+                    sizes="(min-width: 1024px) 1024px, 100vw"
                     alt={t('pages.home.heroImageAlt')}
                     priority
                   />
+                </div>
+                <div className="flex flex-col items-center justify-between gap-2 px-3 pt-3 pb-1 text-center sm:flex-row sm:px-4 sm:text-left">
+                  <p className="font-[family-name:var(--font-serif)] text-sm sm:text-base text-[var(--color-deep-forest)]">
+                    {t('pages.home.positioningStatement')}
+                  </p>
+                  <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-muted-gold-dark)]">
+                    {t('brand.descriptor')}
+                  </span>
                 </div>
               </div>
             </motion.div>
