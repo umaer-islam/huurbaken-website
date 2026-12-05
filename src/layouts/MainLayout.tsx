@@ -44,6 +44,7 @@ export function MainLayout() {
     {
       title: t('footer.navigationHeading'),
       links: [
+        { label: t('nav.home'), href: toRoute('home') },
         { label: t('nav.howItWorks'), href: toRoute('howItWorks') },
         { label: t('nav.about'), href: toRoute('about') },
         { label: t('nav.faq'), href: toRoute('faq') },

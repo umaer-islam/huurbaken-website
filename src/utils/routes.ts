@@ -46,6 +46,7 @@ export const ROUTES: Record<RouteKey, RouteDefinition> = {
 };
 
 export const NAV_ITEMS: readonly NavItem[] = [
+  { key: 'home', labelKey: 'nav.home' },
   { key: 'howItWorks', labelKey: 'nav.howItWorks' },
   { key: 'about', labelKey: 'nav.about' },
   { key: 'faq', labelKey: 'nav.faq' },

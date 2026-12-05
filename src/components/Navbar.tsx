@@ -108,7 +108,7 @@ export function Navbar() {
           <nav
             aria-label={t('accessibility.primaryNavigation')}
             onMouseLeave={() => setHoveredKey(null)}
-            className={`hidden items-center gap-1 rounded-full border border-[var(--color-border-subtle)]/90 bg-[var(--color-white)]/75 p-1 transition-opacity duration-150 lg:flex ${
+            className={`hidden items-center gap-0.5 rounded-full border border-[var(--color-border-subtle)]/90 bg-[var(--color-white)]/75 p-1 transition-opacity duration-150 lg:flex xl:gap-1 ${
               isTransitioning ? 'opacity-30' : 'opacity-100'
             }`}
           >
@@ -125,7 +125,7 @@ export function Navbar() {
                   onMouseEnter={() => setHoveredKey(item.key)}
                   onFocus={() => setHoveredKey(item.key)}
                   onBlur={() => setHoveredKey(null)}
-                  className={`relative rounded-full px-4 py-1.5 text-sm font-medium transition-colors duration-200 ${
+                  className={`relative whitespace-nowrap rounded-full px-2.5 py-1.5 text-[13px] font-medium transition-colors duration-200 xl:px-3.5 xl:text-sm ${
                     isActive
                       ? 'text-[var(--color-warm-ivory)]'
                       : 'text-[var(--color-charcoal-muted)] hover:text-[var(--color-deep-forest)]'
@@ -154,13 +154,13 @@ export function Navbar() {
           </nav>
 
           {/* Desktop Actions */}
-          <div className="hidden items-center gap-3.5 lg:flex">
+          <div className="hidden shrink-0 items-center gap-2.5 lg:flex xl:gap-3.5">
             <LanguageSwitcher />
             <ButtonLink
               to={toRoute('contact')}
               variant="primary"
               size="md"
-              className="group rounded-[10px]"
+              className="group whitespace-nowrap rounded-[10px] px-4 xl:px-5"
             >
               <span>{t('nav.cta')}</span>
               <ArrowRight
