@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { MotionConfig } from 'motion/react';
+import { SiteIntro } from '@/components/SiteIntro';
 import { MainLayout } from '@/layouts/MainLayout';
 import { ROUTES } from '@/utils/routes';
 
@@ -15,6 +16,7 @@ const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
 export function App() {
   return (
     <MotionConfig reducedMotion="user">
+      <SiteIntro />
       <BrowserRouter>
         <Suspense
           fallback={
