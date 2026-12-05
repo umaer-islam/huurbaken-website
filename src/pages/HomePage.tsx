@@ -738,7 +738,7 @@ export function HomePage() {
       <section
         id="quick-assessment"
         ref={quickFormSectionRef}
-        className="scroll-mt-24 border-b border-[var(--color-border-subtle)] bg-[var(--color-deep-forest)] py-16 sm:py-24 lg:py-28"
+        className="scroll-mt-24 bg-[var(--color-deep-forest)] pt-16 pb-24 sm:pt-24 sm:pb-32 lg:pt-28 lg:pb-36"
       >
         <Container>
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
@@ -801,7 +801,7 @@ export function HomePage() {
       </section>
 
       {/* 9. FAQ Preview */}
-      <section className="py-16 sm:py-24 lg:py-28">
+      <section className="relative z-10 -mt-8 rounded-t-[32px] bg-[var(--color-warm-ivory)] py-16 sm:-mt-10 sm:rounded-t-[44px] sm:py-24 lg:py-28">
         <Container>
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             <EditorialReveal className="lg:col-span-4">
