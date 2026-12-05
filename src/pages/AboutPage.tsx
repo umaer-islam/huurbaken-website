@@ -52,9 +52,9 @@ export function AboutPage() {
         <Container>
           <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
             <motion.div
-              initial={{ opacity: 0, y: -8 }}
+              initial={{ opacity: 0.96, y: -4 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
               className="inline-flex items-center gap-2.5 rounded-full border border-[var(--color-border-strong)]/40 bg-[var(--color-white)]/85 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--color-deep-forest)] shadow-[0_2px_10px_rgba(23,59,50,0.04)]"
             >
               <span
@@ -65,9 +65,9 @@ export function AboutPage() {
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0.96, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
               className="mt-6"
             >
               <Heading as="h1" size="page" className="text-[var(--color-deep-forest)]">
@@ -79,9 +79,9 @@ export function AboutPage() {
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0.96, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
               className="mt-10 w-full sm:mt-14"
             >
               <div className="rounded-[22px] border border-[var(--color-border-strong)]/25 bg-[var(--color-white)]/75 p-2 shadow-[0_20px_50px_rgba(23,59,50,0.08)] sm:p-3">

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import Lenis from 'lenis';
 import gsap from 'gsap';
@@ -46,7 +46,7 @@ export function useSmoothScroll() {
     };
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const nextRouteKey = getRouteKeyFromPath(pathname);
     const isSamePageLanguageSwitch =
       nextRouteKey !== null && nextRouteKey === prevRouteKeyRef.current;
@@ -60,10 +60,12 @@ export function useSmoothScroll() {
         window.scrollTo(0, 0);
       }
     }
+  }, [pathname]);
 
+  useEffect(() => {
     const refreshTimer = window.setTimeout(() => {
       ScrollTrigger.refresh();
-    }, 420);
+    }, 450);
 
     return () => window.clearTimeout(refreshTimer);
   }, [pathname]);

@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
+import { addTransitionType, startTransition, useEffect, useState, type MouseEvent } from 'react';
+import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
@@ -7,12 +7,22 @@ import { ButtonLink } from '@/components/Button';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { Wordmark } from '@/components/Wordmark';
 import { useLocalizedNavigation } from '@/hooks/useLocalizedNavigation';
-import { NAV_ITEMS, normalizePath } from '@/utils/routes';
+import { getRouteKeyFromPath, NAV_ITEMS, normalizePath } from '@/utils/routes';
 import type { RouteKey } from '@/types/navigation';
+
+const ROUTE_ORDER: Record<RouteKey, number> = {
+  home: 0,
+  howItWorks: 1,
+  about: 2,
+  faq: 3,
+  contact: 4,
+  privacy: 5,
+};
 
 export function Navbar() {
   const { t } = useTranslation();
   const { pathname } = useLocation();
+  const navigate = useNavigate();
   const { isTransitioning, toRoute } = useLocalizedNavigation();
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -51,6 +61,34 @@ export function Navbar() {
   }, [mobileMenuOpen]);
 
   const normalizedPath = normalizePath(pathname);
+  const currentKey = getRouteKeyFromPath(pathname);
+
+  const handleNavClick = (
+    event: MouseEvent<HTMLAnchorElement>,
+    targetKey: RouteKey,
+    targetPath: string,
+  ) => {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
+    if (normalizedPath === normalizePath(targetPath)) return;
+
+    event.preventDefault();
+    const isBack =
+      currentKey !== null && ROUTE_ORDER[targetKey] < ROUTE_ORDER[currentKey];
+
+    startTransition(() => {
+      addTransitionType(isBack ? 'nav-back' : 'nav-forward');
+      navigate(targetPath);
+    });
+  };
 
   return (
     <header className="sticky top-0 z-40 w-full px-3 pt-2.5 sm:px-6 sm:pt-3">
@@ -83,6 +121,7 @@ export function Navbar() {
                 <NavLink
                   key={item.key}
                   to={targetPath}
+                  onClick={(event) => handleNavClick(event, item.key, targetPath)}
                   onMouseEnter={() => setHoveredKey(item.key)}
                   onFocus={() => setHoveredKey(item.key)}
                   onBlur={() => setHoveredKey(null)}
@@ -208,7 +247,10 @@ export function Navbar() {
                   >
                     <NavLink
                       to={targetPath}
-                      onClick={() => setMobileMenuOpen(false)}
+                      onClick={(event) => {
+                        setMobileMenuOpen(false);
+                        handleNavClick(event, item.key, targetPath);
+                      }}
                       className={`flex items-center justify-between rounded-[10px] px-4 py-3 text-base font-medium transition-colors ${
                         isActive
                           ? 'bg-[var(--color-deep-forest)] text-[var(--color-warm-ivory)]'

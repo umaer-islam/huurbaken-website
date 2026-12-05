@@ -194,9 +194,9 @@ export function HomePage() {
           <div className="mx-auto flex max-w-5xl flex-col items-center text-center">
             {/* Brand Emblem Pill Badge */}
             <motion.div
-              initial={{ opacity: 0, y: -10 }}
+              initial={{ opacity: 0.96, y: -4 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
               className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-[var(--color-border-strong)]/35 bg-[var(--color-white)]/90 px-4 py-2 shadow-[0_2px_10px_rgba(23,59,50,0.04)]"
             >
               <svg
@@ -229,9 +229,9 @@ export function HomePage() {
 
             {/* Heading */}
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0.96, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
               className="mb-6 max-w-4xl"
             >
               <Heading
@@ -245,9 +245,9 @@ export function HomePage() {
 
             {/* Subheading */}
             <motion.div
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0.96, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.48, ease: [0.16, 1, 0.3, 1] }}
               className="mb-8 max-w-2xl"
             >
               <Text variant="lead">{t('pages.home.subtitle')}</Text>
@@ -255,9 +255,9 @@ export function HomePage() {
 
             {/* Pill CTA Buttons */}
             <motion.div
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0.96, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
               className="mb-4 flex flex-wrap items-center justify-center gap-3.5"
             >
               <ButtonLink
@@ -281,9 +281,9 @@ export function HomePage() {
 
             {/* Hint / Positioning Text */}
             <motion.p
-              initial={{ opacity: 0 }}
+              initial={{ opacity: 0.96 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.55, delay: 0.3 }}
+              transition={{ duration: 0.45 }}
               className="mb-5 text-sm font-medium text-[var(--color-charcoal-muted)]"
             >
               {t('pages.home.positioningStatement')}
@@ -291,9 +291,9 @@ export function HomePage() {
 
             {/* Concise Trust Signals */}
             <motion.ul
-              initial={{ opacity: 0 }}
+              initial={{ opacity: 0.96 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.55, delay: 0.34 }}
+              transition={{ duration: 0.45 }}
               className="mb-12 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-[var(--color-charcoal-muted)]"
             >
               {trustSignals.map((signal) => (
@@ -309,9 +309,9 @@ export function HomePage() {
 
             {/* Centered Media Container with Brand Gradient Glow */}
             <motion.div
-              initial={{ opacity: 0, y: 28 }}
+              initial={{ opacity: 0.96, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.72, delay: 0.36, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
               className="relative w-full max-w-4xl"
             >
               <div

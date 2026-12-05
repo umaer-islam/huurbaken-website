@@ -1,7 +1,9 @@
-import { Link } from 'react-router-dom';
+import { addTransitionType, startTransition, type MouseEvent } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { FooterLogoSvg, NavLogoSvg } from '@/components/BrandLogos';
 import { useLocalizedNavigation } from '@/hooks/useLocalizedNavigation';
+import { normalizePath } from '@/utils/routes';
 
 interface WordmarkProps {
   tone?: 'dark' | 'light';
@@ -9,12 +11,36 @@ interface WordmarkProps {
 
 export function Wordmark({ tone = 'dark' }: WordmarkProps) {
   const { t } = useTranslation();
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
   const { toRoute } = useLocalizedNavigation();
+  const homePath = toRoute('home');
+
+  const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
+    if (normalizePath(pathname) === normalizePath(homePath)) return;
+
+    event.preventDefault();
+    startTransition(() => {
+      addTransitionType('nav-back');
+      navigate(homePath);
+    });
+  };
 
   if (tone === 'light') {
     return (
       <Link
-        to={toRoute('home')}
+        to={homePath}
+        onClick={handleClick}
         aria-label={t('brand.name')}
         className="inline-flex items-center transition-opacity hover:opacity-85"
       >
@@ -25,7 +51,8 @@ export function Wordmark({ tone = 'dark' }: WordmarkProps) {
 
   return (
     <Link
-      to={toRoute('home')}
+      to={homePath}
+      onClick={handleClick}
       aria-label={t('brand.name')}
       className="inline-flex items-center transition-opacity hover:opacity-85"
     >

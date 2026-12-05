@@ -1,5 +1,7 @@
-import { Outlet } from 'react-router-dom';
+import { Suspense } from 'react';
+import { Outlet, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { PageTransition } from '@/components/animate-ui/components/page-transition';
 import { FooterLogoSvg } from '@/components/BrandLogos';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { Navbar } from '@/components/Navbar';
@@ -7,6 +9,7 @@ import { GradualBlur } from '@/components/ui/GradualBlur';
 import MeadowRiseFooter, { type MeadowPaletteOverrides } from '@/components/ui/meadow-rise-footer';
 import { useLocalizedNavigation } from '@/hooks/useLocalizedNavigation';
 import { useSmoothScroll } from '@/hooks/useSmoothScroll';
+import { getRouteKeyFromPath } from '@/utils/routes';
 
 const HUURBAKEN_MEADOW_PALETTE: MeadowPaletteOverrides = {
   sky: ['#f4f0e7', '#eee9dd'],
@@ -33,7 +36,9 @@ const HUURBAKEN_MEADOW_PALETTE: MeadowPaletteOverrides = {
 export function MainLayout() {
   useSmoothScroll();
   const { t } = useTranslation();
+  const { pathname } = useLocation();
   const { isTransitioning, toRoute } = useLocalizedNavigation();
+  const pageKey = getRouteKeyFromPath(pathname) ?? pathname;
 
   const footerColumns = [
     {
@@ -65,7 +70,15 @@ export function MainLayout() {
       <Navbar />
 
       <main id="main-content" className="relative flex-1">
-        <Outlet />
+        <PageTransition effect="slide" pageKey={pageKey}>
+          <Suspense
+            fallback={
+              <div className="min-h-[60vh] bg-[var(--color-bg-primary)]" aria-busy="true" />
+            }
+          >
+            <Outlet />
+          </Suspense>
+        </PageTransition>
         <div
           aria-hidden="true"
           className={`pointer-events-none fixed inset-0 z-30 bg-[var(--color-warm-ivory)] transition-opacity duration-200 ease-out will-change-[opacity] ${
