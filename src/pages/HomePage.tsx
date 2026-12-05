@@ -5,11 +5,18 @@ import { motion } from 'motion/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight } from 'lucide-react';
-import heroBuildingImg from '@/assets/images/hero-building.jpg';
-import multifamilyBuildingImg from '@/assets/images/multifamily-building.jpg';
+import heroBuilding768Avif from '@/assets/images/hero-building-768.avif';
+import heroBuilding1280Avif from '@/assets/images/hero-building-1280.avif';
+import heroBuilding768Webp from '@/assets/images/hero-building-768.webp';
+import heroBuilding1280Webp from '@/assets/images/hero-building-1280.webp';
+import multifamily768Avif from '@/assets/images/multifamily-building-768.avif';
+import multifamily1280Avif from '@/assets/images/multifamily-building-1280.avif';
+import multifamily768Webp from '@/assets/images/multifamily-building-768.webp';
+import multifamily1280Webp from '@/assets/images/multifamily-building-1280.webp';
 import { Container } from '@/components/Container';
 import { FAQAccordion, type FAQItem } from '@/components/FAQAccordion';
 import { PageMeta } from '@/components/PageMeta';
+import { ResponsivePicture } from '@/components/ResponsivePicture';
 import { Eyebrow, Heading, Text } from '@/components/Typography';
 import { EditorialLink } from '@/components/motion/EditorialLink';
 import { EditorialReveal } from '@/components/motion/EditorialReveal';
@@ -229,11 +236,13 @@ export function HomePage() {
               className="lg:col-span-6"
             >
               <div className="overflow-hidden rounded-[var(--radius-sm)] border border-[var(--color-border-subtle)] bg-[var(--color-warm-ivory-muted)] aspect-[4/3]">
-                <img
-                  src={heroBuildingImg}
+                <ResponsivePicture
+                  avifSrcSet={`${heroBuilding768Avif} 768w, ${heroBuilding1280Avif} 1280w`}
+                  webpSrcSet={`${heroBuilding768Webp} 768w, ${heroBuilding1280Webp} 1280w`}
+                  fallbackSrc={heroBuilding1280Webp}
+                  sizes="(min-width: 1024px) 50vw, 100vw"
                   alt={t('pages.home.heroImageAlt')}
-                  className="h-full w-full object-cover"
-                  fetchPriority="high"
+                  priority
                 />
               </div>
             </motion.div>
@@ -320,11 +329,13 @@ export function HomePage() {
                 {t('pages.home.benefitsTitle')}
               </Heading>
               <div className="mt-8 overflow-hidden rounded-[var(--radius-sm)] border border-[var(--color-border-subtle)] bg-[var(--color-warm-ivory-muted)] aspect-[4/3]">
-                <img
-                  ref={benefitsImageRef}
-                  src={multifamilyBuildingImg}
+                <ResponsivePicture
+                  imgRef={benefitsImageRef}
+                  avifSrcSet={`${multifamily768Avif} 768w, ${multifamily1280Avif} 1280w`}
+                  webpSrcSet={`${multifamily768Webp} 768w, ${multifamily1280Webp} 1280w`}
+                  fallbackSrc={multifamily1280Webp}
+                  sizes="(min-width: 1024px) 42vw, 100vw"
                   alt={t('pages.home.benefitsImageAlt')}
-                  loading="lazy"
                   className="h-full w-full object-cover will-change-transform"
                 />
               </div>

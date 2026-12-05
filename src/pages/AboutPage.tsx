@@ -1,7 +1,11 @@
 import { useTranslation } from 'react-i18next';
-import heroBuildingImg from '@/assets/images/hero-building.jpg';
+import heroBuilding768Avif from '@/assets/images/hero-building-768.avif';
+import heroBuilding1280Avif from '@/assets/images/hero-building-1280.avif';
+import heroBuilding768Webp from '@/assets/images/hero-building-768.webp';
+import heroBuilding1280Webp from '@/assets/images/hero-building-1280.webp';
 import { Container } from '@/components/Container';
 import { PageMeta } from '@/components/PageMeta';
+import { ResponsivePicture } from '@/components/ResponsivePicture';
 import { Heading, Text } from '@/components/Typography';
 import { useLocalizedNavigation } from '@/hooks/useLocalizedNavigation';
 import { CTASection } from '@/sections/CTASection';
@@ -49,11 +53,12 @@ export function AboutPage() {
 
             <div className="lg:col-span-6">
               <div className="overflow-hidden rounded-[var(--radius-sm)] border border-[var(--color-border-subtle)] bg-[var(--color-warm-ivory-muted)] aspect-[4/3]">
-                <img
-                  src={heroBuildingImg}
+                <ResponsivePicture
+                  avifSrcSet={`${heroBuilding768Avif} 768w, ${heroBuilding1280Avif} 1280w`}
+                  webpSrcSet={`${heroBuilding768Webp} 768w, ${heroBuilding1280Webp} 1280w`}
+                  fallbackSrc={heroBuilding1280Webp}
+                  sizes="(min-width: 1024px) 50vw, 100vw"
                   alt={t('pages.about.imageAlt')}
-                  loading="lazy"
-                  className="h-full w-full object-cover"
                 />
               </div>
             </div>

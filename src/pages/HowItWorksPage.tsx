@@ -3,9 +3,13 @@ import { useTranslation } from 'react-i18next';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Check } from 'lucide-react';
-import residentialInteriorImg from '@/assets/images/residential-interior.jpg';
+import interior768Avif from '@/assets/images/residential-interior-768.avif';
+import interior1280Avif from '@/assets/images/residential-interior-1280.avif';
+import interior768Webp from '@/assets/images/residential-interior-768.webp';
+import interior1280Webp from '@/assets/images/residential-interior-1280.webp';
 import { Container } from '@/components/Container';
 import { PageMeta } from '@/components/PageMeta';
+import { ResponsivePicture } from '@/components/ResponsivePicture';
 import { Heading, Text } from '@/components/Typography';
 import { EditorialReveal } from '@/components/motion/EditorialReveal';
 import { useLocalizedNavigation } from '@/hooks/useLocalizedNavigation';
@@ -114,11 +118,12 @@ export function HowItWorksPage() {
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             <EditorialReveal className="lg:col-span-6">
               <div className="overflow-hidden rounded-[var(--radius-sm)] border border-[var(--color-border-subtle)] bg-[var(--color-warm-ivory-muted)] aspect-[4/3]">
-                <img
-                  src={residentialInteriorImg}
+                <ResponsivePicture
+                  avifSrcSet={`${interior768Avif} 768w, ${interior1280Avif} 1280w`}
+                  webpSrcSet={`${interior768Webp} 768w, ${interior1280Webp} 1280w`}
+                  fallbackSrc={interior1280Webp}
+                  sizes="(min-width: 1024px) 50vw, 100vw"
                   alt={t('pages.howItWorks.imageAlt')}
-                  loading="lazy"
-                  className="h-full w-full object-cover"
                 />
               </div>
             </EditorialReveal>
