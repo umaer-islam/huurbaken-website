@@ -63,7 +63,7 @@ export function useSmoothScroll() {
 
     const refreshTimer = window.setTimeout(() => {
       ScrollTrigger.refresh();
-    }, 60);
+    }, 420);
 
     return () => window.clearTimeout(refreshTimer);
   }, [pathname]);

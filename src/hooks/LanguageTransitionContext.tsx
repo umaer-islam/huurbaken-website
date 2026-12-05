@@ -5,7 +5,7 @@ import type { SupportedLanguage } from '@/types/navigation';
 import { getLanguageFromPath, switchLanguagePath } from '@/utils/routes';
 
 const LANGUAGE_STORAGE_KEY = 'huurbaken_lang';
-const FADE_OUT_MS = 190;
+const FADE_OUT_MS = 160;
 
 interface LanguageTransitionContextValue {
   isTransitioning: boolean;
@@ -58,8 +58,10 @@ export function LanguageTransitionProvider({ children }: { children: ReactNode }
         navigate(nextPath);
 
         requestAnimationFrame(() => {
-          setIsTransitioning(false);
-          setPendingLanguage(null);
+          requestAnimationFrame(() => {
+            setIsTransitioning(false);
+            setPendingLanguage(null);
+          });
         });
       }, FADE_OUT_MS);
     },

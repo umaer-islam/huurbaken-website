@@ -48,16 +48,11 @@ export function MainLayout() {
         <Container className="flex h-[var(--header-height)] items-center justify-between gap-4">
           <Wordmark />
 
-          <motion.nav
-            animate={{
-              opacity: isTransitioning ? 0 : 1,
-            }}
-            transition={{
-              duration: isTransitioning ? 0.16 : 0.3,
-              ease: [0.16, 1, 0.3, 1],
-            }}
+          <nav
             aria-label={t('accessibility.primaryNavigation')}
-            className="hidden items-center gap-8 lg:flex"
+            className={`hidden items-center gap-8 transition-opacity duration-150 ease-out lg:flex ${
+              isTransitioning ? 'opacity-30' : 'opacity-100'
+            }`}
           >
             {NAV_ITEMS.map((item) => (
               <NavLink
@@ -74,18 +69,13 @@ export function MainLayout() {
                 {t(item.labelKey)}
               </NavLink>
             ))}
-          </motion.nav>
+          </nav>
 
           <div className="hidden items-center gap-4 lg:flex">
             <LanguageSwitcher />
-            <motion.div
-              animate={{ opacity: isTransitioning ? 0 : 1 }}
-              transition={{ duration: isTransitioning ? 0.16 : 0.3, ease: [0.16, 1, 0.3, 1] }}
-            >
-              <ButtonLink to={toRoute('contact')} variant="primary" size="md">
-                {t('nav.cta')}
-              </ButtonLink>
-            </motion.div>
+            <ButtonLink to={toRoute('contact')} variant="primary" size="md">
+              {t('nav.cta')}
+            </ButtonLink>
           </div>
 
           <div className="flex items-center gap-3 lg:hidden">
@@ -143,20 +133,14 @@ export function MainLayout() {
         </AnimatePresence>
       </header>
 
-      <main id="main-content" className="flex-1">
-        <motion.div
-          animate={{
-            opacity: isTransitioning ? 0 : 1,
-            y: isTransitioning ? 6 : 0,
-            filter: isTransitioning ? 'blur(2px)' : 'blur(0px)',
-          }}
-          transition={{
-            duration: isTransitioning ? 0.18 : 0.38,
-            ease: isTransitioning ? [0.4, 0, 1, 1] : [0.16, 1, 0.3, 1],
-          }}
-        >
-          <Outlet />
-        </motion.div>
+      <main id="main-content" className="relative flex-1">
+        <Outlet />
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none fixed inset-0 z-30 bg-[var(--color-warm-ivory)] transition-opacity duration-200 ease-out will-change-[opacity] ${
+            isTransitioning ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
       </main>
 
       <footer className="border-t border-[var(--color-border-subtle)] bg-[var(--color-deep-forest)] text-[var(--color-warm-ivory)]">
