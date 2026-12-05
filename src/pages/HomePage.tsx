@@ -21,6 +21,7 @@ import { ResponsivePicture } from '@/components/ResponsivePicture';
 import { Eyebrow, Heading, Text } from '@/components/Typography';
 import { EditorialLink } from '@/components/motion/EditorialLink';
 import { EditorialReveal } from '@/components/motion/EditorialReveal';
+import CircularText from '@/components/ui/CircularText';
 import { useLocalizedNavigation } from '@/hooks/useLocalizedNavigation';
 
 interface ComparisonRow {
@@ -343,6 +344,51 @@ export function HomePage() {
               transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
               className="relative w-full max-w-4xl"
             >
+              {/* Interactive React Bits CircularText Architectural Seal */}
+              <div
+                className="absolute -top-14 -right-3 z-20 hidden rounded-full border border-[var(--color-muted-gold)]/45 bg-[var(--color-deep-forest)] p-2 shadow-[0_18px_40px_rgba(23,59,50,0.28)] md:block lg:-top-16 lg:-right-10"
+                title={t('pages.home.eyebrow')}
+              >
+                <CircularText
+                  text={t('pages.home.circularSeal')}
+                  onHover="speedUp"
+                  direction="clockwise"
+                  spinDuration={22}
+                  size={128}
+                  fontSize={10}
+                  fontWeight={600}
+                  color="#F4F0E7"
+                  ring
+                  ringColor="rgba(199, 167, 122, 0.5)"
+                  draggable
+                  hoverTilt={18}
+                  className="tracking-[0.06em]"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 500 281.65"
+                    className="h-7 w-auto"
+                    aria-hidden="true"
+                  >
+                    <path
+                      fill="#C7A77A"
+                      d="M7.24,277.1c58.85-21.77,119.18-32.93,180.72-37.73,104.1-8.13,205.95,2.85,304.8,37.46-161.59-29.73-323.15-30.06-485.53.27Z"
+                    />
+                    <path
+                      fill="#F4F0E7"
+                      d="M212.04,93.73c-9.66,6.12-18.27,11.53-26.83,17.01-27.22,17.41-54.38,34.89-81.67,52.19-3.5,2.22-5.02,4.58-4.97,8.88.24,21.34.03,42.68.18,64.02.03,3.73-.93,5.49-4.87,6.07-9.13,1.33-18.2,3.11-27.8,4.8-.2-1.56-.51-2.86-.51-4.16-.03-30.47-.09-60.93.11-91.39.01-1.99,1.56-4.74,3.24-5.83,56.37-36.38,112.84-72.61,169.3-108.84,1.68-1.08,3.41-2.06,5.94-3.58.16,2.56.38,4.44.38,6.32.02,31.08.09,62.17-.09,93.25-.03,4.3,1.08,6.98,4.8,9.46,17.64,11.72,35.02,23.83,52.59,35.64,2.75,1.85,3.91,3.85,3.87,7.17-.16,13.61-.16,27.22-.04,40.82.03,3.62-1.19,4.85-4.87,4.63-9.87-.59-19.75-.93-29.64-1.21-3.76-.11-5.46-1.36-5.32-5.5.27-8.34-.1-16.7.08-25.05.07-3.31-1.05-5.35-3.78-7.24-15.4-10.62-30.61-21.51-46.03-32.09-3.08-2.11-4.11-4.46-4.08-8.04.12-16.7.04-33.4.02-50.1,0-1.99,0-3.98,0-7.22Z"
+                    />
+                    <path
+                      fill="#C7A77A"
+                      d="M267.05,3.84c11.2,7.5,21.61,14.42,31.96,21.42,15.1,10.22,30.12,20.59,45.29,30.71,2.92,1.95,4.03,4.09,4.02,7.58-.07,54.42-.02,108.83-.01,163.25,0,6.16-.07,6.25-6.23,5.85-5.7-.37-11.38-1.09-17.08-1.36-3.29-.16-3.9-1.55-3.88-4.66.11-16.84-.12-33.69-.08-50.54,0-2.99-1.08-4.72-3.53-6.37-15.76-10.63-31.38-21.46-47.13-32.11-2.54-1.72-3.79-3.58-3.78-6.77.07-40.81.02-81.62.02-122.44,0-1.19.22-2.37.44-4.56Z"
+                    />
+                    <path
+                      fill="#F4F0E7"
+                      d="M365.92,235.43V91.57c1.92,1.08,3.38,1.74,4.68,2.64,19.33,13.33,38.67,26.64,57.89,40.12,1.37.96,2.66,3.16,2.67,4.79.16,34.46.13,68.92.12,103.37,0,1.04-.26,2.09-.43,3.39-21.63-3.49-43.04-6.93-64.92-10.46Z"
+                    />
+                  </svg>
+                </CircularText>
+              </div>
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -inset-4 -z-10 rounded-3xl opacity-45 blur-3xl"
