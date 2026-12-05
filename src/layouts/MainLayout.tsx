@@ -116,11 +116,11 @@ export function MainLayout() {
       <GradualBlur
         target="page"
         position="bottom"
-        height="4.25rem"
-        strength={1.4}
-        steps={5}
+        height="6.5rem"
+        strength={2.6}
+        steps={7}
         curve="bezier"
-        opacity={0.95}
+        opacity={1}
         zIndex={20}
       />
     </div>
