@@ -2,17 +2,29 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 
 const INTRO_DURATION_MS = 1900;
+const INTRO_STORAGE_KEY = 'huurbaken_intro_seen';
 const SILKY_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
 const CURTAIN_EASE: [number, number, number, number] = [0.65, 0, 0.35, 1];
 
 export function SiteIntro() {
   const [visible, setVisible] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
-    return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+    try {
+      return window.sessionStorage.getItem(INTRO_STORAGE_KEY) !== '1';
+    } catch {
+      return true;
+    }
   });
 
   useEffect(() => {
     if (!visible) return;
+
+    try {
+      window.sessionStorage.setItem(INTRO_STORAGE_KEY, '1');
+    } catch {
+      // Ignore storage errors in restricted browsing modes
+    }
 
     const timer = window.setTimeout(() => {
       setVisible(false);
