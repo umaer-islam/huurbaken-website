@@ -95,7 +95,7 @@ export function Navbar() {
       <div
         className={`relative mx-auto w-full max-w-[var(--container-max-width)] overflow-hidden transition-all duration-300 ease-[var(--ease-editorial)] ${
           scrolled
-            ? 'rounded-[16px] border border-[var(--color-border-strong)]/25 bg-[var(--color-white)]/92 shadow-[0_12px_36px_rgba(23,59,50,0.09)] backdrop-blur-md'
+            ? 'rounded-[16px] border border-[var(--color-white)]/65 bg-[var(--color-white)]/66 shadow-[0_14px_40px_rgba(23,59,50,0.11)] backdrop-blur-xl backdrop-saturate-150'
             : 'rounded-[14px] border border-[var(--color-border-subtle)] bg-[var(--color-warm-ivory)]/92 shadow-[0_2px_10px_rgba(23,59,50,0.03)] backdrop-blur-md'
         }`}
       >
@@ -108,9 +108,9 @@ export function Navbar() {
           <nav
             aria-label={t('accessibility.primaryNavigation')}
             onMouseLeave={() => setHoveredKey(null)}
-            className={`hidden items-center gap-0.5 rounded-full border border-[var(--color-border-subtle)]/90 bg-[var(--color-white)]/75 p-1 transition-opacity duration-150 lg:flex xl:gap-1 ${
-              isTransitioning ? 'opacity-30' : 'opacity-100'
-            }`}
+            className={`hidden items-center gap-0.5 rounded-full border border-[var(--color-border-subtle)]/80 p-1 transition-all duration-200 lg:flex xl:gap-1 ${
+              scrolled ? 'bg-[var(--color-white)]/55' : 'bg-[var(--color-white)]/75'
+            } ${isTransitioning ? 'opacity-30' : 'opacity-100'}`}
           >
             {NAV_ITEMS.map((item) => {
               const targetPath = toRoute(item.key);
