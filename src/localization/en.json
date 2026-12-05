@@ -405,9 +405,13 @@
     }
   },
   "footer": {
+    "heading": "Sell your rented property\n*directly* with clarity.",
+    "subheading": "Confidential, straightforward residential property acquisition in Germany.",
+    "ctaLabel": "Request a Property Assessment",
     "tagline": "Direct acquisition of rented residential properties in Germany.",
     "navigationHeading": "Navigation",
-    "legalHeading": "Legal & Language",
+    "companyHeading": "Explore",
+    "legalHeading": "Legal",
     "copyright": "HUURBAKEN — Fictional German direct property acquisition brand (technical challenge)."
   }
 }

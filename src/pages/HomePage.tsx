@@ -188,58 +188,84 @@ export function HomePage() {
     <>
       <PageMeta title={t('meta.home.title')} description={t('meta.home.description')} />
 
-      {/* 1. Centered Minimal Editorial Hero */}
-      <section className="relative overflow-x-clip border-b border-[var(--color-border-subtle)] pt-14 pb-16 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28">
+      {/* 1. Centered Modern Editorial Hero (Sonarly-inspired composition) */}
+      <section className="relative overflow-x-clip border-b border-[var(--color-border-subtle)] bg-[var(--color-warm-ivory)] pt-10 pb-16 sm:pt-14 sm:pb-24 lg:pt-20 lg:pb-28">
         <Container>
           <div className="mx-auto flex max-w-5xl flex-col items-center text-center">
-            {/* Pill Eyebrow */}
+            {/* Brand Emblem Pill Badge */}
             <motion.div
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-              className="inline-flex items-center gap-2.5 rounded-full border border-[var(--color-border-strong)]/40 bg-[var(--color-white)]/85 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--color-deep-forest)] shadow-[0_2px_10px_rgba(23,59,50,0.04)]"
+              className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-[var(--color-border-strong)]/35 bg-[var(--color-white)]/90 px-4 py-2 shadow-[0_2px_10px_rgba(23,59,50,0.04)]"
             >
-              <span
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 500 281.65"
+                className="h-4 w-auto shrink-0"
                 aria-hidden="true"
-                className="h-1.5 w-1.5 rounded-full bg-[var(--color-muted-gold)]"
-              />
-              <span>{t('pages.home.eyebrow')}</span>
+              >
+                <path
+                  fill="var(--color-muted-gold)"
+                  d="M7.24,277.1c58.85-21.77,119.18-32.93,180.72-37.73,104.1-8.13,205.95,2.85,304.8,37.46-161.59-29.73-323.15-30.06-485.53.27Z"
+                />
+                <path
+                  fill="var(--color-deep-forest)"
+                  d="M212.04,93.73c-9.66,6.12-18.27,11.53-26.83,17.01-27.22,17.41-54.38,34.89-81.67,52.19-3.5,2.22-5.02,4.58-4.97,8.88.24,21.34.03,42.68.18,64.02.03,3.73-.93,5.49-4.87,6.07-9.13,1.33-18.2,3.11-27.8,4.8-.2-1.56-.51-2.86-.51-4.16-.03-30.47-.09-60.93.11-91.39.01-1.99,1.56-4.74,3.24-5.83,56.37-36.38,112.84-72.61,169.3-108.84,1.68-1.08,3.41-2.06,5.94-3.58.16,2.56.38,4.44.38,6.32.02,31.08.09,62.17-.09,93.25-.03,4.3,1.08,6.98,4.8,9.46,17.64,11.72,35.02,23.83,52.59,35.64,2.75,1.85,3.91,3.85,3.87,7.17-.16,13.61-.16,27.22-.04,40.82.03,3.62-1.19,4.85-4.87,4.63-9.87-.59-19.75-.93-29.64-1.21-3.76-.11-5.46-1.36-5.32-5.5.27-8.34-.1-16.7.08-25.05.07-3.31-1.05-5.35-3.78-7.24-15.4-10.62-30.61-21.51-46.03-32.09-3.08-2.11-4.11-4.46-4.08-8.04.12-16.7.04-33.4.02-50.1,0-1.99,0-3.98,0-7.22Z"
+                />
+                <path
+                  fill="var(--color-muted-gold)"
+                  d="M267.05,3.84c11.2,7.5,21.61,14.42,31.96,21.42,15.1,10.22,30.12,20.59,45.29,30.71,2.92,1.95,4.03,4.09,4.02,7.58-.07,54.42-.02,108.83-.01,163.25,0,6.16-.07,6.25-6.23,5.85-5.7-.37-11.38-1.09-17.08-1.36-3.29-.16-3.9-1.55-3.88-4.66.11-16.84-.12-33.69-.08-50.54,0-2.99-1.08-4.72-3.53-6.37-15.76-10.63-31.38-21.46-47.13-32.11-2.54-1.72-3.79-3.58-3.78-6.77.07-40.81.02-81.62.02-122.44,0-1.19.22-2.37.44-4.56Z"
+                />
+                <path
+                  fill="var(--color-deep-forest)"
+                  d="M365.92,235.43V91.57c1.92,1.08,3.38,1.74,4.68,2.64,19.33,13.33,38.67,26.64,57.89,40.12,1.37.96,2.66,3.16,2.67,4.79.16,34.46.13,68.92.12,103.37,0,1.04-.26,2.09-.43,3.39-21.63-3.49-43.04-6.93-64.92-10.46Z"
+                />
+              </svg>
+              <span className="text-xs font-medium tracking-[0.04em] text-[var(--color-deep-forest)] sm:text-sm">
+                {t('pages.home.eyebrow')}
+              </span>
             </motion.div>
 
-            {/* Display Headline */}
+            {/* Heading */}
             <motion.div
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-7 max-w-4xl"
+              className="mb-6 max-w-4xl"
             >
               <Heading
                 as="h1"
                 size="display"
-                className="text-[clamp(2.4rem,1.7rem+3vw,4.25rem)] leading-[1.06] tracking-[-0.025em] text-[var(--color-deep-forest)]"
+                className="text-[clamp(2.5rem,1.8rem+3.2vw,4.35rem)] leading-[1.06] tracking-[-0.025em] text-[var(--color-deep-forest)]"
               >
                 {t('pages.home.title')}
               </Heading>
             </motion.div>
 
-            {/* Supporting Copy */}
+            {/* Subheading */}
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-6 max-w-2xl"
+              className="mb-8 max-w-2xl"
             >
               <Text variant="lead">{t('pages.home.subtitle')}</Text>
             </motion.div>
 
-            {/* Primary & Secondary CTAs */}
+            {/* Pill CTA Buttons */}
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-9 flex flex-wrap items-center justify-center gap-3.5"
+              transition={{ duration: 0.55, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              className="mb-4 flex flex-wrap items-center justify-center gap-3.5"
             >
-              <ButtonLink to={toRoute('contact')} variant="primary" size="lg">
+              <ButtonLink
+                to={toRoute('contact')}
+                variant="primary"
+                size="lg"
+                className="rounded-full px-7"
+              >
                 <span>{t('pages.home.primaryCta')}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </ButtonLink>
@@ -247,21 +273,31 @@ export function HomePage() {
                 to={toRoute('howItWorks')}
                 variant="secondary"
                 size="lg"
-                className="bg-[var(--color-white)]/80"
+                className="rounded-full bg-[var(--color-white)]/85 px-7"
               >
                 {t('pages.home.secondaryCta')}
               </ButtonLink>
             </motion.div>
 
-            {/* Problem-Solving Trust Signals */}
+            {/* Hint / Positioning Text */}
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.55, delay: 0.3 }}
+              className="mb-5 text-sm font-medium text-[var(--color-charcoal-muted)]"
+            >
+              {t('pages.home.positioningStatement')}
+            </motion.p>
+
+            {/* Concise Trust Signals */}
             <motion.ul
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-xs sm:text-sm text-[var(--color-text-secondary)]"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.55, delay: 0.34 }}
+              className="mb-12 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-[var(--color-charcoal-muted)]"
             >
               {trustSignals.map((signal) => (
-                <li key={signal} className="inline-flex items-center gap-2">
+                <li key={signal} className="inline-flex items-center gap-1.5">
                   <Check
                     className="h-3.5 w-3.5 shrink-0 text-[var(--color-muted-gold-dark)]"
                     aria-hidden="true"
@@ -271,41 +307,31 @@ export function HomePage() {
               ))}
             </motion.ul>
 
-            {/* Centered Architectural Showcase Frame with Restrained Ambient Glow */}
+            {/* Centered Media Container with Brand Gradient Glow */}
             <motion.div
-              initial={{ opacity: 0, y: 32 }}
+              initial={{ opacity: 0, y: 28 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, delay: 0.38, ease: [0.16, 1, 0.3, 1] }}
-              className="relative mt-12 w-full sm:mt-16"
+              transition={{ duration: 0.72, delay: 0.36, ease: [0.16, 1, 0.3, 1] }}
+              className="relative w-full max-w-4xl"
             >
-              {/* Soft Muted Gold Editorial Ambient Glow */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-10 left-1/2 -z-10 h-56 w-[82%] -translate-x-1/2 rounded-full opacity-70 sm:h-72"
+                className="pointer-events-none absolute -inset-4 -z-10 rounded-3xl opacity-45 blur-3xl"
                 style={{
                   background:
-                    'radial-gradient(ellipse at center, rgba(199, 167, 122, 0.28) 0%, rgba(23, 59, 50, 0.08) 45%, transparent 72%)',
+                    'linear-gradient(135deg, rgba(23, 59, 50, 0.28) 0%, rgba(199, 167, 122, 0.38) 55%, rgba(23, 59, 50, 0.18) 100%)',
                 }}
               />
-
-              <div className="rounded-[22px] border border-[var(--color-border-strong)]/25 bg-[var(--color-white)]/75 p-2 shadow-[0_24px_60px_rgba(23,59,50,0.10)] sm:p-3">
-                <div className="overflow-hidden rounded-[15px] border border-[var(--color-border-subtle)] bg-[var(--color-warm-ivory-muted)] aspect-[16/10] sm:aspect-[16/9]">
+              <div className="overflow-hidden rounded-2xl border border-[var(--color-border-strong)]/20 bg-[var(--color-white)] p-2 shadow-[0_24px_60px_rgba(23,59,50,0.14)]">
+                <div className="overflow-hidden rounded-xl bg-[var(--color-warm-ivory-muted)] aspect-[16/10] sm:aspect-[16/9]">
                   <ResponsivePicture
                     avifSrcSet={`${heroBuilding768Avif} 768w, ${heroBuilding1280Avif} 1280w`}
                     webpSrcSet={`${heroBuilding768Webp} 768w, ${heroBuilding1280Webp} 1280w`}
                     fallbackSrc={heroBuilding1280Webp}
-                    sizes="(min-width: 1024px) 1024px, 100vw"
+                    sizes="(min-width: 1024px) 896px, 100vw"
                     alt={t('pages.home.heroImageAlt')}
                     priority
                   />
-                </div>
-                <div className="flex flex-col items-center justify-between gap-2 px-3 pt-3 pb-1 text-center sm:flex-row sm:px-4 sm:text-left">
-                  <p className="font-[family-name:var(--font-serif)] text-sm sm:text-base text-[var(--color-deep-forest)]">
-                    {t('pages.home.positioningStatement')}
-                  </p>
-                  <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-muted-gold-dark)]">
-                    {t('brand.descriptor')}
-                  </span>
                 </div>
               </div>
             </motion.div>

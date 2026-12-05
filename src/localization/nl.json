@@ -405,9 +405,13 @@
     }
   },
   "footer": {
+    "heading": "Verkoop uw verhuurde woning\n*rechtstreeks* met helderheid.",
+    "subheading": "Vertrouwelijke en duidelijke directe aankoop van verhuurd woonvastgoed in Duitsland.",
+    "ctaLabel": "Vraag een Woningbeoordeling aan",
     "tagline": "Directe aankoop van verhuurd woonvastgoed in Duitsland.",
     "navigationHeading": "Navigatie",
-    "legalHeading": "Juridisch & Taal",
+    "companyHeading": "Ontdekken",
+    "legalHeading": "Juridisch",
     "copyright": "HUURBAKEN — Fictief Duits vastgoedmerk voor directe aankoop (technische opdracht)."
   }
 }

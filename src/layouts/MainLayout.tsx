@@ -1,17 +1,57 @@
-import { Link, Outlet } from 'react-router-dom';
+import { Outlet } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Container } from '@/components/Container';
+import { FooterLogoSvg } from '@/components/BrandLogos';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { Navbar } from '@/components/Navbar';
-import { Wordmark } from '@/components/Wordmark';
+import { GradualBlur } from '@/components/ui/GradualBlur';
+import MeadowRiseFooter, { type MeadowPaletteOverrides } from '@/components/ui/meadow-rise-footer';
 import { useLocalizedNavigation } from '@/hooks/useLocalizedNavigation';
 import { useSmoothScroll } from '@/hooks/useSmoothScroll';
-import { NAV_ITEMS } from '@/utils/routes';
+
+const HUURBAKEN_MEADOW_PALETTE: MeadowPaletteOverrides = {
+  sky: ['#f4f0e7', '#eee9dd'],
+  haze: '#e8e2d5',
+  glow: '#fffaf0',
+  hills: [
+    ['#d4dad2', '#bcc6bc'],
+    ['#aab9ae', '#899c8f'],
+    ['#758d7f', '#577063'],
+    ['#4a6659', '#314d40'],
+    ['#2b4c40', '#1d3b31'],
+    ['#1d4237', '#173b32'],
+  ],
+  ground: '#173b32',
+  ink: '#173b32',
+  sub: '#263830',
+  pill: '#f4f0e7',
+  pillInk: '#173b32',
+  text: '#f4f0e7',
+  muted: '#c7c2b6',
+  line: 'rgba(244, 240, 231, 0.16)',
+};
 
 export function MainLayout() {
   useSmoothScroll();
   const { t } = useTranslation();
   const { isTransitioning, toRoute } = useLocalizedNavigation();
+
+  const footerColumns = [
+    {
+      title: t('footer.navigationHeading'),
+      links: [
+        { label: t('nav.howItWorks'), href: toRoute('howItWorks') },
+        { label: t('nav.about'), href: toRoute('about') },
+        { label: t('nav.faq'), href: toRoute('faq') },
+      ],
+    },
+    {
+      title: t('footer.companyHeading'),
+      links: [
+        { label: t('nav.contact'), href: toRoute('contact') },
+        { label: t('nav.privacy'), href: toRoute('privacy') },
+      ],
+    },
+  ];
 
   return (
     <div className="flex min-h-screen flex-col bg-[var(--color-bg-primary)] text-[var(--color-text-primary)]">
@@ -34,62 +74,41 @@ export function MainLayout() {
         />
       </main>
 
-      <footer className="border-t border-[var(--color-border-subtle)] bg-[var(--color-deep-forest)] text-[var(--color-warm-ivory)]">
-        <Container className="py-14 sm:py-20">
-          <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
-            <div className="md:col-span-5">
-              <Wordmark tone="light" />
-              <p className="mt-5 max-w-sm text-sm leading-relaxed text-[var(--color-warm-ivory)]/75">
-                {t('footer.tagline')}
-              </p>
-            </div>
+      <MeadowRiseFooter
+        name={t('brand.name')}
+        brandHref={toRoute('home')}
+        logo={<FooterLogoSvg className="h-10 w-auto sm:h-11" />}
+        hideBrandName
+        heading={t('footer.heading')}
+        subheading={t('footer.subheading')}
+        cta={{ label: t('footer.ctaLabel'), href: toRoute('contact') }}
+        tagline={t('footer.tagline')}
+        brandExtra={<LanguageSwitcher />}
+        newsletter={false}
+        socials={[]}
+        columns={footerColumns}
+        legal={[{ label: t('nav.privacy'), href: toRoute('privacy') }]}
+        copyright={t('footer.copyright')}
+        preset="meadow"
+        palette={HUURBAKEN_MEADOW_PALETTE}
+        seed={7}
+        mist={0.45}
+        drift={0.85}
+        height="860px"
+        heroHeight="clamp(380px, 52svh, 540px)"
+      />
 
-            <nav
-              aria-label={t('accessibility.footerNavigation')}
-              className="md:col-span-3"
-            >
-              <h2 className="font-[family-name:var(--font-sans)] text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--color-muted-gold)]">
-                {t('footer.navigationHeading')}
-              </h2>
-              <ul className="mt-4 space-y-3 text-sm">
-                {NAV_ITEMS.map((item) => (
-                  <li key={item.key}>
-                    <Link
-                      to={toRoute(item.key)}
-                      className="text-[var(--color-warm-ivory)]/80 transition-colors hover:text-[var(--color-warm-ivory)]"
-                    >
-                      {t(item.labelKey)}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-
-            <div className="md:col-span-4">
-              <h2 className="font-[family-name:var(--font-sans)] text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--color-muted-gold)]">
-                {t('footer.legalHeading')}
-              </h2>
-              <ul className="mt-4 space-y-3 text-sm">
-                <li>
-                  <Link
-                    to={toRoute('privacy')}
-                    className="text-[var(--color-warm-ivory)]/80 transition-colors hover:text-[var(--color-warm-ivory)]"
-                  >
-                    {t('nav.privacy')}
-                  </Link>
-                </li>
-              </ul>
-              <div className="mt-6">
-                <LanguageSwitcher />
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-14 border-t border-[var(--color-warm-ivory)]/15 pt-6 text-xs text-[var(--color-warm-ivory)]/60">
-            {t('footer.copyright')}
-          </div>
-        </Container>
-      </footer>
+      {/* React Bits GradualBlur along the bottom viewport edge */}
+      <GradualBlur
+        target="page"
+        position="bottom"
+        height="4.25rem"
+        strength={1.4}
+        steps={5}
+        curve="bezier"
+        opacity={0.95}
+        zIndex={20}
+      />
     </div>
   );
 }
