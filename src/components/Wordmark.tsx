@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import brandLogoImg from '@/assets/images/brand-logo.png';
-import brandFaviconImg from '@/assets/images/brand-favicon.png';
+import { FooterLogoSvg, NavLogoSvg } from '@/components/BrandLogos';
 import { useLocalizedNavigation } from '@/hooks/useLocalizedNavigation';
 
 interface WordmarkProps {
@@ -16,15 +15,10 @@ export function Wordmark({ tone = 'dark' }: WordmarkProps) {
     return (
       <Link
         to={toRoute('home')}
-        className="inline-flex items-center gap-3 font-[family-name:var(--font-serif)] text-xl sm:text-2xl tracking-[0.14em] uppercase text-[var(--color-warm-ivory)] transition-opacity hover:opacity-85"
+        aria-label={t('brand.name')}
+        className="inline-flex items-center transition-opacity hover:opacity-85"
       >
-        <img
-          src={brandFaviconImg}
-          alt=""
-          aria-hidden="true"
-          className="h-9 w-9 shrink-0 rounded-full"
-        />
-        <span>{t('brand.name')}</span>
+        <FooterLogoSvg className="h-11 w-auto sm:h-12" />
       </Link>
     );
   }
@@ -35,11 +29,7 @@ export function Wordmark({ tone = 'dark' }: WordmarkProps) {
       aria-label={t('brand.name')}
       className="inline-flex items-center transition-opacity hover:opacity-85"
     >
-      <img
-        src={brandLogoImg}
-        alt={t('brand.name')}
-        className="h-9 w-auto object-contain sm:h-11"
-      />
+      <NavLogoSvg className="h-8 w-auto sm:h-9" />
     </Link>
   );
 }
