@@ -1,3 +1,5 @@
+import { useId } from 'react';
+import { motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 import { useLocalizedNavigation } from '@/hooks/useLocalizedNavigation';
 import type { SupportedLanguage } from '@/types/navigation';
@@ -10,6 +12,7 @@ const LANGUAGES: readonly { code: SupportedLanguage; label: string }[] = [
 export function LanguageSwitcher() {
   const { t } = useTranslation();
   const { currentLanguage, switchLanguage } = useLocalizedNavigation();
+  const groupId = useId();
 
   return (
     <div
@@ -25,13 +28,21 @@ export function LanguageSwitcher() {
             type="button"
             onClick={() => switchLanguage(code)}
             aria-pressed={isActive}
-            className={`px-2.5 py-1 text-xs font-medium tracking-wider transition-all duration-200 rounded-[6px] cursor-pointer ${
+            className={`relative px-2.5 py-1 text-xs font-medium tracking-wider transition-colors duration-200 rounded-[6px] cursor-pointer ${
               isActive
-                ? 'bg-[var(--color-deep-forest)] text-[var(--color-warm-ivory)] shadow-xs'
+                ? 'text-[var(--color-warm-ivory)]'
                 : 'text-[var(--color-charcoal-muted)] hover:text-[var(--color-deep-forest)]'
             }`}
           >
-            {label}
+            {isActive && (
+              <motion.span
+                layoutId={`lang-pill-${groupId}`}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                className="absolute inset-0 rounded-[6px] bg-[var(--color-deep-forest)] shadow-xs"
+                aria-hidden="true"
+              />
+            )}
+            <span className="relative z-10">{label}</span>
           </button>
         );
       })}

@@ -14,7 +14,7 @@ import { NAV_ITEMS } from '@/utils/routes';
 export function MainLayout() {
   useSmoothScroll();
   const { t } = useTranslation();
-  const { toRoute } = useLocalizedNavigation();
+  const { currentLanguage, toRoute } = useLocalizedNavigation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -48,7 +48,11 @@ export function MainLayout() {
         <Container className="flex h-[var(--header-height)] items-center justify-between gap-4">
           <Wordmark />
 
-          <nav
+          <motion.nav
+            key={`nav-${currentLanguage}`}
+            initial={{ opacity: 0.35 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             aria-label={t('accessibility.primaryNavigation')}
             className="hidden items-center gap-8 lg:flex"
           >
@@ -67,7 +71,7 @@ export function MainLayout() {
                 {t(item.labelKey)}
               </NavLink>
             ))}
-          </nav>
+          </motion.nav>
 
           <div className="hidden items-center gap-4 lg:flex">
             <LanguageSwitcher />
@@ -132,7 +136,14 @@ export function MainLayout() {
       </header>
 
       <main id="main-content" className="flex-1">
-        <Outlet />
+        <motion.div
+          key={currentLanguage}
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <Outlet />
+        </motion.div>
       </main>
 
       <footer className="border-t border-[var(--color-border-subtle)] bg-[var(--color-deep-forest)] text-[var(--color-warm-ivory)]">

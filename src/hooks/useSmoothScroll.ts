@@ -3,12 +3,14 @@ import { useLocation } from 'react-router-dom';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { getRouteKeyFromPath } from '@/utils/routes';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export function useSmoothScroll() {
   const { pathname } = useLocation();
   const lenisRef = useRef<Lenis | null>(null);
+  const prevRouteKeyRef = useRef(getRouteKeyFromPath(pathname));
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
@@ -45,11 +47,24 @@ export function useSmoothScroll() {
   }, []);
 
   useEffect(() => {
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(0, { immediate: true });
-    } else {
-      window.scrollTo(0, 0);
+    const nextRouteKey = getRouteKeyFromPath(pathname);
+    const isSamePageLanguageSwitch =
+      nextRouteKey !== null && nextRouteKey === prevRouteKeyRef.current;
+
+    prevRouteKeyRef.current = nextRouteKey;
+
+    if (!isSamePageLanguageSwitch) {
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(0, { immediate: true });
+      } else {
+        window.scrollTo(0, 0);
+      }
     }
-    ScrollTrigger.refresh();
+
+    const refreshTimer = window.setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 60);
+
+    return () => window.clearTimeout(refreshTimer);
   }, [pathname]);
 }
