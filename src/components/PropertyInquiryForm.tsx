@@ -1,17 +1,17 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'motion/react';
-import { AlertCircle, CheckCircle2, Loader2 } from 'lucide-react';
-import { Button } from '@/components/Button';
+import { AlertCircle, CheckCircle2 } from 'lucide-react';
 import {
   CustomCheckbox,
   CustomSelect,
   type SelectOption,
 } from '@/components/FormControls';
 import RubberSegment from '@/components/ui/RubberSegment';
+import SlideCommit from '@/components/ui/SlideCommit';
 import type {
   FormSubmissionStatus,
   PropertyCategory,
@@ -55,6 +55,14 @@ export function PropertyInquiryForm({
   const [status, setStatus] = useState<FormSubmissionStatus>('idle');
   const [serverError, setServerError] = useState<string | null>(null);
   const [submittedSummary, setSubmittedSummary] = useState<SubmittedSummary | null>(null);
+  const doneTimerRef = useRef<number | undefined>(undefined);
+
+  useEffect(
+    () => () => {
+      window.clearTimeout(doneTimerRef.current);
+    },
+    [],
+  );
 
   const propertyTypeOptions: readonly SelectOption<PropertyCategory>[] = useMemo(
     () => [
@@ -93,6 +101,8 @@ export function PropertyInquiryForm({
     handleSubmit,
     reset,
     setValue,
+    trigger,
+    getValues,
     formState: { errors, isSubmitting },
   } = useForm<PropertyInquiryValues>({
     resolver: zodResolver(schema),
@@ -115,7 +125,10 @@ export function PropertyInquiryForm({
     }
   }, [initialLocation, setValue]);
 
-  const onSubmit = async (values: PropertyInquiryValues) => {
+  const submitPayload = async (
+    values: PropertyInquiryValues,
+    immediateSuccessScreen: boolean,
+  ) => {
     if (isSubmitting || status === 'submitting') return;
 
     const matchedType =
@@ -129,8 +142,10 @@ export function PropertyInquiryForm({
         propertyAddress: values.propertyAddress,
         mode,
       });
-      setStatus('success');
-      reset();
+      if (immediateSuccessScreen) {
+        setStatus('success');
+        reset();
+      }
       return;
     }
 
@@ -138,7 +153,7 @@ export function PropertyInquiryForm({
     if (!endpoint) {
       setStatus('error');
       setServerError(t('form.errorNotConfigured'));
-      return;
+      throw new Error(t('form.errorNotConfigured'));
     }
 
     setStatus('submitting');
@@ -178,16 +193,44 @@ export function PropertyInquiryForm({
         propertyAddress: values.propertyAddress,
         mode,
       });
-      setStatus('success');
-      reset();
+
+      if (immediateSuccessScreen) {
+        setStatus('success');
+        reset();
+      }
     } catch (error) {
-      setStatus('error');
-      setServerError(
+      const msg =
         error instanceof Error && error.message
           ? error.message
-          : t('form.errorGeneric'),
-      );
+          : t('form.errorGeneric');
+      setStatus('error');
+      setServerError(msg);
+      throw new Error(msg);
     }
+  };
+
+  const onSubmit = async (values: PropertyInquiryValues) => {
+    try {
+      await submitPayload(values, true);
+    } catch {
+      // Error state is already handled in submitPayload
+    }
+  };
+
+  const handleSlideConfirm = async () => {
+    const valid = await trigger();
+    if (!valid) {
+      throw new Error('validation');
+    }
+    await submitPayload(getValues(), false);
+  };
+
+  const handleSlideDone = () => {
+    window.clearTimeout(doneTimerRef.current);
+    doneTimerRef.current = window.setTimeout(() => {
+      setStatus('success');
+      reset();
+    }, 950);
   };
 
   if (status === 'success') {
@@ -543,17 +586,29 @@ export function PropertyInquiryForm({
           </p>
         )}
 
-        <div className="mt-7">
-          <Button type="submit" variant="primary" size="lg" disabled={busy}>
-            {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-            <span>
-              {busy
-                ? t('form.submitting')
-                : isQuick
-                  ? t('form.submitQuick')
-                  : t('form.submit')}
-            </span>
-          </Button>
+        <div className="mt-7 flex flex-col items-start gap-2.5">
+          <SlideCommit
+            label={isQuick ? t('form.slideSubmitQuick') : t('form.slideSubmit')}
+            doneLabel={t('form.slideDone')}
+            errorLabel={t('form.slideError')}
+            onConfirm={handleSlideConfirm}
+            onDone={handleSlideDone}
+            trackColor="#173B32"
+            handleColor="#F4F0E7"
+            successColor="#2D6A4F"
+            dangerColor="#B83B3B"
+            width={296}
+            height={54}
+            radius={27}
+            speed={50}
+            returnBounce={0.38}
+            landingDip={0.026}
+            holdMs={1500}
+            disabled={busy}
+          />
+          <p className="text-xs text-[var(--color-charcoal-muted)]">
+            {t('form.slideHint')}
+          </p>
         </div>
       </div>
     </form>
