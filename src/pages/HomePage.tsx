@@ -241,9 +241,9 @@ export function HomePage() {
               <div className="relative">
                 <div
                   aria-hidden="true"
-                  className="absolute -bottom-3 -right-3 hidden h-full w-full rounded-[var(--radius-sm)] border border-[var(--color-muted-gold)]/60 sm:block"
+                  className="absolute -bottom-3.5 -right-3.5 hidden h-full w-full rounded-[var(--radius-lg)] border border-[var(--color-muted-gold)]/60 sm:block"
                 />
-                <div className="relative overflow-hidden rounded-[var(--radius-sm)] border border-[var(--color-border-subtle)] bg-[var(--color-warm-ivory-muted)] aspect-[4/3]">
+                <div className="relative overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border-subtle)] bg-[var(--color-warm-ivory-muted)] aspect-[4/3] shadow-[0_14px_36px_rgba(23,59,50,0.08)]">
                   <ResponsivePicture
                     avifSrcSet={`${heroBuilding768Avif} 768w, ${heroBuilding1280Avif} 1280w`}
                     webpSrcSet={`${heroBuilding768Webp} 768w, ${heroBuilding1280Webp} 1280w`}
@@ -342,7 +342,7 @@ export function HomePage() {
               <Heading as="h2" size="section" className="mt-4">
                 {t('pages.home.benefitsTitle')}
               </Heading>
-              <div className="mt-8 overflow-hidden rounded-[var(--radius-sm)] border border-[var(--color-border-subtle)] bg-[var(--color-warm-ivory-muted)] aspect-[4/3]">
+              <div className="mt-8 overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] bg-[var(--color-warm-ivory-muted)] aspect-[4/3] shadow-[0_10px_28px_rgba(23,59,50,0.06)]">
                 <ResponsivePicture
                   imgRef={benefitsImageRef}
                   avifSrcSet={`${multifamily768Avif} 768w, ${multifamily1280Avif} 1280w`}

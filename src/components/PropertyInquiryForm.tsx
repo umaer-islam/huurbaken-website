@@ -1,24 +1,48 @@
 import { useMemo, useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'motion/react';
 import { AlertCircle, CheckCircle2, Loader2 } from 'lucide-react';
 import { Button } from '@/components/Button';
-import type { FormSubmissionStatus, PropertyInquiryValues } from '@/types/form';
+import {
+  CustomCheckbox,
+  CustomSelect,
+  type SelectOption,
+} from '@/components/FormControls';
+import type {
+  FormSubmissionStatus,
+  PropertyCategory,
+  PropertyInquiryValues,
+} from '@/types/form';
 
 interface PropertyInquiryFormProps {
   className?: string;
 }
 
-const INPUT_CLASS =
-  'mt-2 w-full rounded-[var(--radius-sm)] border border-[var(--color-border-subtle)] bg-[var(--color-white)] px-4 py-3 text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-charcoal-muted)]/55 transition-colors hover:border-[var(--color-border-strong)] focus:border-[var(--color-deep-forest)]';
+function getInputClass(hasError?: boolean) {
+  return `mt-2 w-full appearance-none rounded-[var(--radius-sm)] border px-4 py-3 text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-charcoal-muted)]/55 transition-all duration-200 focus:outline-none ${
+    hasError
+      ? 'border-[var(--color-error)] bg-[var(--color-error)]/[0.03] focus:ring-2 focus:ring-[var(--color-error)]/25'
+      : 'border-[var(--color-border-subtle)] bg-[var(--color-warm-ivory)]/45 hover:border-[var(--color-border-strong)] hover:bg-[var(--color-white)] focus:border-[var(--color-deep-forest)] focus:bg-[var(--color-white)] focus:ring-2 focus:ring-[var(--color-muted-gold)]/35'
+  }`;
+}
 
 export function PropertyInquiryForm({ className = '' }: PropertyInquiryFormProps) {
   const { t } = useTranslation();
   const [status, setStatus] = useState<FormSubmissionStatus>('idle');
   const [serverError, setServerError] = useState<string | null>(null);
+
+  const propertyTypeOptions: readonly SelectOption<PropertyCategory>[] = useMemo(
+    () => [
+      { value: 'apartment', label: t('form.propertyTypes.apartment') },
+      { value: 'multi-family', label: t('form.propertyTypes.multi-family') },
+      { value: 'portfolio', label: t('form.propertyTypes.portfolio') },
+      { value: 'other', label: t('form.propertyTypes.other') },
+    ],
+    [t],
+  );
 
   const schema = useMemo(
     () =>
@@ -42,6 +66,7 @@ export function PropertyInquiryForm({ className = '' }: PropertyInquiryFormProps
   );
 
   const {
+    control,
     register,
     handleSubmit,
     reset,
@@ -126,7 +151,7 @@ export function PropertyInquiryForm({ className = '' }: PropertyInquiryFormProps
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
         role="status"
-        className={`rounded-[var(--radius-sm)] border border-[var(--color-border-strong)] bg-[var(--color-white)] p-8 sm:p-10 ${className}`.trim()}
+        className={`rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-white)] p-8 shadow-[0_8px_28px_rgba(23,59,50,0.05)] sm:p-10 ${className}`.trim()}
       >
         <div className="flex items-start gap-4">
           <CheckCircle2
@@ -159,7 +184,7 @@ export function PropertyInquiryForm({ className = '' }: PropertyInquiryFormProps
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className={`rounded-[var(--radius-sm)] border border-[var(--color-border-subtle)] bg-[var(--color-white)] p-6 sm:p-10 ${className}`.trim()}
+      className={`rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] bg-[var(--color-white)] p-6 shadow-[0_8px_28px_rgba(23,59,50,0.04)] sm:p-10 ${className}`.trim()}
     >
       {/* Honeypot spam protection */}
       <div aria-hidden="true" className="hidden">
@@ -210,7 +235,7 @@ export function PropertyInquiryForm({ className = '' }: PropertyInquiryFormProps
               placeholder={t('form.fullNamePlaceholder')}
               aria-invalid={Boolean(errors.fullName)}
               aria-describedby={errors.fullName ? 'fullName-error' : undefined}
-              className={INPUT_CLASS}
+              className={getInputClass(Boolean(errors.fullName))}
               {...register('fullName')}
             />
             {errors.fullName && (
@@ -234,7 +259,7 @@ export function PropertyInquiryForm({ className = '' }: PropertyInquiryFormProps
               placeholder={t('form.emailPlaceholder')}
               aria-invalid={Boolean(errors.email)}
               aria-describedby={errors.email ? 'email-error' : undefined}
-              className={INPUT_CLASS}
+              className={getInputClass(Boolean(errors.email))}
               {...register('email')}
             />
             {errors.email && (
@@ -256,7 +281,7 @@ export function PropertyInquiryForm({ className = '' }: PropertyInquiryFormProps
               type="tel"
               autoComplete="tel"
               placeholder={t('form.phonePlaceholder')}
-              className={`${INPUT_CLASS} sm:max-w-xs`}
+              className={`${getInputClass(false)} sm:max-w-xs`}
               {...register('phone')}
             />
           </div>
@@ -272,21 +297,26 @@ export function PropertyInquiryForm({ className = '' }: PropertyInquiryFormProps
         <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-3">
           <div className="sm:col-span-2">
             <label
+              id="propertyType-label"
               htmlFor="propertyType"
               className="block text-sm font-medium text-[var(--color-text-primary)]"
             >
               {t('form.propertyTypeLabel')} <span aria-hidden="true">*</span>
             </label>
-            <select
-              id="propertyType"
-              className={INPUT_CLASS}
-              {...register('propertyType')}
-            >
-              <option value="apartment">{t('form.propertyTypes.apartment')}</option>
-              <option value="multi-family">{t('form.propertyTypes.multi-family')}</option>
-              <option value="portfolio">{t('form.propertyTypes.portfolio')}</option>
-              <option value="other">{t('form.propertyTypes.other')}</option>
-            </select>
+            <Controller
+              control={control}
+              name="propertyType"
+              render={({ field }) => (
+                <CustomSelect
+                  id="propertyType"
+                  ariaLabelledBy="propertyType-label"
+                  value={field.value}
+                  options={propertyTypeOptions}
+                  onChange={field.onChange}
+                  hasError={Boolean(errors.propertyType)}
+                />
+              )}
+            />
           </div>
 
           <div>
@@ -301,7 +331,7 @@ export function PropertyInquiryForm({ className = '' }: PropertyInquiryFormProps
               type="text"
               inputMode="numeric"
               placeholder={t('form.unitCountPlaceholder')}
-              className={INPUT_CLASS}
+              className={getInputClass(false)}
               {...register('unitCount')}
             />
           </div>
@@ -319,7 +349,7 @@ export function PropertyInquiryForm({ className = '' }: PropertyInquiryFormProps
               placeholder={t('form.propertyAddressPlaceholder')}
               aria-invalid={Boolean(errors.propertyAddress)}
               aria-describedby={errors.propertyAddress ? 'propertyAddress-error' : undefined}
-              className={INPUT_CLASS}
+              className={getInputClass(Boolean(errors.propertyAddress))}
               {...register('propertyAddress')}
             />
             {errors.propertyAddress && (
@@ -344,7 +374,7 @@ export function PropertyInquiryForm({ className = '' }: PropertyInquiryFormProps
               id="additionalInfo"
               rows={4}
               placeholder={t('form.additionalInfoPlaceholder')}
-              className={INPUT_CLASS}
+              className={`${getInputClass(false)} resize-y`}
               {...register('additionalInfo')}
             />
           </div>
@@ -353,18 +383,21 @@ export function PropertyInquiryForm({ className = '' }: PropertyInquiryFormProps
 
       {/* Consent & Submit */}
       <div className="mt-8 border-t border-[var(--color-border-subtle)] pt-6">
-        <label className="flex items-start gap-3 text-sm leading-relaxed text-[var(--color-text-secondary)] cursor-pointer">
-          <input
-            type="checkbox"
-            aria-invalid={Boolean(errors.consent)}
-            aria-describedby={errors.consent ? 'consent-error' : undefined}
-            className="mt-1 h-4 w-4 shrink-0 rounded border-[var(--color-border-strong)] accent-[var(--color-deep-forest)]"
-            {...register('consent')}
-          />
-          <span>
-            {t('form.consentLabel')} <span aria-hidden="true">*</span>
-          </span>
-        </label>
+        <Controller
+          control={control}
+          name="consent"
+          render={({ field }) => (
+            <CustomCheckbox
+              id="consent"
+              checked={field.value}
+              onChange={field.onChange}
+              hasError={Boolean(errors.consent)}
+              describedBy={errors.consent ? 'consent-error' : undefined}
+            >
+              {t('form.consentLabel')} <span aria-hidden="true">*</span>
+            </CustomCheckbox>
+          )}
+        />
         {errors.consent && (
           <p id="consent-error" role="alert" className="mt-2 text-xs text-[var(--color-error)]">
             {errors.consent.message}

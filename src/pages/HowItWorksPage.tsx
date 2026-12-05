@@ -126,7 +126,7 @@ export function HowItWorksPage() {
         <Container>
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             <EditorialReveal className="lg:col-span-6">
-              <div className="overflow-hidden rounded-[var(--radius-sm)] border border-[var(--color-border-subtle)] bg-[var(--color-warm-ivory-muted)] aspect-[4/3]">
+              <div className="overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] bg-[var(--color-warm-ivory-muted)] aspect-[4/3] shadow-[0_10px_28px_rgba(23,59,50,0.06)]">
                 <ResponsivePicture
                   avifSrcSet={`${interior768Avif} 768w, ${interior1280Avif} 1280w`}
                   webpSrcSet={`${interior768Webp} 768w, ${interior1280Webp} 1280w`}

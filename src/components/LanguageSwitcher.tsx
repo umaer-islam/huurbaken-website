@@ -13,7 +13,7 @@ export function LanguageSwitcher() {
 
   return (
     <div
-      className="inline-flex items-center rounded-[var(--radius-sm)] border border-[var(--color-border-subtle)] bg-[var(--color-white)] p-0.5"
+      className="inline-flex items-center rounded-[var(--radius-sm)] border border-[var(--color-border-subtle)] bg-[var(--color-white)] p-1 shadow-[0_1px_2px_rgba(23,59,50,0.04)]"
       role="group"
       aria-label={t('nav.languageLabel')}
     >
@@ -25,9 +25,9 @@ export function LanguageSwitcher() {
             type="button"
             onClick={() => switchLanguage(code)}
             aria-pressed={isActive}
-            className={`px-2.5 py-1 text-xs font-medium tracking-wider transition-colors rounded-[2px] cursor-pointer ${
+            className={`px-2.5 py-1 text-xs font-medium tracking-wider transition-all duration-200 rounded-[6px] cursor-pointer ${
               isActive
-                ? 'bg-[var(--color-deep-forest)] text-[var(--color-warm-ivory)]'
+                ? 'bg-[var(--color-deep-forest)] text-[var(--color-warm-ivory)] shadow-xs'
                 : 'text-[var(--color-charcoal-muted)] hover:text-[var(--color-deep-forest)]'
             }`}
           >

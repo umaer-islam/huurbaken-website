@@ -40,8 +40,10 @@
   /* Layout & Spacing */
   --container-max-width: 1240px;
   --header-height: 78px;
-  --radius-sm: 3px;
-  --radius-md: 6px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 9999px;
 
   /* Motion */
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);

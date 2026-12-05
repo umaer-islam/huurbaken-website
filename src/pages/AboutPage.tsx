@@ -57,7 +57,7 @@ export function AboutPage() {
             </EditorialReveal>
 
             <EditorialReveal delay={0.08} className="lg:col-span-6">
-              <div className="overflow-hidden rounded-[var(--radius-sm)] border border-[var(--color-border-subtle)] bg-[var(--color-warm-ivory-muted)] aspect-[4/3]">
+              <div className="overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] bg-[var(--color-warm-ivory-muted)] aspect-[4/3] shadow-[0_10px_28px_rgba(23,59,50,0.06)]">
                 <ResponsivePicture
                   avifSrcSet={`${heroBuilding768Avif} 768w, ${heroBuilding1280Avif} 1280w`}
                   webpSrcSet={`${heroBuilding768Webp} 768w, ${heroBuilding1280Webp} 1280w`}
@@ -97,7 +97,7 @@ export function AboutPage() {
             ))}
           </div>
 
-          <div className="mt-16 border-l-2 border-[var(--color-muted-gold)] bg-[var(--color-white)] p-6 sm:p-8 max-w-3xl">
+          <div className="mt-16 rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] border-l-4 border-l-[var(--color-muted-gold)] bg-[var(--color-white)] p-6 shadow-[0_6px_20px_rgba(23,59,50,0.04)] sm:p-8 max-w-3xl">
             <Heading as="h3" size="sub">
               {t('pages.about.noteTitle')}
             </Heading>
