@@ -56,6 +56,7 @@
       "subtitle": "Bent u eigenaar van een verhuurd appartement of woongebouw in Duitsland? Ontdek een heldere manier om de verkoop van uw woning rechtstreeks met Huurbaken te bespreken.",
       "primaryCta": "Vraag een Woningbeoordeling aan",
       "secondaryCta": "Hoe het werkt",
+      "positioningStatement": "Verkoop uw verhuurde woning. Rechtstreeks. Met helderheid.",
       "heroImageAlt": "Klassieke Duitse Gründerzeit-woongevel in zacht ochtendlicht",
       "positioningEyebrow": "Onze Aanpak",
       "positioningTitle": "Directe aankoop gebaseerd op helderheid.",
@@ -285,6 +286,7 @@
       "eyebrow": "Juridisch & Privacy",
       "title": "Privacybeleid",
       "description": "Hoe aanvraaggegevens die via de website van Huurbaken worden verzonden, worden verwerkt.",
+      "indexHeading": "Inhoud",
       "sections": [
         {
           "title": "1. Doel van gegevensverzameling",
@@ -312,6 +314,8 @@
     }
   },
   "form": {
+    "sectionContact": "1. Contactgegevens",
+    "sectionProperty": "2. Woninggegevens",
     "fullNameLabel": "Volledige naam",
     "fullNamePlaceholder": "Uw volledige naam",
     "emailLabel": "E-mailadres",

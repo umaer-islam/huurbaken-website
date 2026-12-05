@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Container } from '@/components/Container';
 import { FAQAccordion, type FAQItem } from '@/components/FAQAccordion';
 import { PageMeta } from '@/components/PageMeta';
+import { Heading, Text } from '@/components/Typography';
 import { useLocalizedNavigation } from '@/hooks/useLocalizedNavigation';
 import { CTASection } from '@/sections/CTASection';
 import { PageHeaderSection } from '@/sections/PageHeaderSection';
@@ -22,10 +23,23 @@ export function FaqPage() {
         description={t('pages.faq.description')}
       />
 
-      <section className="py-14 sm:py-20">
+      <section className="py-16 sm:py-24">
         <Container>
-          <div className="max-w-3xl">
-            <FAQAccordion items={items} />
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+            <aside className="lg:col-span-4">
+              <div className="lg:sticky lg:top-28">
+                <Heading as="h2" size="card">
+                  {t('pages.faq.ctaTitle')}
+                </Heading>
+                <Text variant="small" className="mt-3 max-w-xs">
+                  {t('pages.faq.ctaDescription')}
+                </Text>
+              </div>
+            </aside>
+
+            <div className="lg:col-span-8">
+              <FAQAccordion items={items} />
+            </div>
           </div>
         </Container>
       </section>

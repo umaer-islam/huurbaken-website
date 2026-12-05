@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 type HeadingLevel = 'h1' | 'h2' | 'h3' | 'h4';
-type HeadingSize = 'display' | 'section' | 'card' | 'sub';
+type HeadingSize = 'display' | 'page' | 'section' | 'card' | 'sub';
 
 interface HeadingProps {
   as?: HeadingLevel;
@@ -11,10 +11,11 @@ interface HeadingProps {
 }
 
 const HEADING_SIZE_CLASSES: Record<HeadingSize, string> = {
-  display: 'text-4xl sm:text-5xl lg:text-[3.5rem] leading-[1.08] tracking-[-0.02em]',
-  section: 'text-3xl sm:text-4xl leading-[1.15] tracking-[-0.015em]',
-  card: 'text-xl sm:text-2xl leading-[1.25]',
-  sub: 'text-lg sm:text-xl leading-[1.3]',
+  display: 'text-[length:var(--text-display)] leading-[1.06] tracking-[-0.022em]',
+  page: 'text-[length:var(--text-page)] leading-[1.1] tracking-[-0.018em]',
+  section: 'text-[length:var(--text-section)] leading-[1.15] tracking-[-0.015em]',
+  card: 'text-[length:var(--text-card)] leading-[1.25] tracking-[-0.01em]',
+  sub: 'text-[length:var(--text-sub)] leading-[1.3]',
 };
 
 export function Heading({
@@ -42,9 +43,9 @@ interface TextProps {
 }
 
 const TEXT_VARIANT_CLASSES: Record<TextVariant, string> = {
-  lead: 'text-base sm:text-lg leading-relaxed text-[var(--color-text-secondary)]',
-  body: 'text-base leading-relaxed text-[var(--color-text-primary)]',
-  small: 'text-sm leading-relaxed text-[var(--color-text-secondary)]',
+  lead: 'text-[length:var(--text-lead)] leading-[1.65] text-[var(--color-text-secondary)]',
+  body: 'text-base leading-[1.7] text-[var(--color-text-primary)]',
+  small: 'text-sm leading-[1.65] text-[var(--color-text-secondary)]',
   caption: 'text-xs leading-normal text-[var(--color-text-secondary)]',
 };
 
@@ -71,9 +72,10 @@ interface EyebrowProps {
 export function Eyebrow({ className = '', children }: EyebrowProps) {
   return (
     <p
-      className={`font-[family-name:var(--font-sans)] text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-muted-gold-dark)] ${className}`.trim()}
+      className={`inline-flex items-center gap-3 font-[family-name:var(--font-sans)] text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--color-muted-gold-dark)] ${className}`.trim()}
     >
-      {children}
+      <span aria-hidden="true" className="h-[1px] w-5 bg-[var(--color-muted-gold)]" />
+      <span>{children}</span>
     </p>
   );
 }

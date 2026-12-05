@@ -1,5 +1,6 @@
-import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { ArrowLeft } from 'lucide-react';
+import { ButtonLink } from '@/components/Button';
 import { Container } from '@/components/Container';
 import { PageMeta } from '@/components/PageMeta';
 import { Eyebrow, Heading, Text } from '@/components/Typography';
@@ -17,22 +18,20 @@ export function NotFoundPage() {
         noIndex
       />
 
-      <section className="py-20 sm:py-28">
+      <section className="py-24 sm:py-32">
         <Container>
           <div className="max-w-xl">
             <Eyebrow>{t('pages.notFound.eyebrow')}</Eyebrow>
-            <Heading as="h1" size="display" className="mt-3">
+            <Heading as="h1" size="page" className="mt-4">
               {t('pages.notFound.title')}
             </Heading>
             <Text variant="lead" className="mt-4">
               {t('pages.notFound.description')}
             </Text>
-            <Link
-              to={toRoute('home')}
-              className="mt-8 inline-flex items-center rounded-[var(--radius-sm)] bg-[var(--color-deep-forest)] px-5 py-3 text-sm font-medium text-[var(--color-warm-ivory)] transition-colors hover:bg-[var(--color-deep-forest-hover)]"
-            >
-              {t('pages.notFound.backHome')}
-            </Link>
+            <ButtonLink to={toRoute('home')} variant="primary" size="lg" className="mt-8">
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              <span>{t('pages.notFound.backHome')}</span>
+            </ButtonLink>
           </div>
         </Container>
       </section>

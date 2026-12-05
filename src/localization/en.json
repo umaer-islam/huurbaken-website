@@ -56,6 +56,7 @@
       "subtitle": "Own a rented apartment or residential building in Germany? Explore a straightforward way to discuss selling your property directly with Huurbaken.",
       "primaryCta": "Request a Property Assessment",
       "secondaryCta": "How It Works",
+      "positioningStatement": "Sell your rented property. Directly. With clarity.",
       "heroImageAlt": "Classic German Gründerzeit residential apartment building facade in soft morning daylight",
       "positioningEyebrow": "Our Approach",
       "positioningTitle": "Direct acquisition built on clarity.",
@@ -285,6 +286,7 @@
       "eyebrow": "Legal & Privacy",
       "title": "Privacy Policy",
       "description": "How inquiry information submitted through the Huurbaken website is processed.",
+      "indexHeading": "Contents",
       "sections": [
         {
           "title": "1. Purpose of Data Collection",
@@ -312,6 +314,8 @@
     }
   },
   "form": {
+    "sectionContact": "1. Contact Details",
+    "sectionProperty": "2. Property Details",
     "fullNameLabel": "Full Name",
     "fullNamePlaceholder": "Your full name",
     "emailLabel": "Email Address",

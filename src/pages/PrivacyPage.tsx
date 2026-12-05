@@ -29,25 +29,40 @@ export function PrivacyPage() {
         description={t('pages.privacy.description')}
       />
 
-      <section className="py-14 sm:py-20">
+      <section className="py-16 sm:py-24">
         <Container>
-          <div className="max-w-3xl space-y-10">
-            {sections.map((section) => (
-              <div
-                key={section.title}
-                className="border-t border-[var(--color-border-subtle)] pt-6"
-              >
-                <Heading as="h2" size="card">
-                  {section.title}
-                </Heading>
-                <Text
-                  variant="body"
-                  className="mt-3 text-[var(--color-text-secondary)]"
-                >
-                  {section.body}
-                </Text>
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+            <aside className="lg:col-span-4">
+              <div className="lg:sticky lg:top-28">
+                <h2 className="font-[family-name:var(--font-sans)] text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--color-muted-gold-dark)]">
+                  {t('pages.privacy.indexHeading')}
+                </h2>
+                <ul className="mt-4 space-y-2.5 text-sm text-[var(--color-text-secondary)]">
+                  {sections.map((section) => (
+                    <li key={section.title}>{section.title}</li>
+                  ))}
+                </ul>
               </div>
-            ))}
+            </aside>
+
+            <div className="max-w-[65ch] space-y-12 lg:col-span-8">
+              {sections.map((section) => (
+                <div
+                  key={section.title}
+                  className="border-t border-[var(--color-border-subtle)] pt-7"
+                >
+                  <Heading as="h2" size="card">
+                    {section.title}
+                  </Heading>
+                  <Text
+                    variant="body"
+                    className="mt-3.5 text-[var(--color-text-secondary)]"
+                  >
+                    {section.body}
+                  </Text>
+                </div>
+              ))}
+            </div>
           </div>
         </Container>
       </section>

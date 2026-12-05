@@ -27,18 +27,18 @@ interface StageItem {
 export function HowItWorksPage() {
   const { t } = useTranslation();
   const { toRoute } = useLocalizedNavigation();
-  const stagesGridRef = useRef<HTMLDivElement>(null);
+  const stagesListRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const mm = gsap.matchMedia();
 
     mm.add('(prefers-reduced-motion: no-preference)', () => {
-      if (stagesGridRef.current) {
-        const cards =
-          stagesGridRef.current.querySelectorAll<HTMLElement>('[data-stage-card]');
-        if (cards.length > 0) {
+      if (stagesListRef.current) {
+        const rows =
+          stagesListRef.current.querySelectorAll<HTMLElement>('[data-stage-card]');
+        if (rows.length > 0) {
           gsap.fromTo(
-            cards,
+            rows,
             { opacity: 0.85, y: 14 },
             {
               opacity: 1,
@@ -47,7 +47,7 @@ export function HowItWorksPage() {
               stagger: 0.08,
               ease: 'power2.out',
               scrollTrigger: {
-                trigger: stagesGridRef.current,
+                trigger: stagesListRef.current,
                 start: 'top 80%',
                 once: true,
               },
@@ -80,7 +80,7 @@ export function HowItWorksPage() {
         description={t('pages.howItWorks.description')}
       />
 
-      <section className="border-b border-[var(--color-border-subtle)] bg-[var(--color-white)] py-16 sm:py-24">
+      <section className="border-b border-[var(--color-border-subtle)] bg-[var(--color-white)] py-16 sm:py-24 lg:py-28">
         <Container>
           <EditorialReveal className="max-w-2xl">
             <Heading as="h2" size="section">
@@ -91,29 +91,38 @@ export function HowItWorksPage() {
             </Text>
           </EditorialReveal>
 
-          <div ref={stagesGridRef} className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2">
+          <div
+            ref={stagesListRef}
+            className="mt-14 divide-y divide-[var(--color-border-subtle)] border-y border-[var(--color-border-subtle)]"
+          >
             {stages.map((stage) => (
               <div
                 key={stage.number}
                 data-stage-card
-                className="rounded-[var(--radius-sm)] border border-[var(--color-border-subtle)] bg-[var(--color-warm-ivory)]/45 p-7"
+                className="grid grid-cols-1 gap-4 py-8 sm:py-10 md:grid-cols-12 md:items-baseline md:gap-8"
               >
-                <span className="font-[family-name:var(--font-serif)] text-2xl text-[var(--color-muted-gold-dark)]">
-                  {stage.number}
-                </span>
-                <Heading as="h3" size="card" className="mt-2">
-                  {stage.title}
-                </Heading>
-                <Text variant="small" className="mt-3">
-                  {stage.description}
-                </Text>
+                <div className="md:col-span-2">
+                  <span className="font-[family-name:var(--font-serif)] text-3xl sm:text-4xl text-[var(--color-muted-gold-dark)]">
+                    {stage.number}
+                  </span>
+                </div>
+                <div className="md:col-span-4">
+                  <Heading as="h3" size="card">
+                    {stage.title}
+                  </Heading>
+                </div>
+                <div className="md:col-span-6">
+                  <Text variant="body" className="text-[var(--color-text-secondary)]">
+                    {stage.description}
+                  </Text>
+                </div>
               </div>
             ))}
           </div>
         </Container>
       </section>
 
-      <section className="py-16 sm:py-24">
+      <section className="py-16 sm:py-24 lg:py-28">
         <Container>
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             <EditorialReveal className="lg:col-span-6">
@@ -128,16 +137,16 @@ export function HowItWorksPage() {
               </div>
             </EditorialReveal>
 
-            <EditorialReveal delay={0.08} className="lg:col-span-6">
+            <EditorialReveal delay={0.08} className="lg:col-span-6 lg:pl-6">
               <Heading as="h2" size="section">
                 {t('pages.howItWorks.preparationTitle')}
               </Heading>
               <Text variant="lead" className="mt-4">
                 {t('pages.howItWorks.preparationDescription')}
               </Text>
-              <ul className="mt-6 space-y-3.5">
+              <ul className="mt-8 divide-y divide-[var(--color-border-subtle)] border-y border-[var(--color-border-subtle)]">
                 {preparationItems.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-sm sm:text-base">
+                  <li key={item} className="flex items-start gap-3.5 py-4 text-sm sm:text-base">
                     <Check
                       className="mt-1 h-4 w-4 shrink-0 text-[var(--color-deep-forest)]"
                       aria-hidden="true"

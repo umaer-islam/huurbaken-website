@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'motion/react';
 import gsap from 'gsap';
@@ -13,6 +12,7 @@ import multifamily768Avif from '@/assets/images/multifamily-building-768.avif';
 import multifamily1280Avif from '@/assets/images/multifamily-building-1280.avif';
 import multifamily768Webp from '@/assets/images/multifamily-building-768.webp';
 import multifamily1280Webp from '@/assets/images/multifamily-building-1280.webp';
+import { ButtonLink } from '@/components/Button';
 import { Container } from '@/components/Container';
 import { FAQAccordion, type FAQItem } from '@/components/FAQAccordion';
 import { PageMeta } from '@/components/PageMeta';
@@ -41,10 +41,10 @@ export function HomePage() {
       if (benefitsImageRef.current) {
         gsap.fromTo(
           benefitsImageRef.current,
-          { yPercent: -5, scale: 1.08 },
+          { yPercent: -4, scale: 1.06 },
           {
-            yPercent: 5,
-            scale: 1.08,
+            yPercent: 4,
+            scale: 1.06,
             ease: 'none',
             scrollTrigger: {
               trigger: benefitsImageRef.current,
@@ -70,7 +70,7 @@ export function HomePage() {
               ease: 'power2.out',
               scrollTrigger: {
                 trigger: processSectionRef.current,
-                start: 'top 75%',
+                start: 'top 78%',
                 once: true,
               },
             },
@@ -105,14 +105,17 @@ export function HomePage() {
 
   const principles = [
     {
+      number: '01',
       title: t('pages.home.principles.direct.title'),
       description: t('pages.home.principles.direct.description'),
     },
     {
+      number: '02',
       title: t('pages.home.principles.clarity.title'),
       description: t('pages.home.principles.clarity.description'),
     },
     {
+      number: '03',
       title: t('pages.home.principles.understanding.title'),
       description: t('pages.home.principles.understanding.description'),
     },
@@ -185,109 +188,120 @@ export function HomePage() {
     <>
       <PageMeta title={t('meta.home.title')} description={t('meta.home.description')} />
 
-      {/* 1. Architectural Editorial Hero */}
-      <section className="border-b border-[var(--color-border-subtle)] py-14 sm:py-20 lg:py-24">
+      {/* 1. Asymmetric Editorial Hero */}
+      <section className="border-b border-[var(--color-border-subtle)] py-14 sm:py-20 lg:py-28">
         <Container>
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-6">
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
+            <div className="lg:col-span-7">
               <motion.div
-                initial={{ opacity: 0, y: 8 }}
+                initial={{ opacity: 0.85, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
               >
                 <Eyebrow>{t('pages.home.eyebrow')}</Eyebrow>
               </motion.div>
 
-              <Heading as="h1" size="display" className="mt-4">
+              <Heading as="h1" size="display" className="mt-5 max-w-2xl">
                 <EditorialTextReveal text={t('pages.home.title')} />
               </Heading>
 
               <motion.div
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0.85, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.45, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
               >
                 <Text variant="lead" className="mt-6 max-w-xl">
                   {t('pages.home.subtitle')}
                 </Text>
 
-                <div className="mt-8 flex flex-wrap items-center gap-4">
-                  <Link
-                    to={toRoute('contact')}
-                    className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--color-deep-forest)] px-6 py-3.5 text-sm font-medium text-[var(--color-warm-ivory)] transition-colors hover:bg-[var(--color-deep-forest-hover)]"
-                  >
+                <div className="mt-9 flex flex-wrap items-center gap-4">
+                  <ButtonLink to={toRoute('contact')} variant="primary" size="lg">
                     <span>{t('pages.home.primaryCta')}</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
-                  <Link
-                    to={toRoute('howItWorks')}
-                    className="inline-flex items-center rounded-[var(--radius-sm)] border border-[var(--color-border-strong)] bg-transparent px-6 py-3.5 text-sm font-medium text-[var(--color-deep-forest)] transition-colors hover:bg-[var(--color-warm-ivory-muted)]"
-                  >
+                  </ButtonLink>
+                  <ButtonLink to={toRoute('howItWorks')} variant="secondary" size="lg">
                     {t('pages.home.secondaryCta')}
-                  </Link>
+                  </ButtonLink>
+                </div>
+
+                <div className="mt-12 border-t border-[var(--color-border-subtle)] pt-5">
+                  <p className="font-[family-name:var(--font-serif)] text-base sm:text-lg text-[var(--color-deep-forest)]">
+                    {t('pages.home.positioningStatement')}
+                  </p>
                 </div>
               </motion.div>
             </div>
 
             <motion.div
-              initial={{ opacity: 0, scale: 0.985 }}
+              initial={{ opacity: 0.9, scale: 0.99 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-6"
+              transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-5"
             >
-              <div className="overflow-hidden rounded-[var(--radius-sm)] border border-[var(--color-border-subtle)] bg-[var(--color-warm-ivory-muted)] aspect-[4/3]">
-                <ResponsivePicture
-                  avifSrcSet={`${heroBuilding768Avif} 768w, ${heroBuilding1280Avif} 1280w`}
-                  webpSrcSet={`${heroBuilding768Webp} 768w, ${heroBuilding1280Webp} 1280w`}
-                  fallbackSrc={heroBuilding1280Webp}
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                  alt={t('pages.home.heroImageAlt')}
-                  priority
+              <div className="relative">
+                <div
+                  aria-hidden="true"
+                  className="absolute -bottom-3 -right-3 hidden h-full w-full rounded-[var(--radius-sm)] border border-[var(--color-muted-gold)]/60 sm:block"
                 />
+                <div className="relative overflow-hidden rounded-[var(--radius-sm)] border border-[var(--color-border-subtle)] bg-[var(--color-warm-ivory-muted)] aspect-[4/3]">
+                  <ResponsivePicture
+                    avifSrcSet={`${heroBuilding768Avif} 768w, ${heroBuilding1280Avif} 1280w`}
+                    webpSrcSet={`${heroBuilding768Webp} 768w, ${heroBuilding1280Webp} 1280w`}
+                    fallbackSrc={heroBuilding1280Webp}
+                    sizes="(min-width: 1024px) 42vw, 100vw"
+                    alt={t('pages.home.heroImageAlt')}
+                    priority
+                  />
+                </div>
               </div>
             </motion.div>
           </div>
         </Container>
       </section>
 
-      {/* 2. Brand Positioning */}
-      <section className="border-b border-[var(--color-border-subtle)] bg-[var(--color-white)] py-16 sm:py-24">
+      {/* 2. Brand Introduction & Value Proposition (Asymmetric 4/8) */}
+      <section className="border-b border-[var(--color-border-subtle)] bg-[var(--color-white)] py-16 sm:py-24 lg:py-28">
         <Container>
-          <EditorialReveal className="max-w-2xl">
-            <Eyebrow>{t('pages.home.positioningEyebrow')}</Eyebrow>
-            <Heading as="h2" size="section" className="mt-3">
-              {t('pages.home.positioningTitle')}
-            </Heading>
-            <Text variant="lead" className="mt-4">
-              {t('pages.home.positioningSubtitle')}
-            </Text>
-          </EditorialReveal>
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+            <EditorialReveal className="lg:col-span-4">
+              <Eyebrow>{t('pages.home.positioningEyebrow')}</Eyebrow>
+              <Heading as="h2" size="section" className="mt-4">
+                {t('pages.home.positioningTitle')}
+              </Heading>
+              <Text variant="lead" className="mt-4">
+                {t('pages.home.positioningSubtitle')}
+              </Text>
+            </EditorialReveal>
 
-          <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
-            {principles.map((item, idx) => (
-              <EditorialReveal
-                key={item.title}
-                delay={idx * 0.06}
-                className="border-t border-[var(--color-border-strong)] pt-6"
-              >
-                <Heading as="h3" size="card">
-                  {item.title}
-                </Heading>
-                <Text variant="small" className="mt-3">
-                  {item.description}
-                </Text>
-              </EditorialReveal>
-            ))}
+            <div className="grid grid-cols-1 gap-8 sm:grid-cols-3 lg:col-span-8 lg:pl-6">
+              {principles.map((item, idx) => (
+                <EditorialReveal
+                  key={item.title}
+                  delay={idx * 0.06}
+                  className="border-t border-[var(--color-border-strong)] pt-6"
+                >
+                  <span className="font-[family-name:var(--font-sans)] text-[11px] font-semibold tracking-[0.18em] text-[var(--color-muted-gold-dark)]">
+                    {item.number}
+                  </span>
+                  <Heading as="h3" size="card" className="mt-3">
+                    {item.title}
+                  </Heading>
+                  <Text variant="small" className="mt-3">
+                    {item.description}
+                  </Text>
+                </EditorialReveal>
+              ))}
+            </div>
           </div>
         </Container>
       </section>
 
-      {/* 3. Property Types We Consider */}
-      <section className="border-b border-[var(--color-border-subtle)] py-16 sm:py-24">
+      {/* 3. Property Types We Consider (Architectural Editorial Index) */}
+      <section className="border-b border-[var(--color-border-subtle)] py-16 sm:py-24 lg:py-28">
         <Container>
           <EditorialReveal className="max-w-2xl">
             <Eyebrow>{t('pages.home.categoriesEyebrow')}</Eyebrow>
-            <Heading as="h2" size="section" className="mt-3">
+            <Heading as="h2" size="section" className="mt-4">
               {t('pages.home.categoriesTitle')}
             </Heading>
             <Text variant="lead" className="mt-4">
@@ -295,21 +309,21 @@ export function HomePage() {
             </Text>
           </EditorialReveal>
 
-          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-14 grid grid-cols-1 gap-x-12 gap-y-10 md:grid-cols-2">
             {categories.map((category, index) => (
               <EditorialReveal
                 key={category.title}
                 delay={index * 0.05}
-                className="flex flex-col justify-between rounded-[var(--radius-sm)] border border-[var(--color-border-subtle)] bg-[var(--color-white)] p-6 transition-colors duration-200 hover:border-[var(--color-border-strong)]"
+                className="flex items-start gap-6 border-t border-[var(--color-border-strong)]/60 pt-7"
               >
+                <span className="font-[family-name:var(--font-serif)] text-2xl sm:text-3xl leading-none text-[var(--color-muted-gold-dark)]">
+                  0{index + 1}
+                </span>
                 <div>
-                  <span className="font-[family-name:var(--font-sans)] text-xs font-semibold tracking-[0.16em] text-[var(--color-muted-gold-dark)]">
-                    0{index + 1}
-                  </span>
-                  <Heading as="h3" size="card" className="mt-3">
+                  <Heading as="h3" size="card">
                     {category.title}
                   </Heading>
-                  <Text variant="small" className="mt-3">
+                  <Text variant="small" className="mt-2.5 max-w-md">
                     {category.description}
                   </Text>
                 </div>
@@ -319,13 +333,13 @@ export function HomePage() {
         </Container>
       </section>
 
-      {/* 4. Benefits of Direct Property Acquisition (GSAP subtle parallax on image) */}
-      <section className="border-b border-[var(--color-border-subtle)] bg-[var(--color-white)] py-16 sm:py-24">
+      {/* 4. Benefits of Direct Property Acquisition (Asymmetric Image + 2x2 List) */}
+      <section className="border-b border-[var(--color-border-subtle)] bg-[var(--color-white)] py-16 sm:py-24 lg:py-28">
         <Container>
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <Eyebrow>{t('pages.home.benefitsEyebrow')}</Eyebrow>
-              <Heading as="h2" size="section" className="mt-3">
+              <Heading as="h2" size="section" className="mt-4">
                 {t('pages.home.benefitsTitle')}
               </Heading>
               <div className="mt-8 overflow-hidden rounded-[var(--radius-sm)] border border-[var(--color-border-subtle)] bg-[var(--color-warm-ivory-muted)] aspect-[4/3]">
@@ -341,17 +355,17 @@ export function HomePage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:col-span-7 lg:pt-8">
+            <div className="grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2 lg:col-span-7 lg:pl-6 lg:pt-10">
               {benefits.map((benefit, idx) => (
                 <EditorialReveal
                   key={benefit.title}
                   delay={idx * 0.05}
-                  className="border-t border-[var(--color-border-subtle)] pt-5"
+                  className="border-t border-[var(--color-border-subtle)] pt-6"
                 >
                   <Heading as="h3" size="sub">
                     {benefit.title}
                   </Heading>
-                  <Text variant="small" className="mt-2.5">
+                  <Text variant="small" className="mt-3">
                     {benefit.description}
                   </Text>
                 </EditorialReveal>
@@ -361,16 +375,16 @@ export function HomePage() {
         </Container>
       </section>
 
-      {/* 5. Four-Step Acquisition Process (GSAP ScrollTrigger timeline) */}
+      {/* 5. Four-Step Acquisition Process (GSAP ScrollTrigger Timeline) */}
       <section
         ref={processSectionRef}
-        className="border-b border-[var(--color-border-subtle)] py-16 sm:py-24"
+        className="border-b border-[var(--color-border-subtle)] py-16 sm:py-24 lg:py-28"
       >
         <Container>
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
               <Eyebrow>{t('pages.home.processEyebrow')}</Eyebrow>
-              <Heading as="h2" size="section" className="mt-3">
+              <Heading as="h2" size="section" className="mt-4">
                 {t('pages.home.processTitle')}
               </Heading>
               <Text variant="lead" className="mt-4">
@@ -383,23 +397,23 @@ export function HomePage() {
             </EditorialLink>
           </div>
 
-          <div className="mt-12">
+          <div className="mt-14">
             <div
               ref={processLineRef}
               aria-hidden="true"
-              className="mb-8 hidden h-[2px] w-full origin-left bg-[var(--color-muted-gold)] lg:block"
+              className="mb-9 hidden h-[2px] w-full origin-left bg-[var(--color-muted-gold)] lg:block"
             />
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
               {steps.map((step) => (
                 <div
                   key={step.number}
                   data-process-step
                   className="border-t-2 border-[var(--color-deep-forest)] pt-5 lg:border-t-0 lg:pt-0"
                 >
-                  <span className="font-[family-name:var(--font-serif)] text-2xl text-[var(--color-muted-gold-dark)]">
+                  <span className="font-[family-name:var(--font-serif)] text-3xl text-[var(--color-muted-gold-dark)]">
                     {step.number}
                   </span>
-                  <Heading as="h3" size="sub" className="mt-2">
+                  <Heading as="h3" size="sub" className="mt-3">
                     {step.title}
                   </Heading>
                   <Text variant="small" className="mt-2.5">
@@ -423,12 +437,12 @@ export function HomePage() {
       />
 
       {/* 7. FAQ Preview */}
-      <section className="py-16 sm:py-24">
+      <section className="py-16 sm:py-24 lg:py-28">
         <Container>
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             <EditorialReveal className="lg:col-span-4">
               <Eyebrow>{t('pages.home.faqEyebrow')}</Eyebrow>
-              <Heading as="h2" size="section" className="mt-3">
+              <Heading as="h2" size="section" className="mt-4">
                 {t('pages.home.faqTitle')}
               </Heading>
               <div className="mt-6">

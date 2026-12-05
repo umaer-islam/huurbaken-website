@@ -7,6 +7,7 @@ import { Container } from '@/components/Container';
 import { PageMeta } from '@/components/PageMeta';
 import { ResponsivePicture } from '@/components/ResponsivePicture';
 import { Heading, Text } from '@/components/Typography';
+import { EditorialReveal } from '@/components/motion/EditorialReveal';
 import { useLocalizedNavigation } from '@/hooks/useLocalizedNavigation';
 import { CTASection } from '@/sections/CTASection';
 import { PageHeaderSection } from '@/sections/PageHeaderSection';
@@ -35,23 +36,27 @@ export function AboutPage() {
         description={t('pages.about.description')}
       />
 
-      <section className="border-b border-[var(--color-border-subtle)] bg-[var(--color-white)] py-16 sm:py-24">
+      <section className="border-b border-[var(--color-border-subtle)] bg-[var(--color-white)] py-16 sm:py-24 lg:py-28">
         <Container>
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-6">
+            <EditorialReveal className="lg:col-span-6">
               <Heading as="h2" size="section">
                 {t('pages.about.narrativeTitle')}
               </Heading>
-              <div className="mt-6 space-y-5">
-                {narrativeParagraphs.map((paragraph) => (
-                  <Text key={paragraph} variant="body" className="text-[var(--color-text-secondary)]">
+              <div className="mt-7 max-w-[65ch] space-y-5">
+                {narrativeParagraphs.map((paragraph, idx) => (
+                  <Text
+                    key={paragraph}
+                    variant={idx === 0 ? 'lead' : 'body'}
+                    className={idx === 0 ? 'text-[var(--color-text-primary)]' : 'text-[var(--color-text-secondary)]'}
+                  >
                     {paragraph}
                   </Text>
                 ))}
               </div>
-            </div>
+            </EditorialReveal>
 
-            <div className="lg:col-span-6">
+            <EditorialReveal delay={0.08} className="lg:col-span-6">
               <div className="overflow-hidden rounded-[var(--radius-sm)] border border-[var(--color-border-subtle)] bg-[var(--color-warm-ivory-muted)] aspect-[4/3]">
                 <ResponsivePicture
                   avifSrcSet={`${heroBuilding768Avif} 768w, ${heroBuilding1280Avif} 1280w`}
@@ -61,34 +66,38 @@ export function AboutPage() {
                   alt={t('pages.about.imageAlt')}
                 />
               </div>
-            </div>
+            </EditorialReveal>
           </div>
         </Container>
       </section>
 
-      <section className="border-b border-[var(--color-border-subtle)] py-16 sm:py-24">
+      <section className="border-b border-[var(--color-border-subtle)] py-16 sm:py-24 lg:py-28">
         <Container>
           <Heading as="h2" size="section">
             {t('pages.about.pillarsTitle')}
           </Heading>
 
-          <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
-            {pillars.map((pillar) => (
-              <div
+          <div className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-3">
+            {pillars.map((pillar, idx) => (
+              <EditorialReveal
                 key={pillar.title}
+                delay={idx * 0.06}
                 className="border-t border-[var(--color-border-strong)] pt-6"
               >
-                <Heading as="h3" size="card">
+                <span className="font-[family-name:var(--font-sans)] text-[11px] font-semibold tracking-[0.18em] text-[var(--color-muted-gold-dark)]">
+                  0{idx + 1}
+                </span>
+                <Heading as="h3" size="card" className="mt-3">
                   {pillar.title}
                 </Heading>
                 <Text variant="small" className="mt-3">
                   {pillar.description}
                 </Text>
-              </div>
+              </EditorialReveal>
             ))}
           </div>
 
-          <div className="mt-14 rounded-[var(--radius-sm)] border border-[var(--color-border-subtle)] bg-[var(--color-white)] p-6 sm:p-8">
+          <div className="mt-16 border-l-2 border-[var(--color-muted-gold)] bg-[var(--color-white)] p-6 sm:p-8 max-w-3xl">
             <Heading as="h3" size="sub">
               {t('pages.about.noteTitle')}
             </Heading>

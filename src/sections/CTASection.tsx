@@ -1,5 +1,5 @@
-import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
+import { ButtonLink } from '@/components/Button';
 import { Container } from '@/components/Container';
 import { Eyebrow, Heading, Text } from '@/components/Typography';
 
@@ -26,13 +26,13 @@ export function CTASection({
     <section
       className={
         isForest
-          ? 'bg-[var(--color-deep-forest)] py-16 sm:py-24 text-[var(--color-warm-ivory)]'
-          : 'border-y border-[var(--color-border-subtle)] bg-[var(--color-warm-ivory-muted)]/55 py-16 sm:py-24'
+          ? 'bg-[var(--color-deep-forest)] py-20 sm:py-28 text-[var(--color-warm-ivory)]'
+          : 'border-y border-[var(--color-border-subtle)] bg-[var(--color-warm-ivory-muted)]/45 py-20 sm:py-28'
       }
     >
       <Container>
-        <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
+        <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-8">
             {eyebrow && (
               <Eyebrow className={isForest ? 'text-[var(--color-muted-gold)]' : ''}>
                 {eyebrow}
@@ -41,29 +41,29 @@ export function CTASection({
             <Heading
               as="h2"
               size="section"
-              className={`mt-3 ${isForest ? 'text-[var(--color-warm-ivory)]' : ''}`}
+              className={`mt-4 max-w-2xl ${isForest ? 'text-[var(--color-warm-ivory)]' : ''}`}
             >
               {title}
             </Heading>
             <Text
               variant="lead"
-              className={`mt-4 ${isForest ? 'text-[var(--color-warm-ivory)]/80' : ''}`}
+              className={`mt-4 max-w-xl ${isForest ? 'text-[var(--color-warm-ivory)]/80' : ''}`}
             >
               {description}
             </Text>
           </div>
 
-          <Link
-            to={buttonTo}
-            className={`inline-flex shrink-0 items-center gap-2 rounded-[var(--radius-sm)] px-6 py-3.5 text-sm font-medium transition-colors ${
-              isForest
-                ? 'bg-[var(--color-warm-ivory)] text-[var(--color-deep-forest)] hover:bg-[var(--color-white)]'
-                : 'bg-[var(--color-deep-forest)] text-[var(--color-warm-ivory)] hover:bg-[var(--color-deep-forest-hover)]'
-            }`}
-          >
-            <span>{buttonLabel}</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+          <div className="lg:col-span-4 lg:flex lg:justify-end">
+            <ButtonLink
+              to={buttonTo}
+              variant={isForest ? 'inverse' : 'primary'}
+              size="lg"
+              className="w-full sm:w-auto"
+            >
+              <span>{buttonLabel}</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </ButtonLink>
+          </div>
         </div>
       </Container>
     </section>

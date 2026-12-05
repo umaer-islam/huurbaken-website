@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence, motion } from 'motion/react';
 import { Menu, X } from 'lucide-react';
+import { ButtonLink } from '@/components/Button';
 import { Container } from '@/components/Container';
 import { Wordmark } from '@/components/Wordmark';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
@@ -15,6 +16,16 @@ export function MainLayout() {
   const { t } = useTranslation();
   const { toRoute } = useLocalizedNavigation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 12);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const closeMenu = () => setMobileMenuOpen(false);
 
@@ -27,22 +38,28 @@ export function MainLayout() {
         {t('accessibility.skipToContent')}
       </a>
 
-      <header className="sticky top-0 z-40 border-b border-[var(--color-border-subtle)] bg-[var(--color-warm-ivory)]/95 backdrop-blur-sm">
+      <header
+        className={`sticky top-0 z-40 border-b transition-colors duration-200 backdrop-blur-md ${
+          scrolled
+            ? 'border-[var(--color-border-strong)]/60 bg-[var(--color-warm-ivory)]/95 shadow-[0_1px_0_rgba(23,59,50,0.04)]'
+            : 'border-[var(--color-border-subtle)] bg-[var(--color-warm-ivory)]/92'
+        }`}
+      >
         <Container className="flex h-[var(--header-height)] items-center justify-between gap-4">
           <Wordmark />
 
           <nav
             aria-label={t('accessibility.primaryNavigation')}
-            className="hidden items-center gap-7 lg:flex"
+            className="hidden items-center gap-8 lg:flex"
           >
             {NAV_ITEMS.map((item) => (
               <NavLink
                 key={item.key}
                 to={toRoute(item.key)}
                 className={({ isActive }) =>
-                  `text-sm font-medium transition-colors ${
+                  `relative py-1.5 text-sm font-medium transition-colors duration-200 ${
                     isActive
-                      ? 'text-[var(--color-deep-forest)] underline decoration-[var(--color-muted-gold)] decoration-2 underline-offset-8'
+                      ? 'text-[var(--color-deep-forest)] after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:w-full after:bg-[var(--color-muted-gold)]'
                       : 'text-[var(--color-charcoal-muted)] hover:text-[var(--color-deep-forest)]'
                   }`
                 }
@@ -54,12 +71,9 @@ export function MainLayout() {
 
           <div className="hidden items-center gap-4 lg:flex">
             <LanguageSwitcher />
-            <Link
-              to={toRoute('contact')}
-              className="rounded-[var(--radius-sm)] bg-[var(--color-deep-forest)] px-4 py-2.5 text-sm font-medium text-[var(--color-warm-ivory)] transition-colors hover:bg-[var(--color-deep-forest-hover)]"
-            >
+            <ButtonLink to={toRoute('contact')} variant="primary" size="md">
               {t('nav.cta')}
-            </Link>
+            </ButtonLink>
           </div>
 
           <div className="flex items-center gap-3 lg:hidden">
@@ -69,7 +83,7 @@ export function MainLayout() {
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-expanded={mobileMenuOpen}
               aria-label={mobileMenuOpen ? t('nav.closeMenu') : t('nav.openMenu')}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--color-border-subtle)] bg-[var(--color-white)] text-[var(--color-deep-forest)] cursor-pointer"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--color-border-subtle)] bg-[var(--color-white)] text-[var(--color-deep-forest)] transition-colors hover:border-[var(--color-border-strong)] cursor-pointer"
             >
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -82,17 +96,17 @@ export function MainLayout() {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
               className="overflow-hidden border-t border-[var(--color-border-subtle)] bg-[var(--color-warm-ivory)] lg:hidden"
             >
-              <Container className="flex flex-col gap-3 py-5">
+              <Container className="flex flex-col gap-1 py-5">
                 {NAV_ITEMS.map((item) => (
                   <NavLink
                     key={item.key}
                     to={toRoute(item.key)}
                     onClick={closeMenu}
                     className={({ isActive }) =>
-                      `py-2 text-base font-medium ${
+                      `border-b border-[var(--color-border-subtle)]/60 py-3 text-base font-medium transition-colors ${
                         isActive
                           ? 'text-[var(--color-deep-forest)]'
                           : 'text-[var(--color-charcoal-muted)]'
@@ -102,13 +116,15 @@ export function MainLayout() {
                     {t(item.labelKey)}
                   </NavLink>
                 ))}
-                <Link
+                <ButtonLink
                   to={toRoute('contact')}
                   onClick={closeMenu}
-                  className="mt-2 inline-flex items-center justify-center rounded-[var(--radius-sm)] bg-[var(--color-deep-forest)] px-4 py-3 text-sm font-medium text-[var(--color-warm-ivory)]"
+                  variant="primary"
+                  size="lg"
+                  className="mt-4 w-full"
                 >
                   {t('nav.cta')}
-                </Link>
+                </ButtonLink>
               </Container>
             </motion.div>
           )}
@@ -120,20 +136,23 @@ export function MainLayout() {
       </main>
 
       <footer className="border-t border-[var(--color-border-subtle)] bg-[var(--color-deep-forest)] text-[var(--color-warm-ivory)]">
-        <Container className="py-12 sm:py-16">
-          <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
-            <div>
+        <Container className="py-14 sm:py-20">
+          <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
+            <div className="md:col-span-5">
               <Wordmark tone="light" />
-              <p className="mt-4 max-w-xs text-sm leading-relaxed text-[var(--color-warm-ivory)]/75">
+              <p className="mt-5 max-w-sm text-sm leading-relaxed text-[var(--color-warm-ivory)]/75">
                 {t('footer.tagline')}
               </p>
             </div>
 
-            <nav aria-label={t('accessibility.footerNavigation')}>
-              <h2 className="font-[family-name:var(--font-sans)] text-xs font-semibold uppercase tracking-[0.16em] text-[var(--color-muted-gold)]">
+            <nav
+              aria-label={t('accessibility.footerNavigation')}
+              className="md:col-span-3"
+            >
+              <h2 className="font-[family-name:var(--font-sans)] text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--color-muted-gold)]">
                 {t('footer.navigationHeading')}
               </h2>
-              <ul className="mt-4 space-y-2.5 text-sm">
+              <ul className="mt-4 space-y-3 text-sm">
                 {NAV_ITEMS.map((item) => (
                   <li key={item.key}>
                     <Link
@@ -147,11 +166,11 @@ export function MainLayout() {
               </ul>
             </nav>
 
-            <div>
-              <h2 className="font-[family-name:var(--font-sans)] text-xs font-semibold uppercase tracking-[0.16em] text-[var(--color-muted-gold)]">
+            <div className="md:col-span-4">
+              <h2 className="font-[family-name:var(--font-sans)] text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--color-muted-gold)]">
                 {t('footer.legalHeading')}
               </h2>
-              <ul className="mt-4 space-y-2.5 text-sm">
+              <ul className="mt-4 space-y-3 text-sm">
                 <li>
                   <Link
                     to={toRoute('privacy')}
@@ -167,7 +186,7 @@ export function MainLayout() {
             </div>
           </div>
 
-          <div className="mt-12 border-t border-[var(--color-warm-ivory)]/15 pt-6 text-xs text-[var(--color-warm-ivory)]/60">
+          <div className="mt-14 border-t border-[var(--color-warm-ivory)]/15 pt-6 text-xs text-[var(--color-warm-ivory)]/60">
             {t('footer.copyright')}
           </div>
         </Container>
